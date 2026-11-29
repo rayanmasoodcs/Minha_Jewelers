@@ -7,8 +7,56 @@ import { REVIEWS } from '../data/reviews';
 import { BRAND } from '../config/brand';
 import { getHomeContent } from '../data/homeConfig';
 import ProductCard from '../components/ProductCard';
-import { Reveal, MaskLines } from '../motion/primitives';
+import { Reveal, MaskLines, FadeIn } from '../motion/primitives';
 import { ease, dur } from '../motion/tokens';
+
+/* ─── Trust Marquee Strip ─────────────────────────────────────── */
+const TRUST_ITEMS = [
+  '✦ 10,000+ Pieces Delivered',
+  '✦ 4.9★ Average Rating',
+  '✦ 7-Day Easy Returns',
+  "✦ Lahore's Finest Atelier",
+  '✦ Free Delivery on PKR 5,000+',
+  '✦ Handcrafted in Pakistan',
+  '✦ Secure Payments',
+  '✦ Gift Wrapping Available',
+];
+
+const DISPLAY_ITEMS = [
+  'Fine Jewellery',
+  '◆',
+  'Artisan Crafted',
+  '◆',
+  'Demi-Fine Gold',
+  '◆',
+  'Heritage Kundan',
+  '◆',
+  'Baroque Pearls',
+  '◆',
+  'Lahore Atelier',
+  '◆',
+  'Bridal Collection',
+  '◆',
+  'Everyday Icons',
+  '◆',
+];
+
+const CRAFT_ITEMS = [
+  'Handpicked in Our Atelier',
+  '·',
+  'Anti-Tarnish Treated',
+  '·',
+  'Ethical Sourcing',
+  '·',
+  'Suede Keepsake Pouch',
+  '·',
+  'Courier Pickup Returns',
+  '·',
+  'Luxury Packaging',
+  '·',
+  'Quality Guaranteed',
+  '·',
+];
 
 const HERO_IMAGES = [
   {
@@ -229,6 +277,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 1.5 TRUST / STATS MARQUEE STRIP */}
+      <section className="bg-forest overflow-hidden py-3.5 border-b border-champagne/15">
+        <div className="animate-marquee whitespace-nowrap inline-flex items-center gap-10">
+          {[...TRUST_ITEMS, ...TRUST_ITEMS].map((item, i) => (
+            <span
+              key={i}
+              className={`text-[11px] uppercase tracking-label font-medium ${
+                item.startsWith('✦') ? 'text-champagne' : 'text-gold'
+              }`}
+            >
+              {item}
+            </span>
+          ))}
+        </div>
+      </section>
+
       {/* 2. NEW ARRIVALS — TOP SECTION RIGHT AFTER HERO (Cream Background: Horizontal Snap Carousel) */}
       <section className="bg-cream py-16 lg:py-24 border-b border-hairline">
         <div className="max-w-page mx-auto px-6 lg:px-12">
@@ -277,13 +341,17 @@ export default function Home() {
             ref={newArrivalsRef}
             className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-none -mx-6 px-6 lg:-mx-12 lg:px-12"
           >
-            {newArrivals.map((product) => (
-              <div
+            {newArrivals.map((product, idx) => (
+              <motion.div
                 key={product.id}
+                initial={{ opacity: 0, x: reduceMotion ? 0 : 40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-5% 0px' }}
+                transition={{ duration: dur.base, ease, delay: Math.min(idx * 0.07, 0.42) }}
                 className="w-[260px] sm:w-[290px] flex-shrink-0 snap-start"
               >
                 <ProductCard product={product} />
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -473,6 +541,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 4.5 DISPLAY FONT MARQUEE STRIP — between Promo Banner & Trending Now */}
+      <section className="bg-deep overflow-hidden py-5 border-y border-champagne/15">
+        <div className="animate-marquee-fast whitespace-nowrap inline-flex items-center gap-12">
+          {[...DISPLAY_ITEMS, ...DISPLAY_ITEMS].map((item, i) => (
+            <span
+              key={i}
+              className={`font-display text-2xl italic ${
+                item === '◆' ? 'text-gold text-base not-italic' : 'text-champagne/70'
+              }`}
+            >
+              {item}
+            </span>
+          ))}
+        </div>
+      </section>
+
       {/* 5. TRENDING NOW — CATEGORY TABBED SHOWCASE (Tesoro Signature Tabs Section) */}
       <section className="py-20 lg:py-28 bg-ivory">
         <div className="max-w-page mx-auto px-6 lg:px-12">
@@ -582,10 +666,10 @@ export default function Home() {
             {featuredProducts.map((product, idx) => (
               <motion.div
                 key={product.id}
-                initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: reduceMotion ? 0 : idx % 2 === 0 ? -30 : 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '-5% 0px' }}
-                transition={{ duration: dur.base, ease, delay: idx * 0.06 }}
+                transition={{ duration: dur.base, ease, delay: idx * 0.07 }}
               >
                 <ProductCard product={product} />
               </motion.div>
@@ -623,10 +707,10 @@ export default function Home() {
             {hotSellingProducts.map((product, idx) => (
               <motion.div
                 key={product.id}
-                initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: reduceMotion ? 0 : idx % 2 === 0 ? -30 : 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '-5% 0px' }}
-                transition={{ duration: dur.base, ease, delay: idx * 0.06 }}
+                transition={{ duration: dur.base, ease, delay: idx * 0.07 }}
               >
                 <ProductCard product={product} />
               </motion.div>
@@ -646,9 +730,11 @@ export default function Home() {
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-forest font-normal">
                 The Atelier <span className="italic">Favorites</span>
               </h2>
-              <p className="text-sm text-moss mt-3 font-light">
-                The everyday icons and limited-time treasures loved by collectors nationwide.
-              </p>
+              <FadeIn delay={0.25}>
+                <p className="text-sm text-moss mt-3 font-light">
+                  The everyday icons and limited-time treasures loved by collectors nationwide.
+                </p>
+              </FadeIn>
             </div>
           </Reveal>
 
@@ -803,12 +889,24 @@ export default function Home() {
             ].map((item, idx) => (
               <Reveal key={item.num} delay={idx * 0.08}>
                 <div>
-                  <span className="font-display text-2xl text-champagne block mb-3 font-medium">
+                  <motion.span
+                    initial={{ opacity: 0, y: reduceMotion ? 0 : 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: dur.slow, ease, delay: idx * 0.1 }}
+                    className="font-display text-2xl text-champagne block mb-3 font-medium"
+                  >
                     {item.num}
-                  </span>
-                  <h3 className="font-display text-xl text-ivory mb-2 font-semibold">
+                  </motion.span>
+                  <motion.h3
+                    initial={{ opacity: 0, x: reduceMotion ? 0 : -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: dur.base, ease, delay: idx * 0.1 + 0.1 }}
+                    className="font-display text-xl text-ivory mb-2 font-semibold"
+                  >
                     {item.title}
-                  </h3>
+                  </motion.h3>
                   <p className="font-sans text-sm text-ivory/75 leading-relaxed font-light">
                     {item.desc}
                   </p>
@@ -816,6 +914,22 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 10.5 CRAFT MARQUEE STRIP (reverse direction, cream bg) */}
+      <section className="bg-cream overflow-hidden py-4 border-y border-hairline">
+        <div className="animate-marquee-reverse whitespace-nowrap inline-flex items-center gap-10">
+          {[...CRAFT_ITEMS, ...CRAFT_ITEMS].map((item, i) => (
+            <span
+              key={i}
+              className={`text-[11px] uppercase tracking-label font-medium ${
+                item === '·' ? 'text-gold text-base' : 'text-moss/60'
+              }`}
+            >
+              {item}
+            </span>
+          ))}
         </div>
       </section>
 
@@ -925,21 +1039,28 @@ export default function Home() {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {homeContent.galleryImages.map((imgUrl, i) => (
-              <Link
+              <motion.div
                 key={i}
-                to="/shop"
-                className="aspect-square bg-cream overflow-hidden group relative block"
+                initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-5% 0px' }}
+                transition={{ duration: dur.base, ease, delay: Math.min(i * 0.06, 0.35) }}
               >
-                <img
-                  src={imgUrl}
-                  alt={`${BRAND.name} community story ${i + 1}`}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-luxe group-hover:scale-105"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-deep/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-ivory">
-                  <span className="text-xs uppercase tracking-label font-medium">Shop Look</span>
-                </div>
-              </Link>
+                <Link
+                  to="/shop"
+                  className="aspect-square bg-cream overflow-hidden group relative block"
+                >
+                  <img
+                    src={imgUrl}
+                    alt={`${BRAND.name} community story ${i + 1}`}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-luxe group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-deep/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-ivory">
+                    <span className="text-xs uppercase tracking-label font-medium">Shop Look</span>
+                  </div>
+                </Link>
+              </motion.div>
             ))}
           </div>
         </div>

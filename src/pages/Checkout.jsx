@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { BRAND } from '../config/brand';
 import { PAKISTAN_CITIES } from '../data/cities';
+import { api } from '../services/api';
 
 export default function Checkout() {
   const {
@@ -67,6 +68,7 @@ export default function Checkout() {
   const [receiptUploaded, setReceiptUploaded] = useState(false);
   const [agreedTerms, setAgreedTerms] = useState(true);
   const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Handle City Change
   const handleCityChange = (e) => {
@@ -138,8 +140,9 @@ export default function Checkout() {
   };
 
   // Place Final Order
-  const handlePlaceOrder = (e) => {
+  const handlePlaceOrder = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     if (!validateStep1()) {
       setCurrentStep(1);
@@ -156,60 +159,88 @@ export default function Checkout() {
       return;
     }
 
-    // Generate Order ID format: MJ-YYMMDD-XXXX (Minha Jewellers)
-    const now = new Date();
-    const yy = String(now.getFullYear()).slice(-2);
-    const mm = String(now.getMonth() + 1).padStart(2, '0');
-    const dd = String(now.getDate()).padStart(2, '0');
-    const rand = Math.floor(1000 + Math.random() * 9000);
-    const orderId = `MJ-${yy}${mm}${dd}-${rand}`;
+    setIsSubmitting(true);
+    try {
+      const payload = {
+        items: items.map((i) => ({
+          productId: i.product.id,
+          quantity: i.quantity,
+          finish: i.finish,
+          size: i.size,
+        })),
+        customer: {
+          name: formData.name.trim(),
+          phone: formData.phone.trim(),
+          email: (formData.email || '').trim(),
+        },
+        shippingAddress: {
+          address: formData.address.trim(),
+          city: formData.city,
+          province: formData.province,
+        },
+        paymentMethod,
+        paymentRef: paymentMethod === 'wallet' ? walletTxId.trim() : null,
+        shippingType: shippingMethod,
+        isGiftWrap,
+        couponCode: couponCode || null,
+        notes: formData.notes || '',
+      };
 
-    const newOrder = {
-      orderId,
-      date: now.toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' }),
-      status: paymentMethod === 'cod' ? 'confirmed' : 'payment_pending',
-      paymentMethod:
-        paymentMethod === 'cod'
-          ? 'Cash on Delivery (COD)'
-          : paymentMethod === 'bank'
-            ? 'Bank Transfer (Meezan Bank)'
-            : `${walletType === 'jazzcash' ? 'JazzCash' : 'Easypaisa'} (${walletTxId})`,
-      courier: 'Trax Courier',
-      trackingNumber: `TRX-${orderId.replace(/[^0-9]/g, '')}`,
-      trackingUrl: 'https://trax.pk/tracking',
-      items: items.map((i) => ({
-        name: i.product.name,
-        finish: i.finish,
-        size: i.size,
-        price: i.product.price,
-        quantity: i.quantity,
-        image: i.product.images[0],
-      })),
-      subtotal,
-      shippingFee,
-      discount: discountAmount + prepaidDiscount,
-      total: finalTotal,
-      shippingAddress: {
-        name: formData.name,
-        phone: formData.phone,
-        email: formData.email,
-        address: formData.address,
-        city: formData.city,
-        province: formData.province,
-      },
-      timeline: [
-        { status: 'placed', label: 'Order Placed', time: 'Just now', done: true },
-        { status: 'confirmed', label: 'Order Confirmed', time: paymentMethod === 'cod' ? 'Confirmed' : 'Awaiting payment verification', done: paymentMethod === 'cod' },
-        { status: 'packed', label: 'Artfully Packed', time: 'Pending', done: false },
-        { status: 'shipped', label: 'Handed to Courier', time: 'Pending', done: false },
-        { status: 'out_for_delivery', label: 'Out for Delivery', time: 'Pending', done: false },
-        { status: 'delivered', label: 'Delivered', time: 'Estimated 2-4 business days', done: false },
-      ],
-    };
+      const res = await api.createOrder(payload);
+      const created = res.data || res;
+      const orderId = created.orderNumber || created.orderId;
 
-    addOrder(newOrder);
-    clearCart();
-    navigate(`/order-success/${orderId}`);
+      const localOrder = {
+        orderId,
+        date: new Date().toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' }),
+        status: created.status || (paymentMethod === 'cod' ? 'confirmed' : 'payment_pending'),
+        paymentMethod:
+          paymentMethod === 'cod'
+            ? 'Cash on Delivery (COD)'
+            : paymentMethod === 'bank'
+              ? 'Bank Transfer (Meezan Bank)'
+              : `${walletType === 'jazzcash' ? 'JazzCash' : 'Easypaisa'} (${walletTxId})`,
+        courier: created.tracking?.courier || 'Trax Courier',
+        trackingNumber: created.tracking?.trackingNumber || `TRX-${orderId.replace(/[^0-9]/g, '')}`,
+        trackingUrl: created.tracking?.trackingUrl || 'https://trax.pk/tracking',
+        items: (created.items || items).map((i, idx) => ({
+          name: i.name || items[idx]?.product?.name,
+          finish: i.finish,
+          size: i.size,
+          price: i.price ?? items[idx]?.product?.price,
+          quantity: i.quantity,
+          image: i.image || items[idx]?.product?.images?.[0],
+        })),
+        subtotal: created.subtotal ?? subtotal,
+        shippingFee: created.shippingFee ?? shippingFee,
+        discount: created.discount ?? (discountAmount + prepaidDiscount),
+        total: created.total ?? finalTotal,
+        shippingAddress: {
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          address: formData.address,
+          city: formData.city,
+          province: formData.province,
+        },
+        timeline: [
+          { status: 'placed', label: 'Order Placed', time: 'Just now', done: true },
+          { status: 'confirmed', label: 'Order Confirmed', time: paymentMethod === 'cod' ? 'Confirmed' : 'Awaiting payment verification', done: paymentMethod === 'cod' },
+          { status: 'packed', label: 'Artfully Packed', time: 'Pending', done: false },
+          { status: 'shipped', label: 'Handed to Courier', time: 'Pending', done: false },
+          { status: 'out_for_delivery', label: 'Out for Delivery', time: 'Pending', done: false },
+          { status: 'delivered', label: 'Delivered', time: 'Estimated 2-4 business days', done: false },
+        ],
+      };
+
+      addOrder(localOrder);
+      clearCart();
+      navigate(`/order-success/${orderId}`);
+    } catch (error) {
+      showToast(error.message || 'Unable to place order. Please try again.', 'error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -732,11 +763,12 @@ export default function Checkout() {
             {/* Place Order CTA per Design.md Section 5.4: full width primary */}
             <button
               onClick={handlePlaceOrder}
-              className="w-full relative overflow-hidden bg-forest text-ivory py-4 text-xs uppercase tracking-label font-medium group flex items-center justify-center gap-2"
+              disabled={isSubmitting}
+              className="w-full relative overflow-hidden bg-forest text-ivory py-4 text-xs uppercase tracking-label font-medium group flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               <span className="absolute inset-0 -translate-x-full bg-gold transition-transform duration-300 ease-luxe group-hover:translate-x-0" />
               <span className="relative z-10 transition-colors duration-300 group-hover:text-ink flex items-center gap-2">
-                <span>Place Order &bull; {BRAND.currency.format(finalTotal)}</span>
+                <span>{isSubmitting ? 'Placing Order...' : `Place Order • ${BRAND.currency.format(finalTotal)}`}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </button>

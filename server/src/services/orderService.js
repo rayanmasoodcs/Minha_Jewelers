@@ -3,7 +3,7 @@ import { BRAND } from '../config/brand.js';
 import { sendOrderConfirmationEmail } from './emailService.js';
 
 /**
- * Generate formatted order number: AJ-YYMMDD-XXXX
+ * Generate formatted order number: MJ-YYMMDD-XXXX
  */
 export function generateOrderNumber() {
   const now = new Date();
@@ -11,7 +11,7 @@ export function generateOrderNumber() {
   const mm = String(now.getMonth() + 1).padStart(2, '0');
   const dd = String(now.getDate()).padStart(2, '0');
   const rand = Math.floor(1000 + Math.random() * 9000);
-  return `AJ-${yy}${mm}${dd}-${rand}`;
+  return `MJ-${yy}${mm}${dd}-${rand}`;
 }
 
 /**

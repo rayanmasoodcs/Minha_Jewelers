@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import admin from 'firebase-admin';
 import fs from 'fs';
 import path from 'path';
@@ -45,6 +46,18 @@ if (!serviceAccount && process.env.FIREBASE_SERVICE_ACCOUNT_JSON) {
   } catch (e) {
     console.warn('[Firebase] Failed parsing FIREBASE_SERVICE_ACCOUNT_JSON:', e.message);
   }
+}
+
+// Fallback to individual environment variables (FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY)
+const envProjectId = process.env.FIREBASE_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+if (!serviceAccount && envProjectId && process.env.FIREBASE_CLIENT_EMAIL && process.env.FIREBASE_PRIVATE_KEY) {
+  serviceAccount = {
+    type: 'service_account',
+    project_id: envProjectId,
+    client_email: process.env.FIREBASE_CLIENT_EMAIL,
+    private_key: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n'),
+  };
+  console.log('[Firebase] Loaded service account credentials from FIREBASE_CLIENT_EMAIL & FIREBASE_PRIVATE_KEY');
 }
 
 if (serviceAccount) {

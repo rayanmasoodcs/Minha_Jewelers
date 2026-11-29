@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ShoppingBag,
@@ -14,6 +14,7 @@ import {
   FileText,
   AlertCircle,
   DollarSign,
+  RefreshCw,
 } from 'lucide-react';
 import PageHeader from '../layouts/PageHeader';
 import {
@@ -27,7 +28,7 @@ import {
   Pagination,
 } from '../components/ui';
 import { formatCurrency, formatDate, formatDateTime } from '../lib/format';
-import { mockData } from '../data/mockStore';
+import { adminApi } from '../lib/api';
 import { useAdminAuth } from '../hooks/useAdminAuth';
 
 const STATUS_FILTERS = [
@@ -46,21 +47,8 @@ export default function Orders() {
   const { admin } = useAdminAuth();
   const toast = useAdminToast();
 
-  const [orders, setOrders] = useState(() => {
-    return (mockData.orders || []).map((ord, idx) => ({
-      ...ord,
-      id: ord.id || `ORD-${20241100 + idx}`,
-      orderNumber: ord.orderNumber || ord.id?.replace('ORD-', 'MJ-') || `MJ-2611${String(idx + 1).padStart(2, '0')}`,
-      customerName: ord.customerName || (typeof ord.customer === 'object' ? ord.customer?.name : ord.customer) || 'Client',
-      customerEmail: ord.customerEmail || (typeof ord.customer === 'object' ? ord.customer?.email : '') || 'minhajewellers@gmail.com',
-      customerPhone: ord.customerPhone || (typeof ord.customer === 'object' ? ord.customer?.phone : '') || '+92 370 4464619',
-      paymentMethod: ord.paymentMethod || ord.payment?.method || 'Cash on Delivery',
-      paymentStatus: ord.paymentStatus || ord.payment?.status || 'pending',
-      courier: ord.courier || ord.tracking?.courier || '',
-      trackingNumber: ord.trackingNumber || ord.tracking?.trackingNumber || '',
-      trackingUrl: ord.trackingUrl || ord.tracking?.trackingUrl || '',
-    }));
-  });
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [expandedId, setExpandedId] = useState(null);
@@ -73,6 +61,36 @@ export default function Orders() {
 
   // Tracking inputs per order
   const [trackingData, setTrackingData] = useState({});
+
+  // ── Fetch orders from live API ───────────────────────────────────────────────
+  const fetchOrders = useCallback(async () => {
+    setLoading(true);
+    try {
+      const result = await adminApi.getOrders({ limit: 500 });
+      // Normalise field names so the existing render logic works
+      const normalised = (Array.isArray(result) ? result : result?.data ?? []).map((ord) => ({
+        ...ord,
+        id: ord.orderNumber || ord.id,
+        customerName: ord.customer?.name || ord.customerName || 'Client',
+        customerEmail: ord.customer?.email || ord.customerEmail || '',
+        customerPhone: ord.customer?.phone || ord.customerPhone || ord.shippingAddress?.phone || '',
+        paymentMethod: ord.paymentMethod || 'Cash on Delivery',
+        paymentStatus: ord.paymentStatus || 'pending',
+        courier: ord.courier?.name || ord.courier || '',
+        trackingNumber: ord.courier?.trackingNumber || ord.trackingNumber || '',
+        trackingUrl: ord.courier?.trackingUrl || ord.trackingUrl || '',
+      }));
+      setOrders(normalised);
+    } catch (err) {
+      toast?.show('Failed to load orders: ' + err.message, 'error');
+    } finally {
+      setLoading(false);
+    }
+  }, [toast]);
+
+  useEffect(() => {
+    fetchOrders();
+  }, [fetchOrders]);
 
   const filterCounts = STATUS_FILTERS.map((sf) => ({
     ...sf,
@@ -88,7 +106,7 @@ export default function Orders() {
       const q = search.toLowerCase();
       const matchNum = ord.orderNumber?.toLowerCase().includes(q);
       const matchName = ord.customerName?.toLowerCase().includes(q);
-      const matchPhone = ord.shippingAddress?.phone?.includes(q);
+      const matchPhone = ord.customerPhone?.includes(q) || ord.shippingAddress?.phone?.includes(q);
       if (!matchNum && !matchName && !matchPhone) return false;
     }
     return true;
@@ -105,92 +123,137 @@ export default function Orders() {
     setStatusConfirm({ open: true, orderId, newStatus });
   };
 
-  const confirmStatusUpdate = () => {
+  const confirmStatusUpdate = async () => {
     const { orderId, newStatus } = statusConfirm;
-    setOrders((prev) =>
-      prev.map((ord) => {
-        if (ord.id === orderId) {
-          const historyEntry = {
-            status: newStatus,
-            at: new Date().toISOString(),
-            byName: admin?.name || 'Staff Member',
-            note: `Status updated to ${newStatus}`,
-          };
-          return {
-            ...ord,
-            status: newStatus,
-            timeline: [...(ord.timeline || []), historyEntry],
-          };
-        }
-        return ord;
-      })
-    );
-    toast?.show(`Order status updated to ${newStatus}`, 'success');
-    setStatusConfirm({ open: false, orderId: null, newStatus: '' });
+    try {
+      await adminApi.updateOrderStatus(orderId, { status: newStatus });
+      setOrders((prev) =>
+        prev.map((ord) => {
+          if (ord.id === orderId) {
+            const historyEntry = {
+              status: newStatus,
+              at: new Date().toISOString(),
+              byName: admin?.name || 'Staff Member',
+              note: `Status updated to ${newStatus}`,
+            };
+            return {
+              ...ord,
+              status: newStatus,
+              timeline: [...(ord.timeline || []), historyEntry],
+            };
+          }
+          return ord;
+        })
+      );
+      toast?.show(`Order status updated to ${newStatus}`, 'success');
+    } catch (err) {
+      toast?.show('Failed to update status: ' + err.message, 'error');
+    } finally {
+      setStatusConfirm({ open: false, orderId: null, newStatus: '' });
+    }
   };
 
   const handleCancelOrder = (orderId) => {
     setCancelConfirm({ open: true, orderId });
   };
 
-  const confirmCancel = () => {
+  const confirmCancel = async () => {
     const { orderId } = cancelConfirm;
-    setOrders((prev) =>
-      prev.map((ord) => (ord.id === orderId ? { ...ord, status: 'cancelled' } : ord))
-    );
-    toast?.show('Order cancelled and inventory restored', 'info');
-    setCancelConfirm({ open: false, orderId: null });
+    try {
+      await adminApi.updateOrderStatus(orderId, { status: 'cancelled', note: 'Cancelled by admin' });
+      setOrders((prev) =>
+        prev.map((ord) => (ord.id === orderId ? { ...ord, status: 'cancelled' } : ord))
+      );
+      toast?.show('Order cancelled and inventory restored', 'info');
+    } catch (err) {
+      toast?.show('Failed to cancel order: ' + err.message, 'error');
+    } finally {
+      setCancelConfirm({ open: false, orderId: null });
+    }
   };
 
-  const handlePaymentApproval = (orderId, approved) => {
-    setOrders((prev) =>
-      prev.map((ord) => {
-        if (ord.id === orderId) {
-          return {
-            ...ord,
-            paymentStatus: approved ? 'paid' : 'failed',
-          };
-        }
-        return ord;
-      })
-    );
-    toast?.show(approved ? 'Payment approved' : 'Payment rejected', approved ? 'success' : 'error');
+  const handlePaymentApproval = async (orderId, approved) => {
+    const paymentStatus = approved ? 'verified' : 'failed';
+    try {
+      await adminApi.updateOrderPayment(orderId, { paymentStatus });
+      setOrders((prev) =>
+        prev.map((ord) => {
+          if (ord.id === orderId) {
+            return {
+              ...ord,
+              paymentStatus,
+              status: approved && ord.status === 'payment_pending' ? 'confirmed' : ord.status,
+            };
+          }
+          return ord;
+        })
+      );
+      toast?.show(approved ? 'Payment approved ✓' : 'Payment rejected', approved ? 'success' : 'error');
+    } catch (err) {
+      toast?.show('Failed to update payment: ' + err.message, 'error');
+    }
   };
 
-  const handleSaveTracking = (orderId) => {
+  const handleSaveTracking = async (orderId) => {
     const data = trackingData[orderId] || {};
-    setOrders((prev) =>
-      prev.map((ord) => {
-        if (ord.id === orderId) {
-          return {
-            ...ord,
-            courier: data.courier || ord.courier,
-            trackingNumber: data.trackingNumber || ord.trackingNumber,
-            trackingUrl: data.trackingUrl || ord.trackingUrl,
-          };
-        }
-        return ord;
-      })
-    );
-    toast?.show('Tracking information updated', 'success');
+    try {
+      await adminApi.updateOrderTracking(orderId, {
+        courier: data.courier,
+        trackingNumber: data.trackingNumber,
+        trackingUrl: data.trackingUrl,
+      });
+      setOrders((prev) =>
+        prev.map((ord) => {
+          if (ord.id === orderId) {
+            return {
+              ...ord,
+              courier: data.courier || ord.courier,
+              trackingNumber: data.trackingNumber || ord.trackingNumber,
+              trackingUrl: data.trackingUrl || ord.trackingUrl,
+            };
+          }
+          return ord;
+        })
+      );
+      toast?.show('Tracking information updated', 'success');
+    } catch (err) {
+      toast?.show('Failed to save tracking: ' + err.message, 'error');
+    }
   };
 
   const handlePrint = (ord) => {
     window.print();
   };
 
+  if (loading) {
+    return (
+      <div className="flex flex-col items-center justify-center py-24 space-y-4">
+        <div className="w-8 h-8 border-2 border-gold border-t-transparent rounded-full animate-spin" />
+        <p className="text-sm text-taupe font-sans">Loading orders from Firestore…</p>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Orders"
-        subtitle="Process and track customer orders"
+        subtitle={`${orders.length} total orders — Process and track customer orders`}
         action={
-          <button
-            onClick={() => window.print()}
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-sans font-medium bg-paper border border-hairline text-taupe hover:text-ink hover:bg-cream rounded-md transition-colors"
-          >
-            <Printer size={15} /> Print Batch Slips
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={fetchOrders}
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-sans font-medium bg-paper border border-hairline text-taupe hover:text-ink hover:bg-cream rounded-md transition-colors"
+            >
+              <RefreshCw size={14} /> Refresh
+            </button>
+            <button
+              onClick={() => window.print()}
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-sans font-medium bg-paper border border-hairline text-taupe hover:text-ink hover:bg-cream rounded-md transition-colors"
+            >
+              <Printer size={15} /> Print Batch Slips
+            </button>
+          </div>
         }
       />
 
