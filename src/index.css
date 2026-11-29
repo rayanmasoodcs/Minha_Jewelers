@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-ivory: #FAF6EE;
+  --c-cream: #F3EAD8;
+  --c-champagne: #E8D0A3;
+  --c-mist: #EFE3DA;
+  --c-forest: #4A0E1B;
+  --c-emerald: #6B1829;
+  --c-deep: #2D0710;
+  --c-maroon: #7C1D2E;
+  --c-gold: #C9A253;
+  --c-ink: #241317;
+  --c-moss: #6B5357;
+  --c-hairline: #DFD1BE;
+  --c-leaf: #2F7A50;
+  --c-alert: #B3261E;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 12px 40px rgba(45, 7, 16, 0.08);
+}
+
+::selection {
+  background: var(--c-maroon);
+  color: var(--c-ivory);
+}
+
+html {
+  background: var(--c-ivory);
+  color: var(--c-ink);
+  scroll-behavior: smooth;
+  font-size: 16.5px;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 17.5px;
+  }
+}
+
+/* Custom delicate luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--c-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--c-hairline);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-gold);
+}
+
+/* Floating bottom-border input luxury pattern */
+.input-luxe {
+  background: transparent;
+  border-bottom: 1px solid var(--c-hairline);
+  color: var(--c-ink);
+  padding: 12px 0;
+  width: 100%;
+  transition: all 0.3s var(--ease-luxe);
+}
+
+.input-luxe:focus {
+  outline: none;
+  border-bottom-color: var(--c-gold);
+}
+
+/* Gold shimmer skeleton animation */
+@keyframes gold-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg,
+      #F3EAD8 0%,
+      #E8D0A3 50%,
+      #F3EAD8 100%);
+  background-size: 200% 100%;
+  animation: gold-shimmer 2.2s infinite ease-in-out;
+}
+
+/* Marquee infinite loop */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
