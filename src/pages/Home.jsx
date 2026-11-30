@@ -90,8 +90,6 @@ export default function Home() {
   const heroContentOpacity = useTransform(heroScrollProgress, [0, 0.85], [1, 0.2]);
 
   // Category & Banner carousels
-  const categorySliderRef = useRef(null);
-  const newArrivalsRef = useRef(null);
   const [promoIndex, setPromoIndex] = useState(0);
   const [isPromoPaused, setIsPromoPaused] = useState(false);
 
@@ -151,12 +149,12 @@ export default function Home() {
   };
 
   // Derived product lists from catalog
-  const newArrivals = PRODUCTS.filter((p) => p.isNew || p.badge === 'NEW').slice(0, 12);
-  const featuredProducts = PRODUCTS.filter((p) => (p.rating || 0) >= 4.8 && p.badge !== 'SALE').slice(0, 4);
-  const hotSellingProducts = PRODUCTS.filter((p) => p.isBestseller || p.badge === 'BESTSELLER' || p.badge === 'LOW STOCK').slice(0, 4);
-  const bestsellers = PRODUCTS.filter((p) => p.isBestseller || p.badge === 'BESTSELLER').slice(0, 4);
-  const saleProducts = PRODUCTS.filter((p) => p.badge === 'SALE' || (p.compareAtPrice && p.compareAtPrice > p.price)).slice(0, 4);
-  const occasionProducts = PRODUCTS.filter((p) => p.occasions && p.occasions.includes(activeOccasion)).slice(0, 4);
+  const newArrivals = PRODUCTS.filter((p) => p.isNew || p.badge === 'NEW').slice(0, 18);
+  const featuredProducts = PRODUCTS.filter((p) => (p.rating || 0) >= 4.8 && p.badge !== 'SALE').slice(0, 9);
+  const hotSellingProducts = PRODUCTS.filter((p) => p.isBestseller || p.badge === 'BESTSELLER' || p.badge === 'LOW STOCK').slice(0, 9);
+  const bestsellers = PRODUCTS.filter((p) => p.isBestseller || p.badge === 'BESTSELLER').slice(0, 9);
+  const saleProducts = PRODUCTS.filter((p) => p.badge === 'SALE' || (p.compareAtPrice && p.compareAtPrice > p.price)).slice(0, 9);
+  const occasionProducts = PRODUCTS.filter((p) => p.occasions && p.occasions.includes(activeOccasion)).slice(0, 8);
 
   const trendingTabs = [
     { id: 'all', name: 'All Trending' },
@@ -176,13 +174,6 @@ export default function Home() {
       : activeTrendingCat === 'featured'
       ? PRODUCTS.filter((p) => (p.rating || 0) >= 4.8).slice(0, 8)
       : PRODUCTS.filter((p) => p.category === activeTrendingCat).slice(0, 8);
-
-  const scrollContainer = (ref, direction, distance = 340) => {
-    if (ref.current) {
-      const offset = direction === 'left' ? -distance : distance;
-      ref.current.scrollBy({ left: offset, behavior: 'smooth' });
-    }
-  };
 
   const nextPromo = () => setPromoIndex((prev) => (prev + 1) % promoBanners.length);
   const prevPromo = () => setPromoIndex((prev) => (prev - 1 + promoBanners.length) % promoBanners.length);
@@ -318,41 +309,21 @@ export default function Home() {
               >
                 View All &rarr;
               </Link>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => scrollContainer(newArrivalsRef, 'left')}
-                  className="w-10 h-10 border border-hairline flex items-center justify-center hover:border-forest text-ink hover:text-forest transition-colors bg-ivory"
-                  aria-label="Previous new arrivals"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => scrollContainer(newArrivalsRef, 'right')}
-                  className="w-10 h-10 border border-hairline flex items-center justify-center hover:border-forest text-ink hover:text-forest transition-colors bg-ivory"
-                  aria-label="Next new arrivals"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
             </div>
           </div>
 
-          <div
-            ref={newArrivalsRef}
-            className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-none -mx-6 px-6 lg:-mx-12 lg:px-12"
-          >
-            {newArrivals.map((product, idx) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, x: reduceMotion ? 0 : 40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-5% 0px' }}
-                transition={{ duration: dur.base, ease, delay: Math.min(idx * 0.07, 0.42) }}
-                className="w-[260px] sm:w-[290px] flex-shrink-0 snap-start"
-              >
-                <ProductCard product={product} />
-              </motion.div>
-            ))}
+          {/* New Arrivals — Infinite Auto-Scroll Marquee */}
+          <div className="overflow-hidden -mx-6 lg:-mx-12">
+            <div className={`animate-marquee-products gap-6 pb-4 ${reduceMotion ? 'flex overflow-x-auto scrollbar-none px-6 lg:px-12' : ''}`}>
+              {[...newArrivals, ...newArrivals].map((product, idx) => (
+                <div
+                  key={`new-${idx}`}
+                  className="w-[260px] sm:w-[290px] flex-shrink-0"
+                >
+                  <ProductCard product={product} />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -381,60 +352,39 @@ export default function Home() {
                 >
                   All Categories <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => scrollContainer(categorySliderRef, 'left', 320)}
-                    className="w-9 h-9 border border-hairline flex items-center justify-center hover:border-forest text-ink hover:text-forest transition-colors bg-ivory"
-                    aria-label="Scroll categories left"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => scrollContainer(categorySliderRef, 'right', 320)}
-                    className="w-9 h-9 border border-hairline flex items-center justify-center hover:border-forest text-ink hover:text-forest transition-colors bg-ivory"
-                    aria-label="Scroll categories right"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
               </div>
             </div>
           </Reveal>
 
-          {/* Horizontal Category Strip across all 11 Catalog Categories */}
-          <div
-            ref={categorySliderRef}
-            className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-none -mx-6 px-6 lg:mx-0 lg:px-0"
-          >
-            {CATEGORIES.map((cat, idx) => (
-              <motion.div
-                key={cat.id}
-                initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-5% 0px' }}
-                transition={{ duration: dur.base, ease, delay: Math.min(idx * 0.05, 0.35) }}
-                className="w-[155px] sm:w-[185px] flex-shrink-0 snap-start"
-              >
-                <Link to={`/shop?category=${cat.slug}`} className="group block text-center">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-cream border border-hairline group-hover:border-gold transition-colors duration-500">
-                    <img
-                      src={cat.image}
-                      alt={cat.name}
-                      className="w-full h-full object-cover transition-transform duration-700 ease-luxe group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-deep/65 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
-                    <span className="absolute bottom-3 left-3 right-3 text-[10px] uppercase tracking-label text-champagne font-medium">
-                      {cat.count} Pieces
-                    </span>
-                  </div>
-                  <h3 className="font-display text-lg text-forest font-semibold mt-3 group-hover:text-maroon transition-colors">
-                    {cat.name}
-                  </h3>
-                  <span className="block h-[1px] w-0 bg-gold mx-auto mt-1 transition-all duration-300 ease-luxe group-hover:w-10" />
-                </Link>
-              </motion.div>
-            ))}
+          {/* Horizontal Category Strip — Infinite Auto-Scroll Marquee */}
+          <div className="overflow-hidden -mx-6 lg:-mx-12">
+            <div className={`animate-marquee-slow gap-5 ${reduceMotion ? 'flex overflow-x-auto scrollbar-none px-6 lg:px-12' : ''}`}>
+              {[...CATEGORIES, ...CATEGORIES].map((cat, idx) => (
+                <div
+                  key={`cat-${idx}`}
+                  className="w-[155px] sm:w-[185px] flex-shrink-0"
+                >
+                  <Link to={`/shop?category=${cat.slug}`} className="group block text-center px-2.5">
+                    <div className="relative aspect-[4/5] w-full overflow-hidden bg-cream border border-hairline group-hover:border-gold transition-colors duration-500">
+                      <img
+                        src={cat.image}
+                        alt={cat.name}
+                        className="w-full h-full object-cover transition-transform duration-700 ease-luxe group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-deep/65 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                      <span className="absolute bottom-3 left-3 right-3 text-[10px] uppercase tracking-label text-champagne font-medium">
+                        {cat.count} Pieces
+                      </span>
+                    </div>
+                    <h3 className="font-display text-lg text-forest font-semibold mt-3 group-hover:text-maroon transition-colors">
+                      {cat.name}
+                    </h3>
+                    <span className="block h-[1px] w-0 bg-gold mx-auto mt-1 transition-all duration-300 ease-luxe group-hover:w-10" />
+                  </Link>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -662,18 +612,18 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8">
-            {featuredProducts.map((product, idx) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, x: reduceMotion ? 0 : idx % 2 === 0 ? -30 : 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-5% 0px' }}
-                transition={{ duration: dur.base, ease, delay: idx * 0.07 }}
-              >
-                <ProductCard product={product} />
-              </motion.div>
-            ))}
+          {/* Featured Products — Infinite Auto-Scroll Marquee */}
+          <div className="overflow-hidden -mx-6 lg:-mx-12">
+            <div className={`animate-marquee-products gap-6 pb-4 ${reduceMotion ? 'flex overflow-x-auto scrollbar-none px-6 lg:px-12' : ''}`}>
+              {[...featuredProducts, ...featuredProducts].map((product, idx) => (
+                <div
+                  key={`feat-${idx}`}
+                  className="w-[240px] sm:w-[270px] flex-shrink-0"
+                >
+                  <ProductCard product={product} />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -703,18 +653,18 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8">
-            {hotSellingProducts.map((product, idx) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, x: reduceMotion ? 0 : idx % 2 === 0 ? -30 : 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-5% 0px' }}
-                transition={{ duration: dur.base, ease, delay: idx * 0.07 }}
-              >
-                <ProductCard product={product} />
-              </motion.div>
-            ))}
+          {/* Hot Selling — Infinite Auto-Scroll Marquee (reverse direction) */}
+          <div className="overflow-hidden -mx-6 lg:-mx-12">
+            <div className={`animate-marquee-products-reverse gap-6 pb-4 ${reduceMotion ? 'flex overflow-x-auto scrollbar-none px-6 lg:px-12' : ''}`}>
+              {[...hotSellingProducts, ...hotSellingProducts].map((product, idx) => (
+                <div
+                  key={`hot-${idx}`}
+                  className="w-[240px] sm:w-[270px] flex-shrink-0"
+                >
+                  <ProductCard product={product} />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -773,11 +723,20 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: reduceMotion ? 0 : -10 }}
               transition={{ duration: 0.35, ease }}
-              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8"
             >
-              {(activeShowcase === 'bestsellers' ? bestsellers : saleProducts).map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+              {/* Bestsellers / Sale — Infinite marquee */}
+              <div className="overflow-hidden -mx-6 lg:-mx-12">
+                <div className={`animate-marquee-products gap-6 pb-4 ${reduceMotion ? 'flex overflow-x-auto scrollbar-none px-6 lg:px-12' : ''}`}>
+                  {(() => {
+                    const items = activeShowcase === 'bestsellers' ? bestsellers : saleProducts;
+                    return [...items, ...items].map((product, idx) => (
+                      <div key={`show-${activeShowcase}-${idx}`} className="w-[240px] sm:w-[270px] flex-shrink-0">
+                        <ProductCard product={product} />
+                      </div>
+                    ));
+                  })()}
+                </div>
+              </div>
             </motion.div>
           </AnimatePresence>
 
@@ -840,11 +799,21 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: reduceMotion ? 0 : -12 }}
               transition={{ duration: 0.35, ease }}
-              className="grid grid-cols-2 md:grid-cols-4 gap-6"
             >
-              {occasionProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+              {/* Occasion Products — Infinite marquee */}
+              <div className="overflow-hidden -mx-6 lg:-mx-12">
+                <div className={`animate-marquee-slow gap-6 pb-4 ${reduceMotion ? 'flex overflow-x-auto scrollbar-none px-6 lg:px-12' : ''}`}>
+                  {(() => {
+                    const items = occasionProducts.length ? occasionProducts : [];
+                    const doubled = [...items, ...items];
+                    return doubled.map((product, idx) => (
+                      <div key={`occ-${activeOccasion}-${idx}`} className="w-[220px] sm:w-[250px] flex-shrink-0">
+                        <ProductCard product={product} />
+                      </div>
+                    ));
+                  })()}
+                </div>
+              </div>
             </motion.div>
           </AnimatePresence>
         </div>
@@ -1037,31 +1006,28 @@ export default function Home() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            {homeContent.galleryImages.map((imgUrl, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-5% 0px' }}
-                transition={{ duration: dur.base, ease, delay: Math.min(i * 0.06, 0.35) }}
-              >
-                <Link
-                  to="/shop"
-                  className="aspect-square bg-cream overflow-hidden group relative block"
-                >
-                  <img
-                    src={imgUrl}
-                    alt={`${BRAND.name} community story ${i + 1}`}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-luxe group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-deep/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-ivory">
-                    <span className="text-xs uppercase tracking-label font-medium">Shop Look</span>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
+          {/* Social Gallery — Infinite Auto-Scroll Marquee (slow reverse) */}
+          <div className="overflow-hidden -mx-6 lg:-mx-12">
+            <div className={`animate-marquee-products-reverse gap-4 pb-2 ${reduceMotion ? 'flex overflow-x-auto scrollbar-none px-6 lg:px-12' : ''}`}>
+              {[...homeContent.galleryImages, ...homeContent.galleryImages].map((imgUrl, i) => (
+                <div key={`gal-${i}`} className="w-[220px] sm:w-[260px] aspect-square flex-shrink-0">
+                  <Link
+                    to="/shop"
+                    className="aspect-square bg-cream overflow-hidden group relative block w-full h-full"
+                  >
+                    <img
+                      src={imgUrl}
+                      alt={`${BRAND.name} community story ${(i % homeContent.galleryImages.length) + 1}`}
+                      className="w-full h-full object-cover transition-transform duration-500 ease-luxe group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-deep/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-ivory">
+                      <span className="text-xs uppercase tracking-label font-medium">Shop Look</span>
+                    </div>
+                  </Link>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

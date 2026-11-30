@@ -188,9 +188,50 @@ html {
 .scrollbar-none::-webkit-scrollbar { display: none; }
 .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
 
+/* ── Infinite auto-scroll — Category cards (slow, elegant) ── */
+@keyframes marquee-slow {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-slow 40s linear infinite;
+}
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+/* ── Infinite auto-scroll — Product cards (medium) ── */
+@keyframes marquee-products {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee-products {
+  display: flex;
+  width: max-content;
+  animation: marquee-products 55s linear infinite;
+}
+.animate-marquee-products:hover {
+  animation-play-state: paused;
+}
+
+/* ── Infinite auto-scroll — reverse (right → left → right) ── */
+@keyframes marquee-products-reverse {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+.animate-marquee-products-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-products-reverse 55s linear infinite;
+}
+.animate-marquee-products-reverse:hover {
+  animation-play-state: paused;
+}
+
 /* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {

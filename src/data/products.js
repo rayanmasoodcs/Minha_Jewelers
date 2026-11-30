@@ -8,77 +8,77 @@ export const CATEGORIES = [
     "name": "Rings",
     "slug": "rings",
     "count": 8,
-    "image": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=900&auto=format&fit=crop"
+    "image": "/images/products/gold-tone-pearlescent-centre-ring.jpeg"
   },
   {
     "id": "necklaces",
     "name": "Necklaces",
     "slug": "necklaces",
     "count": 1,
-    "image": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=900&auto=format&fit=crop"
+    "image": "/images/products/gold-floral-circle-pendant-necklace.jpeg"
   },
   {
     "id": "earrings",
     "name": "Earrings",
     "slug": "earrings",
     "count": 5,
-    "image": "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=900&auto=format&fit=crop"
+    "image": "/images/products/emerald-green-flower-stud-earrings.jpeg"
   },
   {
     "id": "bracelets",
     "name": "Bracelets & Bangles",
     "slug": "bracelets",
     "count": 0,
-    "image": "https://images.unsplash.com/photo-1611591475824-340801a23864?q=80&w=900&auto=format&fit=crop"
+    "image": "/images/products/emerald-green-pearl-border-kangan-pair.jpeg"
   },
   {
     "id": "sets",
     "name": "Bridal & Gift Sets",
     "slug": "sets",
     "count": 1,
-    "image": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=900&auto=format&fit=crop"
+    "image": "/images/products/silver-floral-pendant-stud-set.jpeg"
   },
   {
     "id": "bangles",
     "name": "Bangles",
     "slug": "bangles",
     "count": 3,
-    "image": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=900&auto=format&fit=crop"
+    "image": "/images/products/midnight-blue-pearl-kangan-pair.jpeg"
   },
   {
     "id": "anklets",
     "name": "Anklets",
     "slug": "anklets",
     "count": 0,
-    "image": "https://images.unsplash.com/photo-1611591475824-340801a23864?q=80&w=900&auto=format&fit=crop"
+    "image": "/images/products/antique-gold-floral-kangan-set.jpeg"
   },
   {
     "id": "pendants",
     "name": "Pendants",
     "slug": "pendants",
     "count": 0,
-    "image": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=900&auto=format&fit=crop"
+    "image": "/images/products/gold-floral-circle-pendant-necklace.jpeg"
   },
   {
     "id": "bridal-sets",
     "name": "Bridal Sets",
     "slug": "bridal-sets",
     "count": 0,
-    "image": "https://images.unsplash.com/photo-1543294001-f7cd5d7fb516?q=80&w=900&auto=format&fit=crop"
+    "image": "/images/products/antique-gold-floral-kangan-set.jpeg"
   },
   {
     "id": "maang-tikka",
     "name": "Maang Tikka",
     "slug": "maang-tikka",
     "count": 0,
-    "image": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=900&auto=format&fit=crop"
+    "image": "/images/products/clear-crystal-flower-stud-earrings.jpeg"
   },
   {
     "id": "chains",
     "name": "Chains",
     "slug": "chains",
     "count": 0,
-    "image": "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?q=80&w=900&auto=format&fit=crop"
+    "image": "/images/products/gold-floral-circle-pendant-necklace.jpeg"
   }
 ];
 

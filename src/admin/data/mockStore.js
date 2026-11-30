@@ -10,7 +10,7 @@ export const mockData = {
     "name": "Rings",
     "slug": "rings",
     "description": "Exquisite handcrafted rings by Minha Jewellers.",
-    "imageUrl": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=900&auto=format&fit=crop",
+    "imageUrl": "/images/products/gold-tone-pearlescent-centre-ring.jpeg",
     "active": true,
     "productCount": 8
   },
@@ -19,7 +19,7 @@ export const mockData = {
     "name": "Necklaces",
     "slug": "necklaces",
     "description": "Exquisite handcrafted necklaces by Minha Jewellers.",
-    "imageUrl": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=900&auto=format&fit=crop",
+    "imageUrl": "/images/products/gold-floral-circle-pendant-necklace.jpeg",
     "active": true,
     "productCount": 1
   },
@@ -28,7 +28,7 @@ export const mockData = {
     "name": "Earrings",
     "slug": "earrings",
     "description": "Exquisite handcrafted earrings by Minha Jewellers.",
-    "imageUrl": "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=900&auto=format&fit=crop",
+    "imageUrl": "/images/products/emerald-green-flower-stud-earrings.jpeg",
     "active": true,
     "productCount": 5
   },
@@ -37,7 +37,7 @@ export const mockData = {
     "name": "Bracelets & Bangles",
     "slug": "bracelets",
     "description": "Exquisite handcrafted bracelets & bangles by Minha Jewellers.",
-    "imageUrl": "https://images.unsplash.com/photo-1611591475824-340801a23864?q=80&w=900&auto=format&fit=crop",
+    "imageUrl": "/images/products/emerald-green-pearl-border-kangan-pair.jpeg",
     "active": true,
     "productCount": 0
   },
@@ -46,7 +46,7 @@ export const mockData = {
     "name": "Bridal & Gift Sets",
     "slug": "sets",
     "description": "Exquisite handcrafted bridal & gift sets by Minha Jewellers.",
-    "imageUrl": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=900&auto=format&fit=crop",
+    "imageUrl": "/images/products/silver-floral-pendant-stud-set.jpeg",
     "active": true,
     "productCount": 1
   },
@@ -55,7 +55,7 @@ export const mockData = {
     "name": "Bangles",
     "slug": "bangles",
     "description": "Exquisite handcrafted bangles by Minha Jewellers.",
-    "imageUrl": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=900&auto=format&fit=crop",
+    "imageUrl": "/images/products/midnight-blue-pearl-kangan-pair.jpeg",
     "active": true,
     "productCount": 3
   },
@@ -64,7 +64,7 @@ export const mockData = {
     "name": "Anklets",
     "slug": "anklets",
     "description": "Exquisite handcrafted anklets by Minha Jewellers.",
-    "imageUrl": "https://images.unsplash.com/photo-1611591475824-340801a23864?q=80&w=900&auto=format&fit=crop",
+    "imageUrl": "/images/products/antique-gold-floral-kangan-set.jpeg",
     "active": true,
     "productCount": 0
   },
@@ -73,7 +73,7 @@ export const mockData = {
     "name": "Pendants",
     "slug": "pendants",
     "description": "Exquisite handcrafted pendants by Minha Jewellers.",
-    "imageUrl": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=900&auto=format&fit=crop",
+    "imageUrl": "/images/products/gold-floral-circle-pendant-necklace.jpeg",
     "active": true,
     "productCount": 0
   },
@@ -82,7 +82,7 @@ export const mockData = {
     "name": "Bridal Sets",
     "slug": "bridal-sets",
     "description": "Exquisite handcrafted bridal sets by Minha Jewellers.",
-    "imageUrl": "https://images.unsplash.com/photo-1543294001-f7cd5d7fb516?q=80&w=900&auto=format&fit=crop",
+    "imageUrl": "/images/products/antique-gold-floral-kangan-set.jpeg",
     "active": true,
     "productCount": 0
   },
@@ -91,7 +91,7 @@ export const mockData = {
     "name": "Maang Tikka",
     "slug": "maang-tikka",
     "description": "Exquisite handcrafted maang tikka by Minha Jewellers.",
-    "imageUrl": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=900&auto=format&fit=crop",
+    "imageUrl": "/images/products/clear-crystal-flower-stud-earrings.jpeg",
     "active": true,
     "productCount": 0
   },
@@ -100,7 +100,7 @@ export const mockData = {
     "name": "Chains",
     "slug": "chains",
     "description": "Exquisite handcrafted chains by Minha Jewellers.",
-    "imageUrl": "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?q=80&w=900&auto=format&fit=crop",
+    "imageUrl": "/images/products/gold-floral-circle-pendant-necklace.jpeg",
     "active": true,
     "productCount": 0
   }

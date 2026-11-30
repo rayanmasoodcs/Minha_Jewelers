@@ -49,11 +49,16 @@ export const DEFAULT_HOME_CONTENT = {
   philosophyBody:
     "We believe everyday jewelry shouldn't be fragile, nor should it lose its golden warmth after a summer afternoon. Each piece is cast in hypoallergenic metals and coated with resilient microscopic sealants.",
   galleryImages: [
-    'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=600&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=600&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=600&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1611591475824-340801a23864?q=80&w=600&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=600&auto=format&fit=crop',
+    '/images/products/gold-tone-pearlescent-centre-ring.jpeg',
+    '/images/products/amber-clear-stone-flower-stud-earrings.jpeg',
+    '/images/products/gold-floral-circle-pendant-necklace.jpeg',
+    '/images/products/emerald-green-pearl-border-kangan-pair.jpeg',
+    '/images/products/clear-crystal-flower-stud-earrings.jpeg',
+    '/images/products/antique-gold-floral-kangan-set.jpeg',
+    '/images/products/pink-centre-pave-star-stud-earrings.jpeg',
+    '/images/products/silver-floral-pendant-stud-set.jpeg',
+    '/images/products/pearl-style-heart-ring.jpeg',
+    '/images/products/midnight-blue-pearl-kangan-pair.jpeg',
   ],
 };
 
