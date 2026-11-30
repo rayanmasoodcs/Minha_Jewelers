@@ -7,7 +7,7 @@ export const CATEGORIES = [
     "id": "rings",
     "name": "Rings",
     "slug": "rings",
-    "count": 5,
+    "count": 8,
     "image": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=900&auto=format&fit=crop"
   },
   {
@@ -21,7 +21,7 @@ export const CATEGORIES = [
     "id": "earrings",
     "name": "Earrings",
     "slug": "earrings",
-    "count": 0,
+    "count": 5,
     "image": "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=900&auto=format&fit=crop"
   },
   {
@@ -98,6 +98,387 @@ export const OCCASIONS = [
 ];
 
 export const PRODUCTS = [
+  {
+    "id": "mj-011",
+    "sku": "MJ-011",
+    "slug": "emerald-green-flower-stud-earrings",
+    "name": "Silver-Tone Emerald-Green Flower Stud Earrings",
+    "tagline": "Includes: 1 pair of stud earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": true,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "Deep green petal-shaped stones are arranged in layers around a sparkling clear centre stone, with small clear accents between the petals and a fine beaded edge. A compact, elegant stud that adds a rich pop of colour to sarees, formal suits and evening outfits.",
+    "details": [
+      "Includes: 1 pair of stud earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/emerald-green-flower-stud-earrings.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "earrings",
+      "silver-tone"
+    ],
+    "created_at": "2026-11-30"
+  },
+  {
+    "id": "mj-012",
+    "sku": "MJ-012",
+    "slug": "pink-centre-pave-star-stud-earrings",
+    "name": "Silver-Tone Pavé Star Stud Earrings with Pink Centre",
+    "tagline": "Includes: 1 pair of stud earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "Softly rounded star-shaped studs are set with rows of tiny clear stones, with a small cluster of fuchsia-pink stones at the centre of each. Playful yet polished, they are easy to wear every day and sparkle just as well with festive outfits.",
+    "details": [
+      "Includes: 1 pair of stud earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/pink-centre-pave-star-stud-earrings.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "earrings",
+      "silver-tone"
+    ],
+    "created_at": "2026-11-30"
+  },
+  {
+    "id": "mj-013",
+    "sku": "MJ-013",
+    "slug": "amber-clear-stone-flower-stud-earrings",
+    "name": "Silver-Tone Amber & Clear Stone Flower Stud Earrings",
+    "tagline": "Includes: 1 pair of stud earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "Warm amber-brown petal-shaped stones surround a bright clear centre stone, finished with small clear accents and a delicate beaded border. The rich colour pairs beautifully with sarees, festive suits and Eid outfits.",
+    "details": [
+      "Includes: 1 pair of stud earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/amber-clear-stone-flower-stud-earrings.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "earrings",
+      "silver-tone"
+    ],
+    "created_at": "2026-11-30"
+  },
+  {
+    "id": "mj-014",
+    "sku": "MJ-014",
+    "slug": "clear-crystal-flower-stud-earrings",
+    "name": "Silver-Tone Clear Crystal Flower Stud Earrings",
+    "tagline": "Includes: 1 pair of stud earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": true,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "Layers of clear, petal-shaped stones form a full, sparkling flower, with round accent stones and a fine beaded edge around the outside. A classic statement stud for weddings, parties and formal occasions.",
+    "details": [
+      "Includes: 1 pair of stud earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/clear-crystal-flower-stud-earrings.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "earrings",
+      "silver-tone"
+    ],
+    "created_at": "2026-11-30"
+  },
+  {
+    "id": "mj-015",
+    "sku": "MJ-015",
+    "slug": "black-centre-pave-star-stud-earrings",
+    "name": "Silver-Tone Pavé Star Stud Earrings with Black Centre",
+    "tagline": "Includes: 1 pair of stud earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "Softly rounded star-shaped studs are covered in tiny clear stones, with a small cluster of black stones at the centre of each for a bold contrast. A versatile pair that works with both everyday looks and evening wear.",
+    "details": [
+      "Includes: 1 pair of stud earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/black-centre-pave-star-stud-earrings.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "earrings",
+      "silver-tone"
+    ],
+    "created_at": "2026-11-30"
+  },
+  {
+    "id": "mj-016",
+    "sku": "MJ-016",
+    "slug": "gold-tone-textured-border-pearl-style-ring",
+    "name": "Gold-Tone Pearl-Style Ring with Textured Border",
+    "tagline": "Includes: 1 ring.",
+    "category": "rings",
+    "categoryName": "Rings",
+    "price": 599,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "gifting"
+    ],
+    "material": "Gold-Tone Plated Alloy, Faux Pearls",
+    "finish": "Gold-Tone Alloy",
+    "finishes": [
+      "Gold-Tone Alloy"
+    ],
+    "sizes": [
+      "Adjustable"
+    ],
+    "stock": 20,
+    "description": "A large, softly irregular pearl-style centre with a creamy ivory sheen is framed by a fine textured gold-tone border, with a small gold bead detail on the side. Wear it on its own as a statement piece with sarees, lehengas or simple formal outfits.",
+    "details": [
+      "Includes: 1 ring.",
+      "Finish: Gold-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/gold-tone-textured-border-pearl-style-ring.jpeg"
+    ],
+    "tags": [
+      "rings",
+      "ring",
+      "gold-tone"
+    ],
+    "created_at": "2026-11-30"
+  },
+  {
+    "id": "mj-017",
+    "sku": "MJ-017",
+    "slug": "gold-tone-wavy-frame-pearl-style-ring",
+    "name": "Gold-Tone Wavy-Frame Pearl-Style Ring",
+    "tagline": "Includes: 1 ring.",
+    "category": "rings",
+    "categoryName": "Rings",
+    "price": 599,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "gifting"
+    ],
+    "material": "Gold-Tone Plated Alloy, Faux Pearls",
+    "finish": "Gold-Tone Alloy",
+    "finishes": [
+      "Gold-Tone Alloy"
+    ],
+    "sizes": [
+      "Adjustable"
+    ],
+    "stock": 20,
+    "description": "An elongated, rounded-rectangle pearl-style centre sits in a softly wavy gold-tone frame, with a split band for an airy, sculptural finish. A bold, modern ring that stands out on its own or with simple gold-tone jewellery.",
+    "details": [
+      "Includes: 1 ring.",
+      "Finish: Gold-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/gold-tone-wavy-frame-pearl-style-ring.jpeg"
+    ],
+    "tags": [
+      "rings",
+      "ring",
+      "gold-tone"
+    ],
+    "created_at": "2026-11-30"
+  },
+  {
+    "id": "mj-018",
+    "sku": "MJ-018",
+    "slug": "pearl-style-ring-with-accent-stone",
+    "name": "Gold-Tone Pearl-Style Ring with Accent Stone",
+    "tagline": "Includes: 1 ring.",
+    "category": "rings",
+    "categoryName": "Rings",
+    "price": 599,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "gifting"
+    ],
+    "material": "Gold-Tone Plated Alloy, Faux Pearls",
+    "finish": "Gold-Tone Alloy",
+    "finishes": [
+      "Gold-Tone Alloy"
+    ],
+    "sizes": [
+      "Adjustable"
+    ],
+    "stock": 20,
+    "description": "A softly shaped, cloud-like pearl-style centre is held in a flowing gold-tone setting, with a small sparkling clear stone set just above it. A delicate, modern ring for everyday wear or for adding a subtle touch of shine to festive outfits.",
+    "details": [
+      "Includes: 1 ring.",
+      "Finish: Gold-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/pearl-style-ring-with-accent-stone.jpeg"
+    ],
+    "tags": [
+      "rings",
+      "ring",
+      "gold-tone"
+    ],
+    "created_at": "2026-11-30"
+  },
   {
     "id": "mj-001",
     "sku": "MJ-001",
