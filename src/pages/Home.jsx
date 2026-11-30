@@ -60,16 +60,16 @@ const CRAFT_ITEMS = [
 
 const HERO_IMAGES = [
   {
-    src: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1800&auto=format&fit=crop',
-    alt: 'Warm jewelry atelier mood',
+    src: '/images/banners/banner-pearl-lady.jpg',
+    alt: 'Minha Jewellers — Pearl necklace and earring editorial',
   },
   {
-    src: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1800&auto=format&fit=crop',
-    alt: '18k gold pendant and necklace curation',
+    src: '/images/banners/banner-pearl-earring-ring.jpg',
+    alt: 'Minha Jewellers — Pearl earrings and ring on red silk',
   },
   {
-    src: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1800&auto=format&fit=crop',
-    alt: 'Handcrafted gold jewelry collection',
+    src: '/images/banners/banner-pearl-necklace.jpg',
+    alt: 'Minha Jewellers — Gold pearl station necklace on red silk',
   },
 ];
 
