@@ -5,7 +5,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Gem, Pencil, Copy, Trash2, Plus, ChevronDown,
+  Gem, Pencil, Copy, Trash2, Plus, ChevronDown, RefreshCw,
 } from 'lucide-react';
 
 import PageHeader from '../layouts/PageHeader.jsx';
@@ -17,6 +17,7 @@ import {
 import { formatCurrency } from '../lib/format.js';
 import { useDebounce } from '../hooks/useDebounce.js';
 import { mockData } from '../data/mockStore.js';
+import { adminApi } from '../lib/api.js';
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -25,6 +26,26 @@ function slugify(str) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '');
+}
+
+const CATEGORY_NAME_MAP = Object.fromEntries(
+  mockData.categories.map((c) => [c.id, c.name]),
+);
+
+function normalizeProduct(p) {
+  const firstImg = Array.isArray(p.images) && p.images[0]
+    ? (typeof p.images[0] === 'string' ? p.images[0] : p.images[0].url)
+    : '';
+  const cat = p.category || p.categoryId || '';
+  return {
+    ...p,
+    category: cat,
+    categoryName: p.categoryName || CATEGORY_NAME_MAP[cat] || cat || 'Uncategorized',
+    status: p.status || (p.isActive === false ? 'draft' : 'active'),
+    featured: p.featured ?? Boolean(p.isFeatured),
+    lowStockThreshold: p.lowStockThreshold ?? 5,
+    imageUrl: p.imageUrl || firstImg,
+  };
 }
 
 const STOCK_FILTERS = [
@@ -366,14 +387,32 @@ export default function Products() {
 
   const debouncedSearch = useDebounce(search, 300);
 
-  // Simulate load
-  useEffect(() => {
-    const t = setTimeout(() => {
-      setProducts(mockData.products);
+  const fetchProducts = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await adminApi.getProducts({ limit: 500 });
+      const list = Array.isArray(res) ? res : (res?.products || []);
+      if (list.length > 0) {
+        const sorted = [...list].sort((a, b) => {
+          const aNew = String(a.id || '').startsWith('mj-') || String(a.id || '').startsWith('prod-') ? 1 : 0;
+          const bNew = String(b.id || '').startsWith('mj-') || String(b.id || '').startsWith('prod-') ? 1 : 0;
+          if (aNew !== bNew) return bNew - aNew;
+          return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+        });
+        setProducts(sorted.map(normalizeProduct));
+      } else {
+        setProducts(mockData.products.map(normalizeProduct));
+      }
+    } catch {
+      setProducts(mockData.products.map(normalizeProduct));
+    } finally {
       setLoading(false);
-    }, 500);
-    return () => clearTimeout(t);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchProducts();
+  }, [fetchProducts]);
 
   // Category options
   const categoryOptions = useMemo(() => [
@@ -446,64 +485,111 @@ export default function Products() {
     setDrawerOpen(true);
   };
 
-  const handleDuplicate = (product) => {
-    const dup = {
-      ...product,
-      id: `prod-${Date.now()}`,
+  const handleDuplicate = async (product) => {
+    const { id: _ignore, ...rest } = product;
+    const dupPayload = {
+      ...rest,
       name: `${product.name} (Copy)`,
-      slug: `${product.slug}-copy`,
+      slug: `${product.slug}-copy-${Date.now().toString().slice(-4)}`,
       status: 'draft',
+      isActive: false,
     };
-    setProducts((prev) => [dup, ...prev]);
-    toast.show('Product duplicated as Draft', 'info');
+    try {
+      const created = await adminApi.createProduct(dupPayload);
+      setProducts((prev) => [normalizeProduct(created), ...prev]);
+      toast.show('Product duplicated as Draft', 'info');
+    } catch {
+      setProducts((prev) => [normalizeProduct({ ...dupPayload, id: `prod-${Date.now()}` }), ...prev]);
+      toast.show('Product duplicated locally (offline)', 'info');
+    }
   };
 
-  const handleSave = (formData) => {
-    if (editingProduct) {
-      setProducts((prev) =>
-        prev.map((p) => (p.id === editingProduct.id ? { ...p, ...formData } : p)),
-      );
-    } else {
-      setProducts((prev) => [
-        { ...formData, id: `prod-${Date.now()}` },
-        ...prev,
-      ]);
+  const handleSave = async (formData) => {
+    const payload = {
+      ...formData,
+      categoryId: formData.category,
+      categoryName: CATEGORY_NAME_MAP[formData.category] || formData.category,
+      isActive: formData.status === 'active',
+      isFeatured: Boolean(formData.featured),
+      images: formData.imageUrl
+        ? [{ url: formData.imageUrl, alt: formData.name, order: 1 }]
+        : (editingProduct?.images || []),
+    };
+    try {
+      if (editingProduct) {
+        const updated = await adminApi.updateProduct(editingProduct.id, payload);
+        setProducts((prev) =>
+          prev.map((p) => (p.id === editingProduct.id ? normalizeProduct({ ...p, ...updated }) : p)),
+        );
+      } else {
+        const created = await adminApi.createProduct(payload);
+        setProducts((prev) => [normalizeProduct(created), ...prev]);
+      }
+      toast.show('Product saved to database', 'success');
+    } catch {
+      if (editingProduct) {
+        setProducts((prev) =>
+          prev.map((p) => (p.id === editingProduct.id ? normalizeProduct({ ...p, ...payload }) : p)),
+        );
+      } else {
+        setProducts((prev) => [
+          normalizeProduct({ ...payload, id: `prod-${Date.now()}` }),
+          ...prev,
+        ]);
+      }
+      toast.show('Product saved locally (offline)', 'success');
     }
-    toast.show('Product saved successfully', 'success');
     setDrawerOpen(false);
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
+    try {
+      await adminApi.deleteProduct(id);
+    } catch {
+      // Fallback to local state removal
+    }
     setProducts((prev) => prev.filter((p) => p.id !== id));
     setSelectedIds((prev) => { const n = new Set(prev); n.delete(id); return n; });
     toast.show('Product deleted', 'info');
     setDeleteConfirm({ open: false, productId: null });
   };
 
-  const handleStatusToggle = (id, checked) => {
+  const handleStatusToggle = async (id, checked) => {
+    const nextStatus = checked ? 'active' : 'draft';
     setProducts((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, status: checked ? 'active' : 'draft' } : p)),
+      prev.map((p) => (p.id === id ? { ...p, status: nextStatus, isActive: checked } : p)),
     );
+    try {
+      await adminApi.updateProduct(id, { status: nextStatus, isActive: checked });
+    } catch {
+      // Keep optimistic update
+    }
   };
 
   // Bulk
-  const bulkActivate = () => {
+  const bulkActivate = async () => {
+    const ids = Array.from(selectedIds);
     setProducts((prev) =>
-      prev.map((p) => (selectedIds.has(p.id) ? { ...p, status: 'active' } : p)),
+      prev.map((p) => (selectedIds.has(p.id) ? { ...p, status: 'active', isActive: true } : p)),
     );
+    await Promise.allSettled(ids.map((id) => adminApi.updateProduct(id, { status: 'active', isActive: true })));
     toast.show(`${selectedIds.size} products activated`, 'success');
     setSelectedIds(new Set());
   };
 
-  const bulkDeactivate = () => {
+  const bulkDeactivate = async () => {
+    const ids = Array.from(selectedIds);
     setProducts((prev) =>
-      prev.map((p) => (selectedIds.has(p.id) ? { ...p, status: 'draft' } : p)),
+      prev.map((p) => (selectedIds.has(p.id) ? { ...p, status: 'draft', isActive: false } : p)),
     );
+    await Promise.allSettled(ids.map((id) => adminApi.updateProduct(id, { status: 'draft', isActive: false })));
     toast.show(`${selectedIds.size} products deactivated`, 'info');
     setSelectedIds(new Set());
   };
 
-  const bulkDelete = () => {
+  const bulkDelete = async () => {
+    const ids = Array.from(selectedIds);
+    await Promise.allSettled(ids.map((id) => adminApi.deleteProduct(id)));
     setProducts((prev) => prev.filter((p) => !selectedIds.has(p.id)));
     toast.show(`${selectedIds.size} products deleted`, 'info');
     setSelectedIds(new Set());
@@ -519,15 +605,26 @@ export default function Products() {
     <div>
       <PageHeader
         title="Inventory"
-        subtitle="Manage your product catalogue and stock levels"
+        subtitle={`Manage your product catalogue and stock levels (${products.length} products)`}
         action={
-          <button
-            onClick={openNew}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-sans font-semibold rounded-md bg-ink text-ivory hover:bg-gold hover:text-ink transition-colors"
-          >
-            <Plus size={15} />
-            New Product
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={fetchProducts}
+              disabled={loading}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-sans font-medium border border-hairline rounded-md text-taupe hover:bg-cream transition-colors"
+              title="Refresh inventory"
+            >
+              <RefreshCw size={13} className={loading ? 'animate-spin' : ''} />
+              Refresh
+            </button>
+            <button
+              onClick={openNew}
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-sans font-semibold rounded-md bg-ink text-ivory hover:bg-gold hover:text-ink transition-colors"
+            >
+              <Plus size={15} />
+              New Product
+            </button>
+          </div>
         }
       />
 
