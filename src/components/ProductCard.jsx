@@ -62,8 +62,8 @@ export default function ProductCard({ product, onQuickView }) {
             src={firstImage}
             alt={product.name}
             className={`w-full h-full object-cover ${isSoldOut ? 'opacity-50 grayscale-[30%]' : ''}`}
-            animate={{ scale: isHovered ? 1.04 : 1 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            animate={{ scale: isHovered ? 1.13 : 1 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             loading="lazy"
             onError={(e) => {
               e.currentTarget.onerror = null;
