@@ -1,6 +1,6 @@
 /**
  * Mock data store for admin panel development.
- * Pre-populated with complete catalog of 312 products and 11 categories.
+ * Pre-populated with complete catalog of 33 products and 12 categories.
  */
 
 export const mockData = {
@@ -30,7 +30,7 @@ export const mockData = {
     "description": "Exquisite handcrafted earrings by Minha Jewellers.",
     "imageUrl": "/images/products/emerald-green-flower-stud-earrings.jpeg",
     "active": true,
-    "productCount": 5
+    "productCount": 18
   },
   {
     "id": "bracelets",
@@ -48,7 +48,7 @@ export const mockData = {
     "description": "Exquisite handcrafted bridal & gift sets by Minha Jewellers.",
     "imageUrl": "/images/products/silver-floral-pendant-stud-set.jpeg",
     "active": true,
-    "productCount": 1
+    "productCount": 2
   },
   {
     "id": "bangles",
@@ -103,10 +103,337 @@ export const mockData = {
     "imageUrl": "/images/products/gold-floral-circle-pendant-necklace.jpeg",
     "active": true,
     "productCount": 0
+  },
+  {
+    "id": "watches",
+    "name": "Watches",
+    "slug": "watches",
+    "description": "Exquisite handcrafted watches by Minha Jewellers.",
+    "imageUrl": "/images/products/gold-tone-mesh-strap-oval-watch.jpeg",
+    "active": true,
+    "productCount": 1
   }
 ],
 
   products: [
+  {
+    "id": "mj-019",
+    "name": "Gold-Tone Pearl-Chain Jhumka Earrings",
+    "slug": "pearl-chain-gold-tone-jhumka-earrings",
+    "sku": "MJ-019",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "description": "Intricate openwork domes in a gold-tone finish hang from a long chain of pearl-style beads, finished with a fringe of tiny pearl-style drops. The extra length adds graceful movement, making these a lovely choice for weddings, Eid and festive occasions. Pair them with sarees, lehengas and formal suits.",
+    "price": 799,
+    "compareAtPrice": null,
+    "material": "Gold-Tone Plated Alloy, Faux Pearls",
+    "finish": "Gold-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/pearl-chain-gold-tone-jhumka-earrings.jpeg",
+    "images": [
+      "/images/products/pearl-chain-gold-tone-jhumka-earrings.jpeg"
+    ]
+  },
+  {
+    "id": "mj-020",
+    "name": "Silver-Tone Green Clover Pendant & Stud Earrings Set",
+    "slug": "green-clover-pendant-and-stud-set",
+    "sku": "MJ-020",
+    "category": "sets",
+    "categoryName": "Bridal & Gift Sets",
+    "description": "This matching set pairs a four-petal clover pendant on a fine silver-tone box chain with square-shaped stud earrings. Green pear-shaped stones sit around a sparkling clear centre, framed by a border of tiny clear stones. Wear it together for a coordinated look with formal suits, sarees or evening dresses.",
+    "price": 899,
+    "compareAtPrice": null,
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/green-clover-pendant-and-stud-set.jpeg",
+    "images": [
+      "/images/products/green-clover-pendant-and-stud-set.jpeg",
+      "/images/products/green-clover-pendant-and-stud-set-2.jpeg"
+    ]
+  },
+  {
+    "id": "mj-021",
+    "name": "Gold-Tone Mesh Strap Watch with Oval Black Dial",
+    "slug": "gold-tone-mesh-strap-oval-watch",
+    "sku": "MJ-021",
+    "category": "watches",
+    "categoryName": "Watches",
+    "description": "A slim gold-tone mesh strap leads to an oval black dial with white Roman numerals, set in a finely textured gold-tone bezel. A sleek, vintage-inspired piece that works with both everyday and festive outfits.",
+    "price": 499,
+    "compareAtPrice": null,
+    "material": "Gold-Tone Mesh Strap, Stainless Steel Case",
+    "finish": "Gold-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/gold-tone-mesh-strap-oval-watch.jpeg",
+    "images": [
+      "/images/products/gold-tone-mesh-strap-oval-watch.jpeg",
+      "/images/products/gold-tone-mesh-strap-oval-watch-2.jpeg"
+    ]
+  },
+  {
+    "id": "mj-022",
+    "name": "Silver-Tone Black Stone Huggie Drop Earrings",
+    "slug": "black-stone-baguette-huggie-drop-earrings",
+    "sku": "MJ-022",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "description": "A rectangular black stone is framed by baguette-cut clear stones, dropping from a hinged huggie hoop set with tiny clear stones. Bold and elegant, they suit evening wear, formal suits and festive occasions.",
+    "price": 799,
+    "compareAtPrice": null,
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/black-stone-baguette-huggie-drop-earrings.jpeg",
+    "images": [
+      "/images/products/black-stone-baguette-huggie-drop-earrings.jpeg"
+    ]
+  },
+  {
+    "id": "mj-023",
+    "name": "Gold-Tone Green Stone Huggie Drop Earrings",
+    "slug": "green-stone-gold-tone-huggie-drop-earrings",
+    "sku": "MJ-023",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "description": "A rectangular deep green stone is surrounded by baguette-cut clear stones, hanging from a gold-tone huggie hoop lined with tiny clear stones. A rich, classic pair for sarees, festive suits and evening outfits.",
+    "price": 799,
+    "compareAtPrice": null,
+    "material": "Gold-Tone Plated Alloy, Crystal Stones",
+    "finish": "Gold-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/green-stone-gold-tone-huggie-drop-earrings.jpeg",
+    "images": [
+      "/images/products/green-stone-gold-tone-huggie-drop-earrings.jpeg"
+    ]
+  },
+  {
+    "id": "mj-024",
+    "name": "Silver-Tone Soft Pink Stone Huggie Drop Earrings",
+    "slug": "pink-stone-baguette-huggie-drop-earrings",
+    "sku": "MJ-024",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "description": "A rectangular soft pink stone is framed by baguette-cut clear stones, dropping from a silver-tone huggie hoop set with tiny clear stones. A delicate, feminine pair that pairs well with pastel and formal outfits.",
+    "price": 799,
+    "compareAtPrice": null,
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/pink-stone-baguette-huggie-drop-earrings.jpeg",
+    "images": [
+      "/images/products/pink-stone-baguette-huggie-drop-earrings.jpeg"
+    ]
+  },
+  {
+    "id": "mj-025",
+    "name": "Silver-Tone Lilac Flower Drop Earrings",
+    "slug": "lilac-flower-drop-earrings",
+    "sku": "MJ-025",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "description": "Petal-shaped lilac stones radiate around a sparkling centre, surrounded by a scalloped halo of tiny clear stones. They hang from a fish-hook style top set with clear stones. A graceful statement pair for weddings and festive occasions.",
+    "price": 799,
+    "compareAtPrice": null,
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/lilac-flower-drop-earrings.jpeg",
+    "images": [
+      "/images/products/lilac-flower-drop-earrings.jpeg"
+    ]
+  },
+  {
+    "id": "mj-026",
+    "name": "Soft Pink Flower Drop Earrings",
+    "slug": "soft-pink-flower-drop-earrings",
+    "sku": "MJ-026",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "description": "Petal-shaped soft pink stones surround a sparkling centre, framed by a scalloped halo of tiny clear stones. They hang from a fish-hook style top set with clear stones. A romantic pair that suits sarees, lehengas and formal suits.",
+    "price": 799,
+    "compareAtPrice": null,
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/soft-pink-flower-drop-earrings.jpeg",
+    "images": [
+      "/images/products/soft-pink-flower-drop-earrings.jpeg"
+    ]
+  },
+  {
+    "id": "mj-027",
+    "name": "Silver-Tone Mint-Green Flower Drop Earrings",
+    "slug": "mint-green-flower-drop-earrings",
+    "sku": "MJ-027",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "description": "Petal-shaped mint-green stones fan out around a sparkling centre, framed by a scalloped halo of tiny clear stones. They hang from a fish-hook style top set with clear stones. A fresh, eye-catching pair for festive and formal wear.",
+    "price": 799,
+    "compareAtPrice": null,
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/mint-green-flower-drop-earrings.jpeg",
+    "images": [
+      "/images/products/mint-green-flower-drop-earrings.jpeg"
+    ]
+  },
+  {
+    "id": "mj-028",
+    "name": "Silver-Tone Blue Teardrop & Crystal Flower Earrings",
+    "slug": "blue-teardrop-crystal-flower-earrings",
+    "sku": "MJ-028",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "description": "A sparkling clear-stone flower stud tops a deep blue teardrop stone, framed by a halo of tiny clear stones. Elegant and eye-catching, they are made for weddings, parties and evening wear.",
+    "price": 799,
+    "compareAtPrice": null,
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/blue-teardrop-crystal-flower-earrings.jpeg",
+    "images": [
+      "/images/products/blue-teardrop-crystal-flower-earrings.jpeg"
+    ]
+  },
+  {
+    "id": "mj-029",
+    "name": "Silver-Tone Amber Flower Stud Earrings",
+    "slug": "amber-flower-stud-earrings",
+    "sku": "MJ-029",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "description": "Warm amber petal-shaped stones surround a bright clear centre stone, with small clear accents and a delicate beaded border. The rich colour suits sarees, festive suits and Eid outfits.",
+    "price": 799,
+    "compareAtPrice": null,
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/amber-flower-stud-earrings.jpeg",
+    "images": [
+      "/images/products/amber-flower-stud-earrings.jpeg",
+      "/images/products/amber-flower-stud-earrings-2.jpeg"
+    ]
+  },
+  {
+    "id": "mj-030",
+    "name": "Gold-Tone Champagne Flower Stud Earrings",
+    "slug": "champagne-gold-flower-stud-earrings",
+    "sku": "MJ-030",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "description": "Layers of champagne-coloured petal-shaped stones form a full flower in a warm gold-tone setting, with a sparkling centre and fine beaded edge. A soft, glowing stud for everyday and festive wear.",
+    "price": 799,
+    "compareAtPrice": null,
+    "material": "Gold-Tone Plated Alloy, Crystal Stones",
+    "finish": "Gold-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/champagne-gold-flower-stud-earrings.jpeg",
+    "images": [
+      "/images/products/champagne-gold-flower-stud-earrings.jpeg"
+    ]
+  },
+  {
+    "id": "mj-031",
+    "name": "Silver-Tone Green Flower Stud Earrings",
+    "slug": "green-flower-stud-earrings",
+    "sku": "MJ-031",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "description": "Deep green petal-shaped stones are arranged in layers around a sparkling centre, with soft accent stones between the petals and a fine beaded edge. A compact stud that adds a rich pop of colour to formal and festive outfits.",
+    "price": 799,
+    "compareAtPrice": null,
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/green-flower-stud-earrings.jpeg",
+    "images": [
+      "/images/products/green-flower-stud-earrings.jpeg"
+    ]
+  },
+  {
+    "id": "mj-032",
+    "name": "Silver-Tone Clear Crystal Flower Stud Earrings",
+    "slug": "clear-crystal-flower-stud-earrings-2",
+    "sku": "MJ-032",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "description": "Layers of clear, petal-shaped stones form a full sparkling flower, with round accent stones and a fine beaded edge. A classic statement stud for weddings, parties and formal occasions.",
+    "price": 799,
+    "compareAtPrice": null,
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/clear-crystal-flower-stud-earrings-2.jpeg",
+    "images": [
+      "/images/products/clear-crystal-flower-stud-earrings-2.jpeg"
+    ]
+  },
+  {
+    "id": "mj-033",
+    "name": "Silver-Tone Pavé Star Stud Earrings with Black Centre",
+    "slug": "black-centre-pave-star-stud-earrings-2",
+    "sku": "MJ-033",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "description": "Softly rounded star-shaped studs are covered in tiny clear stones, with a small cluster of black stones at the centre of each. A versatile pair for everyday looks and evening wear.",
+    "price": 799,
+    "compareAtPrice": null,
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/black-centre-pave-star-stud-earrings-2.jpeg",
+    "images": [
+      "/images/products/black-centre-pave-star-stud-earrings-2.jpeg"
+    ]
+  },
   {
     "id": "mj-011",
     "name": "Silver-Tone Emerald-Green Flower Stud Earrings",

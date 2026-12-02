@@ -98,4 +98,13 @@ export const INITIAL_CATEGORIES = [
     order: 11,
     isActive: true,
   },
+  {
+    id: 'watches',
+    name: 'Watches',
+    slug: 'watches',
+    description: 'Sleek vintage-inspired timepieces and mesh-strap watches.',
+    image: '/images/products/gold-tone-mesh-strap-oval-watch.jpeg',
+    order: 12,
+    isActive: true,
+  },
 ];

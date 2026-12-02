@@ -21,7 +21,7 @@ export const CATEGORIES = [
     "id": "earrings",
     "name": "Earrings",
     "slug": "earrings",
-    "count": 5,
+    "count": 18,
     "image": "/images/products/emerald-green-flower-stud-earrings.jpeg"
   },
   {
@@ -35,7 +35,7 @@ export const CATEGORIES = [
     "id": "sets",
     "name": "Bridal & Gift Sets",
     "slug": "sets",
-    "count": 1,
+    "count": 2,
     "image": "/images/products/silver-floral-pendant-stud-set.jpeg"
   },
   {
@@ -79,6 +79,13 @@ export const CATEGORIES = [
     "slug": "chains",
     "count": 0,
     "image": "/images/products/gold-floral-circle-pendant-necklace.jpeg"
+  },
+  {
+    "id": "watches",
+    "name": "Watches",
+    "slug": "watches",
+    "count": 1,
+    "image": "/images/products/gold-tone-mesh-strap-oval-watch.jpeg"
   }
 ];
 
@@ -98,6 +105,713 @@ export const OCCASIONS = [
 ];
 
 export const PRODUCTS = [
+  {
+    "id": "mj-019",
+    "sku": "MJ-019",
+    "slug": "pearl-chain-gold-tone-jhumka-earrings",
+    "name": "Gold-Tone Pearl-Chain Jhumka Earrings",
+    "tagline": "Includes: 1 pair of jhumka earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": true,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Gold-Tone Plated Alloy, Faux Pearls",
+    "finish": "Gold-Tone Alloy",
+    "finishes": [
+      "Gold-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "Intricate openwork domes in a gold-tone finish hang from a long chain of pearl-style beads, finished with a fringe of tiny pearl-style drops. The extra length adds graceful movement, making these a lovely choice for weddings, Eid and festive occasions. Pair them with sarees, lehengas and formal suits.",
+    "details": [
+      "Includes: 1 pair of jhumka earrings.",
+      "Finish: Gold-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/pearl-chain-gold-tone-jhumka-earrings.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "gold-tone"
+    ],
+    "created_at": "2026-12-02"
+  },
+  {
+    "id": "mj-020",
+    "sku": "MJ-020",
+    "slug": "green-clover-pendant-and-stud-set",
+    "name": "Silver-Tone Green Clover Pendant & Stud Earrings Set",
+    "tagline": "Includes: One pendant with chain and one pair of matching stud earrings.",
+    "category": "sets",
+    "categoryName": "Bridal & Gift Sets",
+    "price": 899,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": true,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "This matching set pairs a four-petal clover pendant on a fine silver-tone box chain with square-shaped stud earrings. Green pear-shaped stones sit around a sparkling clear centre, framed by a border of tiny clear stones. Wear it together for a coordinated look with formal suits, sarees or evening dresses.",
+    "details": [
+      "Includes: One pendant with chain and one pair of matching stud earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/green-clover-pendant-and-stud-set.jpeg",
+      "/images/products/green-clover-pendant-and-stud-set-2.jpeg"
+    ],
+    "tags": [
+      "sets",
+      "silver-tone"
+    ],
+    "created_at": "2026-12-02"
+  },
+  {
+    "id": "mj-021",
+    "sku": "MJ-021",
+    "slug": "gold-tone-mesh-strap-oval-watch",
+    "name": "Gold-Tone Mesh Strap Watch with Oval Black Dial",
+    "tagline": "Includes: 1 watch.",
+    "category": "watches",
+    "categoryName": "Watches",
+    "price": 499,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": true,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "gifting"
+    ],
+    "material": "Gold-Tone Mesh Strap, Stainless Steel Case",
+    "finish": "Gold-Tone Alloy",
+    "finishes": [
+      "Gold-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "A slim gold-tone mesh strap leads to an oval black dial with white Roman numerals, set in a finely textured gold-tone bezel. A sleek, vintage-inspired piece that works with both everyday and festive outfits.",
+    "details": [
+      "Includes: 1 watch.",
+      "Finish: Gold-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/gold-tone-mesh-strap-oval-watch.jpeg",
+      "/images/products/gold-tone-mesh-strap-oval-watch-2.jpeg"
+    ],
+    "tags": [
+      "watches",
+      "gold-tone"
+    ],
+    "created_at": "2026-12-02"
+  },
+  {
+    "id": "mj-022",
+    "sku": "MJ-022",
+    "slug": "black-stone-baguette-huggie-drop-earrings",
+    "name": "Silver-Tone Black Stone Huggie Drop Earrings",
+    "tagline": "Includes: 1 pair of earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "A rectangular black stone is framed by baguette-cut clear stones, dropping from a hinged huggie hoop set with tiny clear stones. Bold and elegant, they suit evening wear, formal suits and festive occasions.",
+    "details": [
+      "Includes: 1 pair of earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/black-stone-baguette-huggie-drop-earrings.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "silver-tone"
+    ],
+    "created_at": "2026-12-02"
+  },
+  {
+    "id": "mj-023",
+    "sku": "MJ-023",
+    "slug": "green-stone-gold-tone-huggie-drop-earrings",
+    "name": "Gold-Tone Green Stone Huggie Drop Earrings",
+    "tagline": "Includes: 1 pair of earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Gold-Tone Plated Alloy, Crystal Stones",
+    "finish": "Gold-Tone Alloy",
+    "finishes": [
+      "Gold-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "A rectangular deep green stone is surrounded by baguette-cut clear stones, hanging from a gold-tone huggie hoop lined with tiny clear stones. A rich, classic pair for sarees, festive suits and evening outfits.",
+    "details": [
+      "Includes: 1 pair of earrings.",
+      "Finish: Gold-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/green-stone-gold-tone-huggie-drop-earrings.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "gold-tone"
+    ],
+    "created_at": "2026-12-02"
+  },
+  {
+    "id": "mj-024",
+    "sku": "MJ-024",
+    "slug": "pink-stone-baguette-huggie-drop-earrings",
+    "name": "Silver-Tone Soft Pink Stone Huggie Drop Earrings",
+    "tagline": "Includes: 1 pair of earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "A rectangular soft pink stone is framed by baguette-cut clear stones, dropping from a silver-tone huggie hoop set with tiny clear stones. A delicate, feminine pair that pairs well with pastel and formal outfits.",
+    "details": [
+      "Includes: 1 pair of earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/pink-stone-baguette-huggie-drop-earrings.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "silver-tone"
+    ],
+    "created_at": "2026-12-02"
+  },
+  {
+    "id": "mj-025",
+    "sku": "MJ-025",
+    "slug": "lilac-flower-drop-earrings",
+    "name": "Silver-Tone Lilac Flower Drop Earrings",
+    "tagline": "Includes: 1 pair of drop earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "Petal-shaped lilac stones radiate around a sparkling centre, surrounded by a scalloped halo of tiny clear stones. They hang from a fish-hook style top set with clear stones. A graceful statement pair for weddings and festive occasions.",
+    "details": [
+      "Includes: 1 pair of drop earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/lilac-flower-drop-earrings.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "silver-tone"
+    ],
+    "created_at": "2026-12-02"
+  },
+  {
+    "id": "mj-026",
+    "sku": "MJ-026",
+    "slug": "soft-pink-flower-drop-earrings",
+    "name": "Soft Pink Flower Drop Earrings",
+    "tagline": "Includes: 1 pair of drop earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "Petal-shaped soft pink stones surround a sparkling centre, framed by a scalloped halo of tiny clear stones. They hang from a fish-hook style top set with clear stones. A romantic pair that suits sarees, lehengas and formal suits.",
+    "details": [
+      "Includes: 1 pair of drop earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/soft-pink-flower-drop-earrings.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "silver-tone"
+    ],
+    "created_at": "2026-12-02"
+  },
+  {
+    "id": "mj-027",
+    "sku": "MJ-027",
+    "slug": "mint-green-flower-drop-earrings",
+    "name": "Silver-Tone Mint-Green Flower Drop Earrings",
+    "tagline": "Includes: 1 pair of drop earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "Petal-shaped mint-green stones fan out around a sparkling centre, framed by a scalloped halo of tiny clear stones. They hang from a fish-hook style top set with clear stones. A fresh, eye-catching pair for festive and formal wear.",
+    "details": [
+      "Includes: 1 pair of drop earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/mint-green-flower-drop-earrings.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "silver-tone"
+    ],
+    "created_at": "2026-12-02"
+  },
+  {
+    "id": "mj-028",
+    "sku": "MJ-028",
+    "slug": "blue-teardrop-crystal-flower-earrings",
+    "name": "Silver-Tone Blue Teardrop & Crystal Flower Earrings",
+    "tagline": "Includes: 1 pair of earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "A sparkling clear-stone flower stud tops a deep blue teardrop stone, framed by a halo of tiny clear stones. Elegant and eye-catching, they are made for weddings, parties and evening wear.",
+    "details": [
+      "Includes: 1 pair of earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/blue-teardrop-crystal-flower-earrings.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "silver-tone"
+    ],
+    "created_at": "2026-12-02"
+  },
+  {
+    "id": "mj-029",
+    "sku": "MJ-029",
+    "slug": "amber-flower-stud-earrings",
+    "name": "Silver-Tone Amber Flower Stud Earrings",
+    "tagline": "Includes: 1 pair of stud earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "Warm amber petal-shaped stones surround a bright clear centre stone, with small clear accents and a delicate beaded border. The rich colour suits sarees, festive suits and Eid outfits.",
+    "details": [
+      "Includes: 1 pair of stud earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/amber-flower-stud-earrings.jpeg",
+      "/images/products/amber-flower-stud-earrings-2.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "silver-tone"
+    ],
+    "created_at": "2026-12-02"
+  },
+  {
+    "id": "mj-030",
+    "sku": "MJ-030",
+    "slug": "champagne-gold-flower-stud-earrings",
+    "name": "Gold-Tone Champagne Flower Stud Earrings",
+    "tagline": "Includes: 1 pair of stud earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Gold-Tone Plated Alloy, Crystal Stones",
+    "finish": "Gold-Tone Alloy",
+    "finishes": [
+      "Gold-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "Layers of champagne-coloured petal-shaped stones form a full flower in a warm gold-tone setting, with a sparkling centre and fine beaded edge. A soft, glowing stud for everyday and festive wear.",
+    "details": [
+      "Includes: 1 pair of stud earrings.",
+      "Finish: Gold-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/champagne-gold-flower-stud-earrings.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "gold-tone"
+    ],
+    "created_at": "2026-12-02"
+  },
+  {
+    "id": "mj-031",
+    "sku": "MJ-031",
+    "slug": "green-flower-stud-earrings",
+    "name": "Silver-Tone Green Flower Stud Earrings",
+    "tagline": "Includes: 1 pair of stud earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "Deep green petal-shaped stones are arranged in layers around a sparkling centre, with soft accent stones between the petals and a fine beaded edge. A compact stud that adds a rich pop of colour to formal and festive outfits.",
+    "details": [
+      "Includes: 1 pair of stud earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/green-flower-stud-earrings.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "silver-tone"
+    ],
+    "created_at": "2026-12-02"
+  },
+  {
+    "id": "mj-032",
+    "sku": "MJ-032",
+    "slug": "clear-crystal-flower-stud-earrings-2",
+    "name": "Silver-Tone Clear Crystal Flower Stud Earrings",
+    "tagline": "Includes: 1 pair of stud earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "Layers of clear, petal-shaped stones form a full sparkling flower, with round accent stones and a fine beaded edge. A classic statement stud for weddings, parties and formal occasions.",
+    "details": [
+      "Includes: 1 pair of stud earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/clear-crystal-flower-stud-earrings-2.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "silver-tone"
+    ],
+    "created_at": "2026-12-02"
+  },
+  {
+    "id": "mj-033",
+    "sku": "MJ-033",
+    "slug": "black-centre-pave-star-stud-earrings-2",
+    "name": "Silver-Tone Pavé Star Stud Earrings with Black Centre",
+    "tagline": "Includes: 1 pair of stud earrings.",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "badge": "NEW",
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isNew": true,
+    "isBestseller": false,
+    "isFeatured": true,
+    "occasions": [
+      "everyday",
+      "festive",
+      "gifting"
+    ],
+    "material": "Silver-Tone Plated Alloy, Crystal Stones",
+    "finish": "Silver-Tone Alloy",
+    "finishes": [
+      "Silver-Tone Alloy"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "Softly rounded star-shaped studs are covered in tiny clear stones, with a small cluster of black stones at the centre of each. A versatile pair for everyday looks and evening wear.",
+    "details": [
+      "Includes: 1 pair of stud earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "images": [
+      "/images/products/black-centre-pave-star-stud-earrings-2.jpeg"
+    ],
+    "tags": [
+      "earrings",
+      "silver-tone"
+    ],
+    "created_at": "2026-12-02"
+  },
   {
     "id": "mj-011",
     "sku": "MJ-011",
