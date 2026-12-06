@@ -15,8 +15,8 @@ import {
 import PageHeader from '../layouts/PageHeader';
 import { useTheme } from '../../context/ThemeContext';
 import { StatCard, SkeletonCard, StatusChip } from '../components/ui';
-import { formatCurrency, formatDate } from '../lib/format';
-import { mockData } from '../data/mockStore';
+import { formatCurrency } from '../lib/format';
+import { adminApi } from '../lib/api';
 
 const chartData7Days = [
   { day: 'Mon', revenue: 0, orders: 0 },
@@ -62,27 +62,64 @@ export default function Overview() {
   const chart = CHART_COLORS[theme];
   const [loading, setLoading] = useState(true);
   const [chartRange, setChartRange] = useState('7'); // '7' | '30'
+  const [stats, setStats] = useState({
+    revenueReceived: 0,
+    totalOrders: 0,
+    pendingOrders: 0,
+    unitsInStock: 0,
+    registeredUsers: 0,
+    unreadMessages: 0,
+    lowStockCount: 0,
+    sales7Days: chartData7Days,
+  });
+  const [ordersList, setOrdersList] = useState([]);
+  const [productsList, setProductsList] = useState([]);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 400);
-    return () => clearTimeout(timer);
+    let cancelled = false;
+    async function loadOverview() {
+      setLoading(true);
+      try {
+        const [overviewRes, ordersRes, productsRes] = await Promise.all([
+          adminApi.getOverview(),
+          adminApi.getOrders({ limit: 5 }),
+          adminApi.getProducts(),
+        ]);
+        if (cancelled) return;
+        if (overviewRes) {
+          setStats((prev) => ({
+            ...prev,
+            ...overviewRes,
+            sales7Days: overviewRes.sales7Days?.length ? overviewRes.sales7Days : chartData7Days,
+          }));
+        }
+        setOrdersList(Array.isArray(ordersRes) ? ordersRes : ordersRes?.data ?? []);
+        setProductsList(Array.isArray(productsRes) ? productsRes : productsRes?.data ?? []);
+      } catch (err) {
+        console.error('Failed to load overview:', err);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+    loadOverview();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const ordersList = mockData.orders || [];
-  const totalRevenue = ordersList
-    .filter((o) => o.paymentStatus === 'paid' || o.payment?.status === 'paid')
-    .reduce((acc, o) => acc + (o.total || 0), 0);
-  const totalOrders = ordersList.length;
-  const pendingOrders = ordersList.filter((o) => o.status === 'pending').length;
-  const unitsInStock = (mockData.products || []).reduce((acc, p) => acc + (Number(p.stock) || 0), 0);
-  const registeredUsers = (mockData.customers || []).length;
+  const totalRevenue = stats.revenueReceived || 0;
+  const totalOrders = stats.totalOrders || 0;
+  const pendingOrders = stats.pendingOrders || 0;
+  const unitsInStock = stats.unitsInStock || 0;
+  const registeredUsers = stats.registeredUsers || 0;
 
   const recentOrders = ordersList.slice(0, 5).map((ord, idx) => ({
     ...ord,
+    id: ord.orderNumber || ord.id,
     orderNumber: ord.orderNumber || ord.id?.replace('ORD-', 'MJ-') || `MJ-2611${String(idx + 1).padStart(2, '0')}`,
     customerName: ord.customerName || (typeof ord.customer === 'object' ? ord.customer?.name : ord.customer) || 'Client',
   }));
-  const lowStockProducts = (mockData.products || []).filter((p) => p.stock <= 5).slice(0, 4);
+  const lowStockProducts = productsList.filter((p) => (p.stock ?? 0) <= 5).slice(0, 4);
 
   return (
     <div className="space-y-8">
@@ -131,7 +168,7 @@ export default function Overview() {
               iconBg="#EAE2D6"
               label="Units in Stock"
               value={unitsInStock}
-              tag={`${(mockData.products || []).length} PRODUCTS`}
+              tag={`${productsList.length} PRODUCTS`}
               tagColor="#EAE2D6"
               delay={120}
             />
@@ -188,7 +225,7 @@ export default function Overview() {
           <div className="h-[280px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
-                data={chartRange === '7' ? chartData7Days : chartData30Days}
+                data={chartRange === '7' ? stats.sales7Days : chartData30Days}
                 margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke={chart.grid} vertical={false} />
@@ -266,19 +303,19 @@ export default function Overview() {
               <div className="flex items-center justify-between">
                 <span className="text-ivory/85 font-medium">Total Products</span>
                 <span className="font-mono text-champagne font-bold">
-                  {(mockData.products || []).length}
+                  {productsList.length}
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-ivory/85 font-medium">Low Stock Alert</span>
                 <span className="font-mono text-rose font-bold">
-                  {lowStockProducts.length} items
+                  {stats.lowStockCount ?? lowStockProducts.length} items
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-ivory/85 font-medium">Unread Messages</span>
                 <span className="font-mono text-champagne font-bold">
-                  {(mockData.messages || []).filter((m) => !m.read).length}
+                  {stats.unreadMessages || 0}
                 </span>
               </div>
             </div>

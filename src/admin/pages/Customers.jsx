@@ -1,17 +1,41 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Download, User, Users, ShoppingBag, ShieldAlert, X, Phone, Mail, MapPin } from 'lucide-react';
 import PageHeader from '../layouts/PageHeader';
 import { StatCard, SearchInput, StatusChip, useAdminToast, Pagination, Drawer } from '../components/ui';
 import { formatCurrency, formatDate, exportCSV } from '../lib/format';
-import { mockData } from '../data/mockStore';
+import { adminApi } from '../lib/api';
 
 export default function Customers() {
   const toast = useAdminToast();
-  const [customers, setCustomers] = useState(mockData.customers);
+  const [customers, setCustomers] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const itemsPerPage = 8;
+
+  const fetchCustomers = useCallback(async () => {
+    setLoading(true);
+    try {
+      const result = await adminApi.getCustomers();
+      const raw = Array.isArray(result) ? result : result?.data ?? [];
+      setCustomers(
+        raw.map((c) => ({
+          ...c,
+          orderCount: c.orderCount ?? c.totalOrders ?? 0,
+          joinedAt: c.joinedAt ?? c.lastOrderAt ?? new Date().toISOString(),
+        }))
+      );
+    } catch (err) {
+      toast?.show('Failed to load customers: ' + err.message, 'error');
+    } finally {
+      setLoading(false);
+    }
+  }, [toast]);
+
+  useEffect(() => {
+    fetchCustomers();
+  }, [fetchCustomers]);
 
   const totalRegistered = customers.length;
   const withOrdersCount = customers.filter((c) => c.orderCount > 0).length;
@@ -30,23 +54,25 @@ export default function Customers() {
   const totalPages = Math.ceil(filtered.length / itemsPerPage);
   const paginated = filtered.slice((page - 1) * itemsPerPage, page * itemsPerPage);
 
-  const handleToggleBlock = (e, customerId) => {
+  const handleToggleBlock = async (e, customerId) => {
     e.stopPropagation();
-    setCustomers((prev) =>
-      prev.map((c) => {
-        if (c.id === customerId) {
-          const nextBlocked = !c.blocked;
-          toast?.show(
-            nextBlocked
-              ? `${c.name} has been blocked from purchasing`
-              : `${c.name} has been unblocked`,
-            nextBlocked ? 'error' : 'success'
-          );
-          return { ...c, blocked: nextBlocked };
-        }
-        return c;
-      })
-    );
+    const target = customers.find((c) => c.id === customerId);
+    if (!target) return;
+    const nextBlocked = !target.blocked;
+    try {
+      await adminApi.blockCustomer(customerId, nextBlocked);
+      setCustomers((prev) =>
+        prev.map((c) => (c.id === customerId ? { ...c, blocked: nextBlocked } : c))
+      );
+      toast?.show(
+        nextBlocked
+          ? `${target.name} has been blocked from purchasing`
+          : `${target.name} has been unblocked`,
+        nextBlocked ? 'error' : 'success'
+      );
+    } catch (err) {
+      toast?.show('Failed to update customer: ' + err.message, 'error');
+    }
   };
 
   const handleExport = () => {

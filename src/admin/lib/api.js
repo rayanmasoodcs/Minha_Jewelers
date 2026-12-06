@@ -6,9 +6,22 @@
 const BASE = '/api/v1/admin';
 
 async function getToken() {
-  // In production this would call firebase.auth().currentUser.getIdToken()
-  // For now we read from sessionStorage (set on login)
-  return sessionStorage.getItem('admin_id_token') || '';
+  const token = sessionStorage.getItem('admin_id_token');
+  if (token) return token;
+  try {
+    const saved = localStorage.getItem('minha_admin_session');
+    if (saved) {
+      const { user } = JSON.parse(saved);
+      if (user?.uid) {
+        const restored = `demo-token-${user.uid}`;
+        sessionStorage.setItem('admin_id_token', restored);
+        return restored;
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return '';
 }
 
 async function request(path, options = {}) {

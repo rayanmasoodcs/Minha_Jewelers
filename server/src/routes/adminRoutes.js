@@ -70,6 +70,10 @@ router.get('/overview', async (req, res) => {
       };
     });
 
+    const uniqueCustomers = new Set(
+      orders.map((o) => o.customer?.phone || o.customer?.email || o.shippingAddress?.phone).filter(Boolean)
+    );
+
     res.json({
       success: true,
       data: {
@@ -77,7 +81,7 @@ router.get('/overview', async (req, res) => {
         totalOrders: orders.length,
         pendingOrders,
         unitsInStock,
-        registeredUsers: 0,
+        registeredUsers: uniqueCustomers.size,
         unreadMessages,
         lowStockCount,
         sales7Days,
@@ -300,18 +304,17 @@ router.delete('/orders/:id', async (req, res) => {
 // ─── 5. Transactions ─────────────────────────────────────────────────────────
 router.get('/transactions', async (req, res) => {
   try {
-    const snap = await db.collection('orders')
-      .where('paymentStatus', 'in', ['paid', 'verified', 'pending_collection', 'pending_verification'])
-      .get();
+    const snap = await db.collection('orders').get();
     const data = snapToArray(snap)
       .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
       .map((o) => ({
-        id: o.orderNumber,
-        orderNumber: o.orderNumber,
+        id: o.orderNumber || o.id,
+        orderNumber: o.orderNumber || o.id,
         customer: o.customer,
         total: o.total,
-        paymentMethod: o.paymentMethod,
-        paymentStatus: o.paymentStatus,
+        paymentMethod: o.paymentMethod || 'cod',
+        paymentStatus: o.paymentStatus || 'pending_collection',
+        transactionId: o.paymentRef || o.transactionId || null,
         status: o.status,
         createdAt: o.createdAt,
       }));

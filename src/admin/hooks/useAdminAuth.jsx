@@ -27,6 +27,9 @@ export function AdminAuthProvider({ children }) {
         localStorage.removeItem(ADMIN_SESSION_KEY);
         return null;
       }
+      if (user?.uid && !sessionStorage.getItem('admin_id_token')) {
+        sessionStorage.setItem('admin_id_token', `demo-token-${user.uid}`);
+      }
       return user;
     } catch {
       return null;

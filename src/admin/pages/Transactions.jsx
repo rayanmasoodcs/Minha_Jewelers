@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
-import { Download, CreditCard, DollarSign, Clock, CheckCircle } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Download, CreditCard, DollarSign, Clock, CheckCircle, RefreshCw } from 'lucide-react';
 import PageHeader from '../layouts/PageHeader';
 import { StatCard, SearchInput, StatusChip, useAdminToast, Pagination } from '../components/ui';
 import { formatCurrency, formatDate, exportCSV } from '../lib/format';
-import { mockData } from '../data/mockStore';
+import { adminApi } from '../lib/api';
 
 // Helper to normalize payment method names for display
 const formatMethod = (m) => {
@@ -19,41 +19,57 @@ const formatMethod = (m) => {
 export default function Transactions() {
   const toast = useAdminToast();
 
-  const [transactions, setTransactions] = useState(() => {
-    const rawOrders = mockData.orders || [];
-    return rawOrders.map((ord, idx) => {
-      const orderNum = ord.orderNumber || ord.id || `MJ-2611${String(idx + 1).padStart(2, '0')}`;
-      const custName =
-        ord.customerName ||
-        (typeof ord.customer === 'object' ? ord.customer?.name : ord.customer) ||
-        'Client';
-      const custEmail =
-        ord.customerEmail ||
-        (typeof ord.customer === 'object' ? ord.customer?.email : '') ||
-        'minhajewellers@gmail.com';
-      const rawMethod = ord.paymentMethod || ord.payment?.method || 'Cash on Delivery';
-      const method = formatMethod(rawMethod);
-      const rawStatus = ord.paymentStatus || ord.payment?.status || (idx % 2 === 0 ? 'paid' : 'pending');
-      const status = String(rawStatus).toLowerCase();
-      const rawTid = ord.transactionId || ord.payment?.tid;
-      const tid = rawTid || `TID-${String(orderNum).replace(/[^0-9]/g, '') || String(1040 + idx)}`;
-      const date = ord.date || ord.createdAt || '2026-11-16T10:00:00Z';
-      const amount = Number(ord.total || 4850);
+  const [transactions, setTransactions] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-      return {
-        id: `tx-${ord.id || idx}`,
-        orderId: ord.id || orderNum,
-        orderNumber: orderNum,
-        customerName: custName,
-        customerEmail: custEmail,
-        method,
-        tid,
-        date,
-        amount,
-        status,
-      };
-    });
-  });
+  const fetchTransactions = useCallback(async () => {
+    setLoading(true);
+    try {
+      const result = await adminApi.getTransactions();
+      const rawOrders = Array.isArray(result) ? result : result?.data ?? [];
+      const mapped = rawOrders.map((ord, idx) => {
+        const orderNum = ord.orderNumber || ord.id || `MJ-2611${String(idx + 1).padStart(2, '0')}`;
+        const custName =
+          ord.customerName ||
+          (typeof ord.customer === 'object' ? ord.customer?.name : ord.customer) ||
+          'Client';
+        const custEmail =
+          ord.customerEmail ||
+          (typeof ord.customer === 'object' ? ord.customer?.email : '') ||
+          'minhajewellers@gmail.com';
+        const rawMethod = ord.paymentMethod || ord.payment?.method || 'Cash on Delivery';
+        const method = formatMethod(rawMethod);
+        const rawStatus = ord.paymentStatus || ord.payment?.status || 'pending_collection';
+        const status = String(rawStatus).toLowerCase();
+        const rawTid = ord.transactionId || ord.paymentRef || ord.payment?.tid;
+        const tid = rawTid || `TID-${String(orderNum).replace(/[^0-9]/g, '') || String(1040 + idx)}`;
+        const date = ord.createdAt || ord.date || new Date().toISOString();
+        const amount = Number(ord.total || 0);
+
+        return {
+          id: `tx-${ord.id || orderNum}`,
+          orderId: ord.id || orderNum,
+          orderNumber: orderNum,
+          customerName: custName,
+          customerEmail: custEmail,
+          method,
+          tid,
+          date,
+          amount,
+          status,
+        };
+      });
+      setTransactions(mapped);
+    } catch (err) {
+      toast?.show('Failed to load transactions: ' + err.message, 'error');
+    } finally {
+      setLoading(false);
+    }
+  }, [toast]);
+
+  useEffect(() => {
+    fetchTransactions();
+  }, [fetchTransactions]);
 
   const [search, setSearch] = useState('');
   const [methodFilter, setMethodFilter] = useState('all');
@@ -107,11 +123,16 @@ export default function Transactions() {
     toast?.show('Ledger exported successfully as CSV', 'success');
   };
 
-  const handleMarkPaid = (id) => {
-    setTransactions((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, status: 'paid' } : t))
-    );
-    toast?.show('Transaction marked as paid', 'success');
+  const handleMarkPaid = async (tx) => {
+    try {
+      await adminApi.updateOrderPayment(tx.orderNumber, { paymentStatus: 'paid' });
+      setTransactions((prev) =>
+        prev.map((t) => (t.id === tx.id ? { ...t, status: 'paid' } : t))
+      );
+      toast?.show('Transaction marked as paid', 'success');
+    } catch (err) {
+      toast?.show('Failed to update payment: ' + err.message, 'error');
+    }
   };
 
   return (
@@ -240,18 +261,18 @@ export default function Transactions() {
                         className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold font-sans uppercase tracking-wider ${
                           tx.status === 'paid'
                             ? 'bg-[#3F6B45]/40 text-[#A2D9AB] border border-[#78B87B]'
-                            : tx.status === 'pending'
+                            : tx.status === 'pending' || tx.status === 'pending_collection' || tx.status === 'pending_verification'
                             ? 'bg-[#8A6A1F]/40 text-[#F6E9CF] border border-[#D4A034]'
                             : 'bg-[#A33B3B]/40 text-[#FCE6E5] border border-[#E5918F]'
                         }`}
                       >
-                        {tx.status}
+                        {tx.status.replace(/_/g, ' ')}
                       </span>
                     </td>
                     <td className="py-3.5 px-3 text-right">
                       {tx.status !== 'paid' ? (
                         <button
-                          onClick={() => handleMarkPaid(tx.id)}
+                          onClick={() => handleMarkPaid(tx)}
                           className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-champagne text-noir rounded hover:bg-gold transition-colors"
                         >
                           Mark Paid
