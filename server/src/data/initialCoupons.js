@@ -1,5 +1,12 @@
 export const INITIAL_COUPONS = [
   {
+    code: 'MINHA10',
+    discountPercent: 10,
+    isActive: true,
+    minOrderValue: 2000,
+    description: '10% Minha welcome discount',
+  },
+  {
     code: 'AURELLE10',
     discountPercent: 10,
     isActive: true,

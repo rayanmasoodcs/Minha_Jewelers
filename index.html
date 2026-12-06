@@ -12,6 +12,22 @@
     <meta property="og:title" content="Minha Jewellers | Fine &amp; Fashion Jewelry" />
     <meta property="og:description" content="Pieces you'll reach for every morning." />
     <meta name="theme-color" content="#4A0E1B" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Apply saved / system theme before first paint (prevents a flash) -->
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('minha-theme') || 'system';
+          var dark = pref === 'dark' || (pref !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          if (dark) root.classList.add('dark');
+          root.style.colorScheme = dark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#120B0D' : '#4A0E1B');
+        } catch (e) {}
+      })();
+    </script>
     
     <!-- Google Fonts: Cormorant Garamond & Montserrat per Design.md Section 2.3 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -15,18 +15,22 @@ export const BRAND = {
   currency: {
     symbol: 'PKR',
     code: 'PKR',
-    format: (amount) => `PKR ${Number(amount).toLocaleString('en-PK')}`,
     format: (amount) => `PKR ${Number(amount || 0).toLocaleString('en-PK')}`,
   },
 
   // Shipping & Policies
   shipping: {
-    standardFee: 250,
-    freeThreshold: 5000,
-    freeThresholdText: 'PKR 5,000',
+    standardFee: 250, // flat delivery charge on every order
+    expressFee: 450,
     estimatedDays: '2 - 4 business days',
     codAvailable: true,
     prepaidDiscountPercentage: 5, // 5% incentive for prepaid payments
+  },
+
+  // Pricing extras
+  pricing: {
+    boxPrice: 250, // optional jewelry box, charged per piece
+    gstPercent: 4, // GST applied at checkout on goods (items + boxes, after discounts)
   },
 
   // Contact Details

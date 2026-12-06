@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Minus, Plus, Trash2, ArrowRight, Gift, Tag, Lock } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useCart } from '../context/CartContext';
+import { getProductImage } from '../context/ProductsContext';
+import { useCart, getUnitPrice } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { BRAND } from '../config/brand';
@@ -22,6 +23,9 @@ export default function CartDrawer() {
     setOrderNote,
     couponCode,
     discountAmount,
+    gstAmount,
+    shippingFee,
+    total,
     applyCoupon,
     removeCoupon,
   } = useCart();
@@ -113,12 +117,12 @@ export default function CartDrawer() {
                 </div>
               ) : (
                 items.map((item) => (
-                  <div key={`${item.id}-${item.finish}-${item.size}`} className="py-4 flex gap-4">
+                  <div key={item.cartItemId} className="py-4 flex gap-4">
                     {/* 80x100px thumbnail */}
                     <div className="w-20 h-24 bg-cream flex-shrink-0 overflow-hidden border border-hairline">
                       <img
-                        src={item.image}
-                        alt={item.name}
+                        src={getProductImage(item.product)}
+                        alt={item.product.name}
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -127,12 +131,12 @@ export default function CartDrawer() {
                       <div>
                         <div className="flex justify-between items-start gap-2">
                           <h4 className="font-display text-base text-forest line-clamp-1 font-medium">
-                            {item.name}
+                            {item.product.name}
                           </h4>
                           <button
-                            onClick={() => removeFromCart(item.id, item.finish, item.size)}
+                            onClick={() => removeFromCart(item.cartItemId)}
                             className="text-moss hover:text-maroon transition-colors p-1"
-                            aria-label={`Remove ${item.name} from bag`}
+                            aria-label={`Remove ${item.product.name} from bag`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -141,6 +145,7 @@ export default function CartDrawer() {
                         {/* Variant details */}
                         <p className="text-xs text-moss font-sans mt-0.5">
                           {item.finish} {item.size && item.size !== 'One Size' ? `· ${item.size}` : ''}
+                          {item.withBox ? ' · With box' : ' · Without box'}
                         </p>
                       </div>
 
@@ -149,7 +154,7 @@ export default function CartDrawer() {
                         <div className="flex items-center border border-hairline bg-cream">
                           <button
                             onClick={() =>
-                              updateQuantity(item.id, item.finish, item.size, item.quantity - 1)
+                              updateQuantity(item.cartItemId, item.quantity - 1)
                             }
                             className="p-1.5 hover:bg-hairline/40 transition-colors text-ink"
                             aria-label="Decrease quantity"
@@ -161,7 +166,7 @@ export default function CartDrawer() {
                           </span>
                           <button
                             onClick={() =>
-                              updateQuantity(item.id, item.finish, item.size, item.quantity + 1)
+                              updateQuantity(item.cartItemId, item.quantity + 1)
                             }
                             className="p-1.5 hover:bg-hairline/40 transition-colors text-ink"
                             aria-label="Increase quantity"
@@ -171,7 +176,7 @@ export default function CartDrawer() {
                         </div>
 
                         <span className="text-sm font-medium font-sans text-forest">
-                          {BRAND.currency.format(item.price * item.quantity)}
+                          {BRAND.currency.format(getUnitPrice(item) * item.quantity)}
                         </span>
                       </div>
                     </div>
@@ -229,12 +234,21 @@ export default function CartDrawer() {
                     </div>
                   )}
 
+                  <div className="flex justify-between text-moss">
+                    <span>GST ({BRAND.pricing.gstPercent}%)</span>
+                    <span>{BRAND.currency.format(gstAmount)}</span>
+                  </div>
+                  <div className="flex justify-between text-moss">
+                    <span>Shipping</span>
+                    <span>{BRAND.currency.format(shippingFee)}</span>
+                  </div>
+
                   <div className="flex justify-between text-base font-medium text-forest pt-2 border-t border-hairline">
                     <span>Estimated Total</span>
-                    <span>{BRAND.currency.format(subtotal - discountAmount + (isGiftWrap ? 350 : 0))}</span>
+                    <span>{BRAND.currency.format(total)}</span>
                   </div>
                   <p className="text-[11px] text-moss/80 pt-0.5">
-                    Shipping &amp; prepaid incentives calculated at checkout.
+                    Prepaid incentives calculated at checkout.
                   </p>
                 </div>
 

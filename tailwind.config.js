@@ -1,33 +1,58 @@
 /** @type {import('tailwindcss').Config} */
+
+/*
+ * Theme-aware color tokens.
+ *
+ * Every brand color is backed by two CSS variables (see src/index.css):
+ *   --bg-<name>  used for surfaces (bg-*, gradients, ring offsets)
+ *   --fg-<name>  used for foregrounds (text-*, fill, stroke, placeholder, rings…)
+ *
+ * In light mode both are identical, so the original design is untouched.
+ * In dark mode (`html.dark`) they diverge: light surfaces become deep velvet,
+ * text tokens become luminous, and dark brand surfaces (forest, deep, ink…)
+ * stay dark so `text-ivory` on them always remains readable.
+ */
+const TOKENS = [
+  'ivory', 'cream', 'champagne', 'mist', 'forest', 'emerald', 'deep', 'maroon',
+  'gold', 'ink', 'moss', 'hairline', 'leaf', 'alert',
+  'paper', 'blush', 'rose', 'taupe', 'noir', 'sage', 'garnet',
+];
+
+// Border tokens that behave like surfaces (dividers, card outlines) rather than
+// like foreground accents (outlined buttons such as `border-forest text-forest`).
+const SURFACE_BORDERS = ['ivory', 'cream', 'mist', 'hairline', 'paper', 'blush'];
+
+const v = (name) => `rgb(var(${name}) / <alpha-value>)`;
+const palette = (pick) => Object.fromEntries(TOKENS.map((t) => [t, v(pick(t))]));
+
+const bg = {
+  ...palette((t) => `--bg-${t}`),
+  // Theme-independent tones for elements that sit on photos or always-dark bands
+  pearl: v('--fg-ivory'), // always light
+  onyx: v('--on-gold'), // always dark
+};
+const fg = palette((t) => `--fg-${t}`);
+const border = palette((t) => (SURFACE_BORDERS.includes(t) ? `--bg-${t}` : `--fg-${t}`));
+
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     extend: {
-      colors: {
-        // Storefront tokens — Velvet Burgundy, Satin Gold & Pearl Ivory
-        ivory: '#FAF6EE',
-        cream: '#F3EAD8',
-        champagne: '#E8D0A3',
-        mist: '#EFE3DA',
-        forest: '#4A0E1B',
-        emerald: '#6B1829',
-        deep: '#2D0710',
-        maroon: '#7C1D2E',
-        gold: '#C9A253',
-        ink: '#241317',
-        moss: '#6B5357',
-        hairline: '#DFD1BE',
-        leaf: '#2F7A50',
-        alert: '#B3261E',
-        // Admin panel extra tokens — Champagne & Rose palette (Enhanced contrast & legibility)
-        paper: '#FFFFFF',
-        blush: '#F0DBD4',
-        rose: '#B86F5C',
-        taupe: '#4A3F39',
-        noir: '#171514',
-        sage: '#265C34',
-        garnet: '#9A2626',
-      },
+      // Storefront tokens — Velvet Burgundy, Satin Gold & Pearl Ivory
+      // Admin panel extra tokens — Champagne & Rose palette
+      colors: bg,
+      textColor: fg,
+      placeholderColor: fg,
+      fill: fg,
+      stroke: fg,
+      ringColor: fg,
+      caretColor: fg,
+      accentColor: fg,
+      outlineColor: fg,
+      textDecorationColor: fg,
+      borderColor: border,
+      divideColor: border,
       fontFamily: {
         display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         sans: ['Montserrat', 'system-ui', 'sans-serif'],
@@ -44,7 +69,7 @@ export default {
         page: '1280px',
       },
       boxShadow: {
-        soft: '0 12px 40px rgba(45, 7, 16, 0.08)',
+        soft: 'var(--shadow-soft)',
       },
       aspectRatio: {
         '4/5': '4 / 5',

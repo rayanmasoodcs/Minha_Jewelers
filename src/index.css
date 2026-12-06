@@ -3,33 +3,222 @@
 @tailwind utilities;
 
 :root {
-  --c-ivory: #FAF6EE;
-  --c-cream: #F3EAD8;
-  --c-champagne: #E8D0A3;
-  --c-mist: #EFE3DA;
-  --c-forest: #4A0E1B;
-  --c-emerald: #6B1829;
-  --c-deep: #2D0710;
-  --c-maroon: #7C1D2E;
-  --c-gold: #C9A253;
-  --c-ink: #241317;
-  --c-moss: #6B5357;
-  --c-hairline: #DFD1BE;
-  --c-leaf: #2F7A50;
-  --c-alert: #B3261E;
+  /* ── Light theme (default) — surfaces & foregrounds share values ── */
+  --bg-ivory: 250 246 238;     --fg-ivory: 250 246 238;
+  --bg-cream: 243 234 216;     --fg-cream: 243 234 216;
+  --bg-champagne: 232 208 163; --fg-champagne: 232 208 163;
+  --bg-mist: 239 227 218;      --fg-mist: 239 227 218;
+  --bg-forest: 74 14 27;       --fg-forest: 74 14 27;
+  --bg-emerald: 107 24 41;     --fg-emerald: 107 24 41;
+  --bg-deep: 45 7 16;          --fg-deep: 45 7 16;
+  --bg-maroon: 124 29 46;      --fg-maroon: 124 29 46;
+  --bg-gold: 201 162 83;       --fg-gold: 201 162 83;
+  --bg-ink: 36 19 23;          --fg-ink: 36 19 23;
+  --bg-moss: 107 83 87;        --fg-moss: 107 83 87;
+  --bg-hairline: 223 209 190;  --fg-hairline: 223 209 190;
+  --bg-leaf: 47 122 80;        --fg-leaf: 47 122 80;
+  --bg-alert: 179 38 30;       --fg-alert: 179 38 30;
+  --bg-paper: 255 255 255;     --fg-paper: 255 255 255;
+  --bg-blush: 240 219 212;     --fg-blush: 240 219 212;
+  --bg-rose: 184 111 92;       --fg-rose: 184 111 92;
+  --bg-taupe: 74 63 57;        --fg-taupe: 74 63 57;
+  --bg-noir: 23 21 20;         --fg-noir: 23 21 20;
+  --bg-sage: 38 92 52;         --fg-sage: 38 92 52;
+  --bg-garnet: 154 38 38;      --fg-garnet: 154 38 38;
+
+  /* Text placed on solid gold (buttons, hover sweeps) */
+  --on-gold: 36 19 23;
+
+  /* Chart / illustration helpers */
+  --chart-grid: 212 198 177;
+  --chart-axis: 74 63 57;
+  --chart-line: 30 42 37;
+  --art-gold: 184 143 69;
+  --art-track: 221 216 195;
+
+  /* Legacy aliases (kept for any code reading them) */
+  --c-ivory: rgb(var(--bg-ivory));
+  --c-cream: rgb(var(--bg-cream));
+  --c-champagne: rgb(var(--bg-champagne));
+  --c-mist: rgb(var(--bg-mist));
+  --c-forest: rgb(var(--fg-forest));
+  --c-emerald: rgb(var(--fg-emerald));
+  --c-deep: rgb(var(--bg-deep));
+  --c-maroon: rgb(var(--fg-maroon));
+  --c-gold: rgb(var(--fg-gold));
+  --c-ink: rgb(var(--fg-ink));
+  --c-moss: rgb(var(--fg-moss));
+  --c-hairline: rgb(var(--bg-hairline));
+  --c-leaf: rgb(var(--fg-leaf));
+  --c-alert: rgb(var(--fg-alert));
 
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow-soft: 0 12px 40px rgba(45, 7, 16, 0.08);
+
+  color-scheme: light;
+}
+
+/* ── Dark theme — "Velvet Night" ───────────────────────────────────────────
+   Light surfaces sink into deep, warm burgundy-black. Text tokens rise to
+   pearl and blush. Brand surfaces (forest, deep, ink, noir) stay dark but are
+   lifted so they still read as distinct panels and buttons. */
+.dark {
+  --bg-ivory: 18 11 13;        --fg-ivory: 250 246 238;
+  --bg-cream: 32 21 24;        --fg-cream: 243 234 216;
+  --bg-champagne: 58 44 30;    --fg-champagne: 232 208 163;
+  --bg-mist: 38 26 29;         --fg-mist: 239 227 218;
+  --bg-forest: 116 28 46;      --fg-forest: 238 203 209;
+  --bg-emerald: 140 38 58;     --fg-emerald: 228 176 186;
+  --bg-deep: 10 5 7;           --fg-deep: 241 232 224;
+  --bg-maroon: 154 42 64;      --fg-maroon: 238 156 172;
+  --bg-gold: 201 162 83;       --fg-gold: 218 183 110;
+  --bg-ink: 66 40 47;          --fg-ink: 242 233 225;
+  --bg-moss: 92 72 76;         --fg-moss: 189 168 171;
+  --bg-hairline: 58 42 46;     --fg-hairline: 108 88 92;
+  --bg-leaf: 56 150 98;        --fg-leaf: 116 204 150;
+  --bg-alert: 196 58 48;       --fg-alert: 246 134 122;
+  --bg-paper: 27 18 21;        --fg-paper: 255 255 255;
+  --bg-blush: 54 32 36;        --fg-blush: 240 219 212;
+  --bg-rose: 150 86 70;        --fg-rose: 228 160 140;
+  --bg-taupe: 92 78 72;        --fg-taupe: 208 194 186;
+  --bg-noir: 9 6 7;            --fg-noir: 242 233 225;
+  --bg-sage: 52 122 72;        --fg-sage: 132 198 146;
+  --bg-garnet: 172 52 52;      --fg-garnet: 242 134 134;
+
+  --on-gold: 26 14 17;
+
+  --chart-grid: 66 50 54;
+  --chart-axis: 189 168 171;
+  --chart-line: 238 203 209;
+  --art-gold: 214 176 98;
+  --art-track: 66 50 54;
+
+  --shadow-soft: 0 14px 44px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}
+
+/* Text on solid gold must stay dark in both themes */
+.dark .bg-gold,
+.dark .hover\:bg-gold:hover,
+.dark .group:hover .group-hover\:text-ink,
+.dark .group\/btn:hover .group-hover\/btn\:text-ink {
+  color: rgb(var(--on-gold));
+}
+
+/* Plain white surfaces follow the card surface in dark mode.
+   :where() keeps specificity at a single class so hover: utilities still win. */
+:where(.dark) .bg-white {
+  background-color: rgb(var(--bg-paper));
+}
+
+/* ── Admin pastel chips (arbitrary hex classes) → tinted glass in dark ── */
+:where(.dark) .bg-\[\#FCE7E6\],
+:where(.dark) .bg-\[\#F3D9D6\],
+:where(.dark) .bg-\[\#FDEAE4\],
+:where(.dark) .bg-\[\#F1DDD6\],
+:where(.dark) .bg-\[\#FCE6E5\],
+:where(.dark) .hover\:bg-\[\#FCE7E6\]:hover,
+:where(.dark) .hover\:bg-\[\#F3D9D6\]:hover,
+:where(.dark) .hover\:bg-\[\#FDEAE4\]:hover,
+:where(.dark) .hover\:bg-\[\#F1DDD6\]:hover,
+:where(.dark) .hover\:bg-\[\#FCE6E5\]:hover {
+  background-color: rgba(242, 134, 134, 0.14);
+}
+:where(.dark) .bg-\[\#FFF5E0\],
+:where(.dark) .bg-\[\#F6E9CF\],
+:where(.dark) .bg-\[\#F8EEDB\],
+:where(.dark) .bg-\[\#FFF9ED\],
+:where(.dark) .bg-\[\#FFF4DC\],
+:where(.dark) .hover\:bg-\[\#FFF5E0\]:hover,
+:where(.dark) .hover\:bg-\[\#F6E9CF\]:hover,
+:where(.dark) .hover\:bg-\[\#F8EEDB\]:hover,
+:where(.dark) .hover\:bg-\[\#FFF9ED\]:hover,
+:where(.dark) .hover\:bg-\[\#FFF4DC\]:hover {
+  background-color: rgba(224, 181, 84, 0.14);
+}
+:where(.dark) .bg-\[\#E2F3E2\],
+:where(.dark) .bg-\[\#E6F3E6\],
+:where(.dark) .bg-\[\#DDE9DE\],
+:where(.dark) .bg-\[\#E4EBE3\],
+:where(.dark) .hover\:bg-\[\#E2F3E2\]:hover,
+:where(.dark) .hover\:bg-\[\#E6F3E6\]:hover,
+:where(.dark) .hover\:bg-\[\#DDE9DE\]:hover,
+:where(.dark) .hover\:bg-\[\#E4EBE3\]:hover {
+  background-color: rgba(132, 198, 146, 0.14);
+}
+:where(.dark) .bg-\[\#EAE2D6\],
+:where(.dark) .bg-\[\#F2EBE1\],
+:where(.dark) .bg-\[\#F5EEE4\],
+:where(.dark) .hover\:bg-\[\#EAE2D6\]:hover,
+:where(.dark) .hover\:bg-\[\#F2EBE1\]:hover,
+:where(.dark) .hover\:bg-\[\#F5EEE4\]:hover {
+  background-color: rgba(255, 236, 226, 0.07);
+}
+:where(.dark) .bg-\[\#F0DBD4\] { background-color: rgba(238, 203, 209, 0.12); }
+:where(.dark) .bg-\[\#C8BAA7\] { background-color: rgb(var(--bg-hairline)); }
+:where(.dark) .bg-\[\#2D663B\] { background-color: rgb(var(--bg-sage)); }
+:where(.dark) .text-\[\#7A5408\],
+:where(.dark) .text-\[\#8A6A1F\] { color: #F0CF82; }
+:where(.dark) .text-\[\#17501C\],
+:where(.dark) .text-\[\#1E5823\],
+:where(.dark) .text-\[\#3F6B45\] { color: #9BD6A8; }
+:where(.dark) .text-\[\#2A2019\] { color: rgb(var(--fg-ink)); }
+
+/* ── Status chip tones ── */
+.chip-amber   { background: #FFF5E0; border-color: #E0B554; color: #7A5408; }
+.chip-rose    { background: #FDEAE4; border-color: #DDA091; color: #7E3627; }
+.chip-neutral { background: #F2EBE1; border-color: #C4B4A2; color: #4D4137; }
+.chip-green   { background: #E6F3E6; border-color: #92BE93; color: #1E5823; }
+.chip-sand    { background: #F8EEDB; border-color: #D1AF73; color: #2A2019; }
+.chip-success { background: #E2F3E2; border-color: #78B87B; color: #17501C; }
+.chip-danger  { background: #FCE7E6; border-color: #E79795; color: #8E1D1D; }
+
+.dark .chip-amber   { background: rgba(224, 181, 84, 0.14);  border-color: rgba(224, 181, 84, 0.45);  color: #F0CF82; }
+.dark .chip-rose    { background: rgba(221, 160, 145, 0.14); border-color: rgba(221, 160, 145, 0.45); color: #F2B4A5; }
+.dark .chip-neutral { background: rgba(255, 236, 226, 0.07); border-color: rgba(196, 180, 162, 0.35); color: #D8CBC0; }
+.dark .chip-green   { background: rgba(146, 190, 147, 0.14); border-color: rgba(146, 190, 147, 0.45); color: #A9D9AE; }
+.dark .chip-sand    { background: rgba(209, 175, 115, 0.12); border-color: rgba(209, 175, 115, 0.4);  color: #EBD3A6; }
+.dark .chip-success { background: rgba(120, 184, 123, 0.16); border-color: rgba(120, 184, 123, 0.5);  color: #9BD6A8; }
+.dark .chip-danger  { background: rgba(231, 151, 149, 0.14); border-color: rgba(231, 151, 149, 0.45); color: #F4A3A1; }
+
+/* Pastel tiles fed a hex via --tint (StatCard icon / tag) */
+.tint-surface { background-color: var(--tint); }
+.tint-tag { color: #3A302A; border-color: rgba(0, 0, 0, 0.1); }
+.dark .tint-surface { background-color: color-mix(in srgb, var(--tint) 14%, transparent); }
+.dark .tint-tag { color: rgb(var(--fg-ink)); border-color: rgba(255, 255, 255, 0.12); }
+
+/* Soften bright product photography slightly on dark backgrounds */
+.dark img:not([data-theme-keep]) {
+  filter: brightness(0.94) contrast(1.02);
+}
+
+/* Smooth cross-fade when the theme changes (enabled only during a switch) */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.45s var(--ease-luxe), border-color 0.45s var(--ease-luxe),
+    color 0.45s var(--ease-luxe), fill 0.45s var(--ease-luxe), stroke 0.45s var(--ease-luxe),
+    box-shadow 0.45s var(--ease-luxe) !important;
+  transition-delay: 0s !important;
+}
+
+/* Circular reveal via the View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 ::selection {
-  background: var(--c-maroon);
-  color: var(--c-ivory);
+  background: rgb(var(--bg-maroon));
+  color: rgb(var(--fg-ivory));
 }
 
 html {
-  background: var(--c-ivory);
-  color: var(--c-ink);
+  background: rgb(var(--bg-ivory));
+  color: rgb(var(--fg-ink));
   scroll-behavior: smooth;
   font-size: 16.5px;
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
@@ -48,22 +237,36 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--c-ivory);
+  background: rgb(var(--bg-ivory));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--c-hairline);
+  background: rgb(var(--bg-hairline));
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--c-gold);
+  background: rgb(var(--bg-gold));
+}
+
+/* Native form controls & autofill follow the theme */
+.dark input:-webkit-autofill,
+.dark textarea:-webkit-autofill,
+.dark select:-webkit-autofill {
+  -webkit-text-fill-color: rgb(var(--fg-ink));
+  -webkit-box-shadow: 0 0 0 1000px rgb(var(--bg-cream)) inset;
+  caret-color: rgb(var(--fg-ink));
+}
+
+.dark select option {
+  background: rgb(var(--bg-paper));
+  color: rgb(var(--fg-ink));
 }
 
 /* Floating bottom-border input luxury pattern */
 .input-luxe {
   background: transparent;
-  border-bottom: 1px solid var(--c-hairline);
-  color: var(--c-ink);
+  border-bottom: 1px solid rgb(var(--bg-hairline));
+  color: rgb(var(--fg-ink));
   padding: 12px 0;
   width: 100%;
   transition: all 0.3s var(--ease-luxe);
@@ -71,7 +274,7 @@ html {
 
 .input-luxe:focus {
   outline: none;
-  border-bottom-color: var(--c-gold);
+  border-bottom-color: rgb(var(--fg-gold));
 }
 
 /* Gold shimmer skeleton animation */
@@ -87,9 +290,9 @@ html {
 
 .skeleton-shimmer {
   background: linear-gradient(90deg,
-      #F3EAD8 0%,
-      #E8D0A3 50%,
-      #F3EAD8 100%);
+      rgb(var(--bg-cream)) 0%,
+      rgb(var(--bg-champagne)) 50%,
+      rgb(var(--bg-cream)) 100%);
   background-size: 200% 100%;
   animation: gold-shimmer 2.2s infinite ease-in-out;
 }

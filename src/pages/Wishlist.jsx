@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
 import { useWishlist } from '../context/WishlistContext';
+import { getProductImage } from '../context/ProductsContext';
 import { useCart } from '../context/CartContext';
 import { BRAND } from '../config/brand';
 
@@ -69,7 +70,7 @@ export default function Wishlist() {
               <div className="relative aspect-[4/5] bg-cream overflow-hidden">
                 <Link to={`/product/${product.slug}`} className="block w-full h-full">
                   <img
-                    src={product.images[0]}
+                    src={getProductImage(product)}
                     alt={product.name}
                     className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-500 ease-luxe"
                   />

@@ -39,6 +39,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/pearl-chain-gold-tone-jhumka-earrings.jpeg",
         "alt": "Gold-Tone Pearl-Chain Jhumka Earrings",
         "order": 1
+      },
+      {
+        "url": "/images/products/pearl-chain-gold-tone-jhumka-earrings-studio.jpeg",
+        "alt": "Gold-Tone Pearl-Chain Jhumka Earrings",
+        "order": 2
       }
     ],
     "details": [
@@ -102,6 +107,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/green-clover-pendant-and-stud-set-2.jpeg",
         "alt": "Silver-Tone Green Clover Pendant & Stud Earrings Set",
         "order": 2
+      },
+      {
+        "url": "/images/products/green-clover-pendant-and-stud-set-studio.jpeg",
+        "alt": "Silver-Tone Green Clover Pendant & Stud Earrings Set",
+        "order": 3
       }
     ],
     "details": [
@@ -170,6 +180,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/gold-tone-mesh-strap-oval-watch-2.jpeg",
         "alt": "Gold-Tone Mesh Strap Watch with Oval Black Dial",
         "order": 2
+      },
+      {
+        "url": "/images/products/gold-tone-mesh-strap-oval-watch-studio.jpeg",
+        "alt": "Gold-Tone Mesh Strap Watch with Oval Black Dial",
+        "order": 3
       }
     ],
     "details": [
@@ -232,6 +247,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/black-stone-baguette-huggie-drop-earrings.jpeg",
         "alt": "Silver-Tone Black Stone Huggie Drop Earrings",
         "order": 1
+      },
+      {
+        "url": "/images/products/black-stone-baguette-huggie-drop-earrings-studio.jpeg",
+        "alt": "Silver-Tone Black Stone Huggie Drop Earrings",
+        "order": 2
       }
     ],
     "details": [
@@ -292,6 +312,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/green-stone-gold-tone-huggie-drop-earrings.jpeg",
         "alt": "Gold-Tone Green Stone Huggie Drop Earrings",
         "order": 1
+      },
+      {
+        "url": "/images/products/green-stone-gold-tone-huggie-drop-earrings-studio.jpeg",
+        "alt": "Gold-Tone Green Stone Huggie Drop Earrings",
+        "order": 2
       }
     ],
     "details": [
@@ -352,6 +377,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/pink-stone-baguette-huggie-drop-earrings.jpeg",
         "alt": "Silver-Tone Soft Pink Stone Huggie Drop Earrings",
         "order": 1
+      },
+      {
+        "url": "/images/products/pink-stone-baguette-huggie-drop-earrings-studio.jpeg",
+        "alt": "Silver-Tone Soft Pink Stone Huggie Drop Earrings",
+        "order": 2
       }
     ],
     "details": [
@@ -532,6 +562,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/mint-green-flower-drop-earrings.jpeg",
         "alt": "Silver-Tone Mint-Green Flower Drop Earrings",
         "order": 1
+      },
+      {
+        "url": "/images/products/mint-green-flower-drop-earrings-studio.jpeg",
+        "alt": "Silver-Tone Mint-Green Flower Drop Earrings",
+        "order": 2
       }
     ],
     "details": [
@@ -591,6 +626,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/blue-teardrop-crystal-flower-earrings.jpeg",
         "alt": "Silver-Tone Blue Teardrop & Crystal Flower Earrings",
         "order": 1
+      },
+      {
+        "url": "/images/products/blue-teardrop-crystal-flower-earrings-studio.jpeg",
+        "alt": "Silver-Tone Blue Teardrop & Crystal Flower Earrings",
+        "order": 2
       }
     ],
     "details": [
@@ -714,6 +754,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/champagne-gold-flower-stud-earrings.jpeg",
         "alt": "Gold-Tone Champagne Flower Stud Earrings",
         "order": 1
+      },
+      {
+        "url": "/images/products/champagne-gold-flower-stud-earrings-studio.jpeg",
+        "alt": "Gold-Tone Champagne Flower Stud Earrings",
+        "order": 2
       }
     ],
     "details": [
@@ -788,127 +833,6 @@ export const INITIAL_PRODUCTS = [
       "flower",
       "stud",
       "earrings",
-      "plated",
-      "alloy",
-      "crystal",
-      "stones"
-    ],
-    "createdAt": "2026-12-02T07:32:46.218Z",
-    "updatedAt": "2026-12-02T07:32:46.218Z"
-  },
-  {
-    "id": "mj-032",
-    "name": "Silver-Tone Clear Crystal Flower Stud Earrings",
-    "slug": "clear-crystal-flower-stud-earrings-2",
-    "sku": "MJ-032",
-    "shortDescription": "Includes: 1 pair of stud earrings.",
-    "description": "Layers of clear, petal-shaped stones form a full sparkling flower, with round accent stones and a fine beaded edge. A classic statement stud for weddings, parties and formal occasions.",
-    "categoryId": "earrings",
-    "category": "earrings",
-    "categoryName": "Earrings",
-    "price": 799,
-    "compareAtPrice": null,
-    "currency": "PKR",
-    "material": "Silver-Tone Plated Alloy, Crystal Stones",
-    "finish": "Silver-Tone Alloy",
-    "tags": [
-      "earrings",
-      "silver-tone"
-    ],
-    "occasions": [
-      "everyday",
-      "festive",
-      "gifting"
-    ],
-    "isActive": true,
-    "isFeatured": true,
-    "isNew": true,
-    "isBestseller": false,
-    "ratingAverage": 4.9,
-    "ratingCount": 10,
-    "stock": 20,
-    "images": [
-      {
-        "url": "/images/products/clear-crystal-flower-stud-earrings-2.jpeg",
-        "alt": "Silver-Tone Clear Crystal Flower Stud Earrings",
-        "order": 1
-      }
-    ],
-    "details": [
-      "Includes: 1 pair of stud earrings.",
-      "Finish: Silver-Tone Alloy",
-      "Lightweight & skin-friendly craftsmanship",
-      "Includes complimentary Minha signature suede storage pouch"
-    ],
-    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
-    "searchKeywords": [
-      "silvertone",
-      "clear",
-      "crystal",
-      "flower",
-      "stud",
-      "earrings",
-      "plated",
-      "alloy",
-      "stones"
-    ],
-    "createdAt": "2026-12-02T07:32:46.218Z",
-    "updatedAt": "2026-12-02T07:32:46.218Z"
-  },
-  {
-    "id": "mj-033",
-    "name": "Silver-Tone Pavé Star Stud Earrings with Black Centre",
-    "slug": "black-centre-pave-star-stud-earrings-2",
-    "sku": "MJ-033",
-    "shortDescription": "Includes: 1 pair of stud earrings.",
-    "description": "Softly rounded star-shaped studs are covered in tiny clear stones, with a small cluster of black stones at the centre of each. A versatile pair for everyday looks and evening wear.",
-    "categoryId": "earrings",
-    "category": "earrings",
-    "categoryName": "Earrings",
-    "price": 799,
-    "compareAtPrice": null,
-    "currency": "PKR",
-    "material": "Silver-Tone Plated Alloy, Crystal Stones",
-    "finish": "Silver-Tone Alloy",
-    "tags": [
-      "earrings",
-      "silver-tone"
-    ],
-    "occasions": [
-      "everyday",
-      "festive",
-      "gifting"
-    ],
-    "isActive": true,
-    "isFeatured": true,
-    "isNew": true,
-    "isBestseller": false,
-    "ratingAverage": 4.9,
-    "ratingCount": 10,
-    "stock": 20,
-    "images": [
-      {
-        "url": "/images/products/black-centre-pave-star-stud-earrings-2.jpeg",
-        "alt": "Silver-Tone Pavé Star Stud Earrings with Black Centre",
-        "order": 1
-      }
-    ],
-    "details": [
-      "Includes: 1 pair of stud earrings.",
-      "Finish: Silver-Tone Alloy",
-      "Lightweight & skin-friendly craftsmanship",
-      "Includes complimentary Minha signature suede storage pouch"
-    ],
-    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
-    "searchKeywords": [
-      "silvertone",
-      "pav",
-      "star",
-      "stud",
-      "earrings",
-      "with",
-      "black",
-      "centre",
       "plated",
       "alloy",
       "crystal",
@@ -1014,6 +938,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/pink-centre-pave-star-stud-earrings.jpeg",
         "alt": "Silver-Tone Pavé Star Stud Earrings with Pink Centre",
         "order": 1
+      },
+      {
+        "url": "/images/products/pink-centre-pave-star-stud-earrings-studio.jpeg",
+        "alt": "Silver-Tone Pavé Star Stud Earrings with Pink Centre",
+        "order": 2
       }
     ],
     "details": [
@@ -1139,6 +1068,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/clear-crystal-flower-stud-earrings.jpeg",
         "alt": "Silver-Tone Clear Crystal Flower Stud Earrings",
         "order": 1
+      },
+      {
+        "url": "/images/products/clear-crystal-flower-stud-earrings-studio.jpeg",
+        "alt": "Silver-Tone Clear Crystal Flower Stud Earrings",
+        "order": 2
       }
     ],
     "details": [
@@ -1199,6 +1133,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/black-centre-pave-star-stud-earrings.jpeg",
         "alt": "Silver-Tone Pavé Star Stud Earrings with Black Centre",
         "order": 1
+      },
+      {
+        "url": "/images/products/black-centre-pave-star-stud-earrings-studio.jpeg",
+        "alt": "Silver-Tone Pavé Star Stud Earrings with Black Centre",
+        "order": 2
       }
     ],
     "details": [
@@ -1261,6 +1200,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/gold-tone-textured-border-pearl-style-ring.jpeg",
         "alt": "Gold-Tone Pearl-Style Ring with Textured Border",
         "order": 1
+      },
+      {
+        "url": "/images/products/gold-tone-textured-border-pearl-style-ring-studio.jpeg",
+        "alt": "Gold-Tone Pearl-Style Ring with Textured Border",
+        "order": 2
       }
     ],
     "details": [
@@ -1322,6 +1266,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/gold-tone-wavy-frame-pearl-style-ring.jpeg",
         "alt": "Gold-Tone Wavy-Frame Pearl-Style Ring",
         "order": 1
+      },
+      {
+        "url": "/images/products/gold-tone-wavy-frame-pearl-style-ring-studio.jpeg",
+        "alt": "Gold-Tone Wavy-Frame Pearl-Style Ring",
+        "order": 2
       }
     ],
     "details": [
@@ -1381,6 +1330,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/pearl-style-ring-with-accent-stone.jpeg",
         "alt": "Gold-Tone Pearl-Style Ring with Accent Stone",
         "order": 1
+      },
+      {
+        "url": "/images/products/pearl-style-ring-with-accent-stone-studio.jpeg",
+        "alt": "Gold-Tone Pearl-Style Ring with Accent Stone",
+        "order": 2
       }
     ],
     "details": [
@@ -1443,6 +1397,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/midnight-blue-pearl-kangan-pair.jpeg",
         "alt": "Midnight Blue & Pearl-Accent Gold-Tone Kangan Pair (Set of 2)",
         "order": 1
+      },
+      {
+        "url": "/images/products/midnight-blue-pearl-kangan-pair-studio.jpeg",
+        "alt": "Midnight Blue & Pearl-Accent Gold-Tone Kangan Pair (Set of 2)",
+        "order": 2
       }
     ],
     "details": [
@@ -1508,6 +1467,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/emerald-green-pearl-border-kangan-pair.jpeg",
         "alt": "Emerald-Green Stone & Pearl-Border Antique Gold-Tone Kangan Pair (Set of 2)",
         "order": 1
+      },
+      {
+        "url": "/images/products/emerald-green-pearl-border-kangan-pair-studio.jpeg",
+        "alt": "Emerald-Green Stone & Pearl-Border Antique Gold-Tone Kangan Pair (Set of 2)",
+        "order": 2
       }
     ],
     "details": [
@@ -1574,6 +1538,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/antique-gold-floral-kangan-set.jpeg",
         "alt": "Antique Gold-Tone Floral Kangan Set with Pearl-Style Beads (2 Pieces)",
         "order": 1
+      },
+      {
+        "url": "/images/products/antique-gold-floral-kangan-set-studio.jpeg",
+        "alt": "Antique Gold-Tone Floral Kangan Set with Pearl-Style Beads (2 Pieces)",
+        "order": 2
       }
     ],
     "details": [
@@ -1640,6 +1609,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/silver-floral-pendant-stud-set.jpeg",
         "alt": "Silver-Tone Floral Pendant & Stud Earrings Set",
         "order": 1
+      },
+      {
+        "url": "/images/products/silver-floral-pendant-stud-set-studio.jpeg",
+        "alt": "Silver-Tone Floral Pendant & Stud Earrings Set",
+        "order": 2
       }
     ],
     "details": [
@@ -1705,6 +1679,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/gold-floral-circle-pendant-necklace.jpeg",
         "alt": "Gold-Tone Floral Circle Pendant Necklace",
         "order": 1
+      },
+      {
+        "url": "/images/products/gold-floral-circle-pendant-necklace-studio.jpeg",
+        "alt": "Gold-Tone Floral Circle Pendant Necklace",
+        "order": 2
       }
     ],
     "details": [
@@ -1766,6 +1745,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/oval-pearl-style-ring.jpeg",
         "alt": "Oval Pearl-Style Ring",
         "order": 1
+      },
+      {
+        "url": "/images/products/oval-pearl-style-ring-studio.jpeg",
+        "alt": "Oval Pearl-Style Ring",
+        "order": 2
       }
     ],
     "details": [
@@ -1826,6 +1810,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/gold-tone-pearlescent-centre-ring.jpeg",
         "alt": "Gold-Tone Ring with a Pearlescent Centre",
         "order": 1
+      },
+      {
+        "url": "/images/products/gold-tone-pearlescent-centre-ring-studio.jpeg",
+        "alt": "Gold-Tone Ring with a Pearlescent Centre",
+        "order": 2
       }
     ],
     "details": [
@@ -1888,6 +1877,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/organic-shape-pearl-style-ring.jpeg",
         "alt": "Organic-Shape Pearl-Style Ring",
         "order": 1
+      },
+      {
+        "url": "/images/products/organic-shape-pearl-style-ring-studio.jpeg",
+        "alt": "Organic-Shape Pearl-Style Ring",
+        "order": 2
       }
     ],
     "details": [
@@ -1948,6 +1942,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/ripple-frame-pearl-style-ring.jpeg",
         "alt": "Ripple-Frame Pearl-Style Ring",
         "order": 1
+      },
+      {
+        "url": "/images/products/ripple-frame-pearl-style-ring-studio.jpeg",
+        "alt": "Ripple-Frame Pearl-Style Ring",
+        "order": 2
       }
     ],
     "details": [
@@ -2008,6 +2007,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/pearl-style-heart-ring.jpeg",
         "alt": "Pearl-Style Heart Ring",
         "order": 1
+      },
+      {
+        "url": "/images/products/pearl-style-heart-ring-studio.jpeg",
+        "alt": "Pearl-Style Heart Ring",
+        "order": 2
       }
     ],
     "details": [
@@ -2030,5 +2034,748 @@ export const INITIAL_PRODUCTS = [
     ],
     "createdAt": "2026-11-30T00:00:00.000Z",
     "updatedAt": "2026-11-30T04:58:54.448Z"
+  },
+  {
+    "id": "mj-032",
+    "name": "Gold-Tone Green Teardrop & Crystal Flower Earrings",
+    "slug": "green-teardrop-crystal-flower-gold-tone-earrings",
+    "sku": "MJ-032",
+    "shortDescription": "Includes: 1 pair of drop earrings.",
+    "description": "A five-petal flower set with clear stones sits at the top, holding a pear-shaped green stone framed by a halo of tiny clear stones. The warm gold-tone finish makes these a rich choice for weddings, Eid and festive outfits.",
+    "categoryId": "earrings",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "currency": "PKR",
+    "material": "Gold-Tone Plated Alloy, Cubic Zirconia",
+    "finish": "Gold-Tone Alloy",
+    "tags": [
+      "earrings",
+      "gold-tone",
+      "green",
+      "drop"
+    ],
+    "occasions": [
+      "festive",
+      "gifting"
+    ],
+    "isActive": true,
+    "isFeatured": true,
+    "isNew": true,
+    "isBestseller": false,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "stock": 20,
+    "images": [
+      {
+        "url": "/images/products/green-teardrop-crystal-flower-gold-tone-earrings.jpeg",
+        "alt": "Gold-Tone Green Teardrop & Crystal Flower Earrings",
+        "order": 1
+      }
+    ],
+    "details": [
+      "Includes: 1 pair of drop earrings.",
+      "Finish: Gold-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "searchKeywords": [
+      "goldtone",
+      "green",
+      "teardrop",
+      "crystal",
+      "flower",
+      "earrings",
+      "plated",
+      "alloy",
+      "cubic",
+      "zirconia"
+    ],
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "mj-033",
+    "name": "Silver-Tone Pavé Star Stud Earrings with Green Centre",
+    "slug": "green-centre-pave-star-stud-earrings",
+    "sku": "MJ-033",
+    "shortDescription": "Includes: 1 pair of stud earrings.",
+    "description": "Softly rounded star studs covered in sparkling clear stones, with a small cluster of green stones at the centre. Easy to wear every day and a sweet gift.",
+    "categoryId": "earrings",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "price": 799,
+    "compareAtPrice": null,
+    "currency": "PKR",
+    "material": "Silver-Tone Plated Alloy, Cubic Zirconia",
+    "finish": "Silver-Tone Alloy",
+    "tags": [
+      "earrings",
+      "silver-tone",
+      "star",
+      "stud",
+      "green"
+    ],
+    "occasions": [
+      "everyday",
+      "gifting"
+    ],
+    "isActive": true,
+    "isFeatured": true,
+    "isNew": true,
+    "isBestseller": false,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "stock": 20,
+    "images": [
+      {
+        "url": "/images/products/green-centre-pave-star-stud-earrings.jpeg",
+        "alt": "Silver-Tone Pavé Star Stud Earrings with Green Centre",
+        "order": 1
+      }
+    ],
+    "details": [
+      "Includes: 1 pair of stud earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "searchKeywords": [
+      "silvertone",
+      "pav",
+      "star",
+      "stud",
+      "earrings",
+      "green",
+      "centre",
+      "plated",
+      "alloy",
+      "cubic",
+      "zirconia"
+    ],
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "mj-034",
+    "name": "Silver-Tone White Clover Pendant & Stud Earrings Set",
+    "slug": "white-clover-pendant-and-stud-set",
+    "sku": "MJ-034",
+    "shortDescription": "Includes: One pendant with chain and one pair of matching stud earrings.",
+    "description": "A four-petal clover pendant on a fine silver-tone box chain, paired with matching clover studs. Soft white pear-shaped stones are framed by a border of tiny clear stones for a clean, elegant sparkle.",
+    "categoryId": "sets",
+    "category": "sets",
+    "categoryName": "Bridal & Gift Sets",
+    "price": 899,
+    "compareAtPrice": null,
+    "currency": "PKR",
+    "material": "Silver-Tone Plated Alloy, Cubic Zirconia",
+    "finish": "Silver-Tone Alloy",
+    "tags": [
+      "sets",
+      "silver-tone",
+      "clover",
+      "pendant",
+      "studs"
+    ],
+    "occasions": [
+      "everyday",
+      "gifting"
+    ],
+    "isActive": true,
+    "isFeatured": true,
+    "isNew": true,
+    "isBestseller": false,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "stock": 20,
+    "images": [
+      {
+        "url": "/images/products/white-clover-pendant-and-stud-set.jpeg",
+        "alt": "Silver-Tone White Clover Pendant & Stud Earrings Set",
+        "order": 1
+      }
+    ],
+    "details": [
+      "Includes: One pendant with chain and one pair of matching stud earrings.",
+      "Finish: Silver-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "searchKeywords": [
+      "silvertone",
+      "white",
+      "clover",
+      "pendant",
+      "stud",
+      "earrings",
+      "set",
+      "plated",
+      "alloy",
+      "cubic",
+      "zirconia"
+    ],
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "mj-035",
+    "name": "Gold-Tone Double Pearl-Style Open Ring",
+    "slug": "double-pearl-style-open-ring",
+    "sku": "MJ-035",
+    "shortDescription": "Includes: 1 ring.",
+    "description": "An open gold-tone band holds two pearl-style stones in hand-shaped frames: a larger square-cut piece and a small round one. Modern and easy to adjust for a comfortable fit.",
+    "categoryId": "rings",
+    "category": "rings",
+    "categoryName": "Rings",
+    "price": 599,
+    "compareAtPrice": null,
+    "currency": "PKR",
+    "material": "Gold-Tone Plated Alloy, Faux Pearls",
+    "finish": "Gold-Tone Alloy",
+    "tags": [
+      "rings",
+      "ring",
+      "gold-tone",
+      "pearl",
+      "open-ring"
+    ],
+    "occasions": [
+      "everyday",
+      "gifting"
+    ],
+    "isActive": true,
+    "isFeatured": true,
+    "isNew": true,
+    "isBestseller": false,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "stock": 20,
+    "images": [
+      {
+        "url": "/images/products/double-pearl-style-open-ring.jpeg",
+        "alt": "Gold-Tone Double Pearl-Style Open Ring",
+        "order": 1
+      }
+    ],
+    "details": [
+      "Includes: 1 ring.",
+      "Finish: Gold-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "searchKeywords": [
+      "goldtone",
+      "double",
+      "pearlstyle",
+      "open",
+      "ring",
+      "plated",
+      "alloy",
+      "faux",
+      "pearls"
+    ],
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "mj-036",
+    "name": "Gold-Tone Pearl-Style Open Ring with Crystal & Gold Bead",
+    "slug": "pearl-style-open-ring-with-crystal-and-gold-bead",
+    "sku": "MJ-036",
+    "shortDescription": "Includes: 1 ring.",
+    "description": "A textured, hammered-look open band ends with an organic pearl-style stone on one side and a clear crystal with a small gold bead on the other. A playful statement ring.",
+    "categoryId": "rings",
+    "category": "rings",
+    "categoryName": "Rings",
+    "price": 599,
+    "compareAtPrice": null,
+    "currency": "PKR",
+    "material": "Gold-Tone Plated Alloy, Faux Pearls, Cubic Zirconia",
+    "finish": "Gold-Tone Alloy",
+    "tags": [
+      "rings",
+      "ring",
+      "gold-tone",
+      "pearl",
+      "crystal",
+      "open-ring"
+    ],
+    "occasions": [
+      "everyday",
+      "gifting"
+    ],
+    "isActive": true,
+    "isFeatured": true,
+    "isNew": true,
+    "isBestseller": false,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "stock": 20,
+    "images": [
+      {
+        "url": "/images/products/pearl-style-open-ring-with-crystal-and-gold-bead.jpeg",
+        "alt": "Gold-Tone Pearl-Style Open Ring with Crystal & Gold Bead",
+        "order": 1
+      }
+    ],
+    "details": [
+      "Includes: 1 ring.",
+      "Finish: Gold-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "searchKeywords": [
+      "goldtone",
+      "pearlstyle",
+      "open",
+      "ring",
+      "crystal",
+      "gold",
+      "bead",
+      "plated",
+      "alloy",
+      "faux",
+      "pearls",
+      "cubic",
+      "zirconia"
+    ],
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "mj-037",
+    "name": "Gold-Tone Pearl-Style Open Ring with Pear-Cut Crystal",
+    "slug": "pearl-style-open-ring-with-pear-crystal",
+    "sku": "MJ-037",
+    "shortDescription": "Includes: 1 ring.",
+    "description": "A large pearl-style stone with a blush sheen sits in a fine beaded frame, facing a pear-cut clear crystal across an open band. Elegant on its own or stacked.",
+    "categoryId": "rings",
+    "category": "rings",
+    "categoryName": "Rings",
+    "price": 599,
+    "compareAtPrice": null,
+    "currency": "PKR",
+    "material": "Gold-Tone Plated Alloy, Faux Pearls, Cubic Zirconia",
+    "finish": "Gold-Tone Alloy",
+    "tags": [
+      "rings",
+      "ring",
+      "gold-tone",
+      "pearl",
+      "crystal",
+      "open-ring"
+    ],
+    "occasions": [
+      "everyday",
+      "gifting"
+    ],
+    "isActive": true,
+    "isFeatured": true,
+    "isNew": true,
+    "isBestseller": false,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "stock": 20,
+    "images": [
+      {
+        "url": "/images/products/pearl-style-open-ring-with-pear-crystal.jpeg",
+        "alt": "Gold-Tone Pearl-Style Open Ring with Pear-Cut Crystal",
+        "order": 1
+      }
+    ],
+    "details": [
+      "Includes: 1 ring.",
+      "Finish: Gold-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "searchKeywords": [
+      "goldtone",
+      "pearlstyle",
+      "open",
+      "ring",
+      "pearcut",
+      "crystal",
+      "plated",
+      "alloy",
+      "faux",
+      "pearls",
+      "cubic",
+      "zirconia"
+    ],
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "mj-038",
+    "name": "Gold-Tone Elongated Pearl-Style Ring with Oval Crystal",
+    "slug": "elongated-pearl-style-ring-with-oval-crystal",
+    "sku": "MJ-038",
+    "shortDescription": "Includes: 1 ring.",
+    "description": "A long, organic pearl-style stone in a sculpted gold-tone frame is paired with an oval clear crystal on a softly textured open band. A modern bypass design.",
+    "categoryId": "rings",
+    "category": "rings",
+    "categoryName": "Rings",
+    "price": 599,
+    "compareAtPrice": null,
+    "currency": "PKR",
+    "material": "Gold-Tone Plated Alloy, Faux Pearls, Cubic Zirconia",
+    "finish": "Gold-Tone Alloy",
+    "tags": [
+      "rings",
+      "ring",
+      "gold-tone",
+      "pearl",
+      "crystal",
+      "open-ring"
+    ],
+    "occasions": [
+      "everyday",
+      "gifting"
+    ],
+    "isActive": true,
+    "isFeatured": true,
+    "isNew": true,
+    "isBestseller": false,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "stock": 20,
+    "images": [
+      {
+        "url": "/images/products/elongated-pearl-style-ring-with-oval-crystal.jpeg",
+        "alt": "Gold-Tone Elongated Pearl-Style Ring with Oval Crystal",
+        "order": 1
+      }
+    ],
+    "details": [
+      "Includes: 1 ring.",
+      "Finish: Gold-Tone Alloy",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "searchKeywords": [
+      "goldtone",
+      "elongated",
+      "pearlstyle",
+      "ring",
+      "oval",
+      "crystal",
+      "plated",
+      "alloy",
+      "faux",
+      "pearls",
+      "cubic",
+      "zirconia"
+    ],
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "mj-039",
+    "name": "Deep Ruby & Pearl-Accent Gold-Tone Kangan Pair (Set of 2)",
+    "slug": "deep-ruby-pearl-kangan-pair",
+    "sku": "MJ-039",
+    "shortDescription": "Includes: 2 kangans (1 pair).",
+    "description": "A matching pair of kangans with round deep ruby-toned stones, each framed by alternating rings of pearl-style beads and small champagne stones. A classic choice for weddings, Eid and festive wear.",
+    "categoryId": "bangles",
+    "category": "bangles",
+    "categoryName": "Bangles",
+    "price": 1499,
+    "compareAtPrice": null,
+    "currency": "PKR",
+    "material": "Gold-Tone Plated Alloy, Faux Pearls, Glass Stones",
+    "finish": "Antique Gold-Tone",
+    "tags": [
+      "bangles",
+      "kangan",
+      "gold-tone",
+      "pearl",
+      "ruby"
+    ],
+    "occasions": [
+      "festive",
+      "gifting"
+    ],
+    "isActive": true,
+    "isFeatured": true,
+    "isNew": true,
+    "isBestseller": false,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "stock": 20,
+    "images": [
+      {
+        "url": "/images/products/deep-ruby-pearl-kangan-pair.jpeg",
+        "alt": "Deep Ruby & Pearl-Accent Gold-Tone Kangan Pair (Set of 2)",
+        "order": 1
+      }
+    ],
+    "details": [
+      "Includes: 2 kangans (1 pair).",
+      "Finish: Antique Gold-Tone",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "searchKeywords": [
+      "deep",
+      "ruby",
+      "pearlaccent",
+      "goldtone",
+      "kangan",
+      "pair",
+      "set",
+      "plated",
+      "alloy",
+      "faux",
+      "pearls",
+      "glass",
+      "stones"
+    ],
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "mj-040",
+    "name": "Gold-Tone Bow Pendant Necklace",
+    "slug": "gold-tone-bow-pendant-necklace",
+    "sku": "MJ-040",
+    "shortDescription": "Includes: 1 necklace with pendant.",
+    "description": "A polished bow pendant on a fine gold-tone snake chain with an adjustable extender. Light, minimal and easy to layer with other chains.",
+    "categoryId": "necklaces",
+    "category": "necklaces",
+    "categoryName": "Necklaces",
+    "price": 899,
+    "compareAtPrice": null,
+    "currency": "PKR",
+    "material": "Gold-Tone Plated Stainless Steel",
+    "finish": "Gold-Tone",
+    "tags": [
+      "necklaces",
+      "necklace",
+      "gold-tone",
+      "bow",
+      "pendant"
+    ],
+    "occasions": [
+      "everyday",
+      "gifting"
+    ],
+    "isActive": true,
+    "isFeatured": true,
+    "isNew": true,
+    "isBestseller": false,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "stock": 20,
+    "images": [
+      {
+        "url": "/images/products/gold-tone-bow-pendant-necklace.jpeg",
+        "alt": "Gold-Tone Bow Pendant Necklace",
+        "order": 1
+      }
+    ],
+    "details": [
+      "Includes: 1 necklace with pendant.",
+      "Finish: Gold-Tone",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "searchKeywords": [
+      "goldtone",
+      "bow",
+      "pendant",
+      "necklace",
+      "plated",
+      "stainless",
+      "steel"
+    ],
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "mj-041",
+    "name": "Gold-Tone Open Heart Pendant Necklace",
+    "slug": "gold-tone-open-heart-pendant-necklace",
+    "sku": "MJ-041",
+    "shortDescription": "Includes: 1 necklace with pendant.",
+    "description": "A simple open heart slides on a fine gold-tone snake chain with an adjustable extender. A delicate everyday piece and a thoughtful gift.",
+    "categoryId": "necklaces",
+    "category": "necklaces",
+    "categoryName": "Necklaces",
+    "price": 899,
+    "compareAtPrice": null,
+    "currency": "PKR",
+    "material": "Gold-Tone Plated Stainless Steel",
+    "finish": "Gold-Tone",
+    "tags": [
+      "necklaces",
+      "necklace",
+      "gold-tone",
+      "heart",
+      "pendant"
+    ],
+    "occasions": [
+      "everyday",
+      "gifting"
+    ],
+    "isActive": true,
+    "isFeatured": true,
+    "isNew": true,
+    "isBestseller": false,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "stock": 20,
+    "images": [
+      {
+        "url": "/images/products/gold-tone-open-heart-pendant-necklace.jpeg",
+        "alt": "Gold-Tone Open Heart Pendant Necklace",
+        "order": 1
+      }
+    ],
+    "details": [
+      "Includes: 1 necklace with pendant.",
+      "Finish: Gold-Tone",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "searchKeywords": [
+      "goldtone",
+      "open",
+      "heart",
+      "pendant",
+      "necklace",
+      "plated",
+      "stainless",
+      "steel"
+    ],
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "mj-042",
+    "name": "Gold-Tone Woven Rope Bracelet",
+    "slug": "gold-tone-woven-rope-bracelet",
+    "sku": "MJ-042",
+    "shortDescription": "Includes: 1 bracelet.",
+    "description": "Finely woven gold-tone strands form a textured rope band, finished with polished end caps and a secure clasp. A bold yet versatile bracelet for daily wear.",
+    "categoryId": "bracelets",
+    "category": "bracelets",
+    "categoryName": "Bracelets & Bangles",
+    "price": 1199,
+    "compareAtPrice": null,
+    "currency": "PKR",
+    "material": "Gold-Tone Plated Stainless Steel",
+    "finish": "Gold-Tone",
+    "tags": [
+      "bracelets",
+      "bracelet",
+      "gold-tone",
+      "woven"
+    ],
+    "occasions": [
+      "everyday",
+      "gifting"
+    ],
+    "isActive": true,
+    "isFeatured": true,
+    "isNew": true,
+    "isBestseller": false,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "stock": 20,
+    "images": [
+      {
+        "url": "/images/products/gold-tone-woven-rope-bracelet.jpeg",
+        "alt": "Gold-Tone Woven Rope Bracelet",
+        "order": 1
+      }
+    ],
+    "details": [
+      "Includes: 1 bracelet.",
+      "Finish: Gold-Tone",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "searchKeywords": [
+      "goldtone",
+      "woven",
+      "rope",
+      "bracelet",
+      "plated",
+      "stainless",
+      "steel"
+    ],
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "mj-043",
+    "name": "Gold-Tone Bamboo Bangle",
+    "slug": "gold-tone-bamboo-bangle",
+    "sku": "MJ-043",
+    "shortDescription": "Includes: 1 bangle.",
+    "description": "A slim, polished bangle shaped like segmented bamboo. Wear it alone for a clean look or stack it with other bangles and watches.",
+    "categoryId": "bangles",
+    "category": "bangles",
+    "categoryName": "Bangles",
+    "price": 899,
+    "compareAtPrice": null,
+    "currency": "PKR",
+    "material": "Gold-Tone Plated Stainless Steel",
+    "finish": "Gold-Tone",
+    "tags": [
+      "bangles",
+      "bangle",
+      "gold-tone",
+      "bamboo"
+    ],
+    "occasions": [
+      "everyday",
+      "gifting"
+    ],
+    "isActive": true,
+    "isFeatured": true,
+    "isNew": true,
+    "isBestseller": false,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "stock": 20,
+    "images": [
+      {
+        "url": "/images/products/gold-tone-bamboo-bangle.jpeg",
+        "alt": "Gold-Tone Bamboo Bangle",
+        "order": 1
+      }
+    ],
+    "details": [
+      "Includes: 1 bangle.",
+      "Finish: Gold-Tone",
+      "Lightweight & skin-friendly craftsmanship",
+      "Includes complimentary Minha signature suede storage pouch"
+    ],
+    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
+    "searchKeywords": [
+      "goldtone",
+      "bamboo",
+      "bangle",
+      "plated",
+      "stainless",
+      "steel"
+    ],
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
   }
 ];

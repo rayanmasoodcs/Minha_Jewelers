@@ -9,12 +9,16 @@ export const BRAND = {
   currency: 'PKR',
   
   shipping: {
-    standardFee: 250,
-    freeThreshold: 5000,
+    standardFee: 250, // flat delivery charge on every order
     expressFee: 450,
     estimatedDays: '2 - 4 business days',
     codAvailable: true,
     prepaidDiscountPercentage: 5, // 5% incentive for prepaid payments
+  },
+
+  pricing: {
+    boxPrice: 250, // optional jewelry box, charged per piece
+    gstPercent: 4, // GST applied on goods (items + boxes, after discounts)
   },
 
   contact: {

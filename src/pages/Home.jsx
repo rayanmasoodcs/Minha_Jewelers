@@ -2,7 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight, Star } from 'lucide-react';
-import { PRODUCTS, CATEGORIES, OCCASIONS } from '../data/products';
+import { CATEGORIES, OCCASIONS } from '../data/products';
+import { useProducts } from '../context/ProductsContext';
 import { REVIEWS } from '../data/reviews';
 import { BRAND } from '../config/brand';
 import { getHomeContent } from '../data/homeConfig';
@@ -74,6 +75,7 @@ const HERO_IMAGES = [
 ];
 
 export default function Home() {
+  const { products: PRODUCTS, loading: productsLoading } = useProducts();
   const reduceMotion = useReducedMotion();
   const [homeContent] = useState(() => getHomeContent());
   const [heroImageIndex, setHeroImageIndex] = useState(0);
@@ -261,7 +263,7 @@ export default function Home() {
               onClick={() => setHeroImageIndex(idx)}
               aria-label={`Hero image ${idx + 1}`}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                heroImageIndex === idx ? 'w-7 bg-gold' : 'w-2 bg-ivory/45 hover:bg-ivory/80'
+                heroImageIndex === idx ? 'w-7 bg-gold' : 'w-2 bg-pearl/45 hover:bg-pearl/80'
               }`}
             />
           ))}
@@ -443,9 +445,9 @@ export default function Home() {
                   </p>
                   <Link
                     to={currentPromo.ctaLink}
-                    className="relative inline-block overflow-hidden bg-ivory text-ink px-8 py-3.5 text-xs uppercase tracking-label font-medium group"
+                    className="relative inline-block overflow-hidden bg-pearl text-onyx px-8 py-3.5 text-xs uppercase tracking-label font-medium group"
                   >
-                    <span className="absolute inset-0 -translate-x-full bg-champagne transition-transform duration-300 ease-luxe group-hover:translate-x-0" />
+                    <span className="absolute inset-0 -translate-x-full bg-champagne dark:bg-gold transition-transform duration-300 ease-luxe group-hover:translate-x-0" />
                     <span className="relative z-10 flex items-center gap-2">
                       {currentPromo.ctaText} <ArrowRight className="w-3.5 h-3.5" />
                     </span>
@@ -480,7 +482,7 @@ export default function Home() {
                       onClick={() => setPromoIndex(idx)}
                       aria-label={`Go to slide ${idx + 1}`}
                       className={`h-1.5 rounded-full transition-all duration-300 ${
-                        promoIndex === idx ? 'w-8 bg-gold' : 'w-2 bg-ivory/40 hover:bg-ivory/75'
+                        promoIndex === idx ? 'w-8 bg-gold' : 'w-2 bg-pearl/40 hover:bg-pearl/75'
                       }`}
                     />
                   ))}

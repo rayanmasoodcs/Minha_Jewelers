@@ -22,7 +22,7 @@ export default function OrderSuccess() {
               cy="40"
               r="36"
               fill="none"
-              stroke="#DDD8C3"
+              style={{ stroke: 'rgb(var(--art-track))' }}
               strokeWidth="1.5"
             />
             <motion.circle
@@ -30,7 +30,7 @@ export default function OrderSuccess() {
               cy="40"
               r="36"
               fill="none"
-              stroke="#B88F45"
+              style={{ stroke: 'rgb(var(--art-gold))' }}
               strokeWidth="2"
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
@@ -39,7 +39,7 @@ export default function OrderSuccess() {
             <motion.path
               d="M24 40 L35 51 L56 30"
               fill="none"
-              stroke="#B88F45"
+              style={{ stroke: 'rgb(var(--art-gold))' }}
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"

@@ -12,6 +12,7 @@ export async function handleCreateOrder(req, res, next) {
       customer,
       shippingAddress,
       paymentMethod = 'cod',
+      paymentRef = null,
       shippingType = 'standard',
       isGiftWrap = false,
       couponCode = null,
@@ -26,6 +27,7 @@ export async function handleCreateOrder(req, res, next) {
       customer,
       shippingAddress,
       paymentMethod,
+      paymentRef,
       shippingType,
       isGiftWrap,
       couponCode,
@@ -89,12 +91,16 @@ export async function trackOrder(req, res, next) {
     const orderPhone = (order.customer?.phone || '').replace(/[\s-]/g, '');
     const shippingPhone = (order.shippingAddress?.phone || '').replace(/[\s-]/g, '');
 
+    // Compare only against values that exist: an empty string is contained in every
+    // string, so a missing phone would otherwise match any contact.
+    const phoneMatches = (stored) =>
+      Boolean(stored) && cleanContact.length >= 7 &&
+      (stored.includes(cleanContact) || cleanContact.includes(stored));
+
     const matchesContact =
-      orderEmail === cleanContact ||
-      orderPhone.includes(cleanContact) ||
-      cleanContact.includes(orderPhone) ||
-      shippingPhone.includes(cleanContact) ||
-      cleanContact.includes(shippingPhone);
+      (Boolean(orderEmail) && orderEmail === cleanContact) ||
+      phoneMatches(orderPhone) ||
+      phoneMatches(shippingPhone);
 
     if (!matchesContact) {
       return res.status(403).json({

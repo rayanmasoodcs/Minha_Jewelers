@@ -2,15 +2,17 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { BRAND } from '../config/brand';
+import { useTheme } from '../context/ThemeContext';
 
 export default function NotFound() {
+  const { isDark } = useTheme();
   return (
     <div className="pt-[21px] pb-24 bg-ivory min-h-screen flex items-center justify-center">
       <div className="max-w-md mx-auto px-6 text-center">
         {/* Brand Logo per Design.md Section 2.7 */}
         <Link to="/" className="inline-block mb-8" aria-label={BRAND.name}>
           <img
-            src={BRAND.logo}
+            src={isDark ? BRAND.logoWhite : BRAND.logo}
             alt={BRAND.name}
             className="h-[44px] w-auto mx-auto object-contain"
           />
@@ -25,7 +27,7 @@ export default function NotFound() {
               cy="50"
               r="38"
               fill="none"
-              stroke="#B88F45"
+              style={{ stroke: 'rgb(var(--art-gold))' }}
               strokeWidth="1.5"
               initial={{ pathLength: 0, rotate: -90 }}
               animate={{ pathLength: 1, rotate: 270 }}
@@ -37,7 +39,7 @@ export default function NotFound() {
               cy="50"
               r="30"
               fill="none"
-              stroke="#EADCB4"
+              style={{ stroke: 'rgb(var(--art-track))' }}
               strokeWidth="1"
               strokeDasharray="2 3"
               initial={{ opacity: 0 }}
@@ -48,7 +50,7 @@ export default function NotFound() {
             <motion.polygon
               points="50,14 55,22 45,22"
               fill="none"
-              stroke="#B88F45"
+              style={{ stroke: 'rgb(var(--art-gold))' }}
               strokeWidth="1.5"
               initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: 1, scale: 1 }}

@@ -95,9 +95,9 @@ export default function Footer() {
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.95 }}
                     transition={{ duration: 0.2, ease }}
-                    className="relative overflow-hidden bg-ivory text-ink px-6 py-3 text-xs uppercase tracking-label font-medium group flex items-center justify-center gap-1.5 flex-shrink-0"
+                    className="relative overflow-hidden bg-pearl text-onyx px-6 py-3 text-xs uppercase tracking-label font-medium group flex items-center justify-center gap-1.5 flex-shrink-0"
                   >
-                    <span className="absolute inset-0 -translate-x-full bg-champagne transition-transform duration-300 ease-luxe group-hover:translate-x-0" />
+                    <span className="absolute inset-0 -translate-x-full bg-champagne dark:bg-gold transition-transform duration-300 ease-luxe group-hover:translate-x-0" />
                     <span className="relative z-10 flex items-center gap-1.5">
                       <span>Join</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -237,7 +237,7 @@ export default function Footer() {
         {/* Bottom Bar per Design.md Section 4.2 */}
         <div className="pt-8 border-t border-[rgba(234,220,180,0.18)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/60 font-sans">
           <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
-          <p className="tracking-wide">Complimentary Delivery Across Pakistan on Orders Over PKR {BRAND.shipping.freeThreshold.toLocaleString()}</p>
+          <p className="tracking-wide">Delivery Across Pakistan for a Flat PKR {BRAND.shipping.standardFee}</p>
         </div>
       </div>
     </footer>

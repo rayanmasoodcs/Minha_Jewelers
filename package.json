@@ -12,6 +12,7 @@
     "server": "node server/server.js",
     "server:dev": "node --watch server/server.js",
     "server:seed": "node server/src/scripts/seed.js",
+    "server:add-minha10": "node server/src/scripts/addMinha10Coupon.js",
     "server:test": "node server/test-api.js"
   },
   "engines": {

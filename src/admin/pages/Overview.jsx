@@ -13,6 +13,7 @@ import {
   Legend,
 } from 'recharts';
 import PageHeader from '../layouts/PageHeader';
+import { useTheme } from '../../context/ThemeContext';
 import { StatCard, SkeletonCard, StatusChip } from '../components/ui';
 import { formatCurrency, formatDate } from '../lib/format';
 import { mockData } from '../data/mockStore';
@@ -51,7 +52,14 @@ const CustomTooltip = ({ active, payload, label }) => {
   return null;
 };
 
+const CHART_COLORS = {
+  light: { grid: '#D4C6B1', axis: '#4A3F39', bar: '#B88F45', line: '#1E2A25', cursor: 'rgba(184,143,69,0.08)' },
+  dark: { grid: '#3A2A2E', axis: '#BDA8AB', bar: '#D6B062', line: '#EECBD1', cursor: 'rgba(214,176,98,0.08)' },
+};
+
 export default function Overview() {
+  const { theme } = useTheme();
+  const chart = CHART_COLORS[theme];
   const [loading, setLoading] = useState(true);
   const [chartRange, setChartRange] = useState('7'); // '7' | '30'
 
@@ -183,17 +191,17 @@ export default function Overview() {
                 data={chartRange === '7' ? chartData7Days : chartData30Days}
                 margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#D4C6B1" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={chart.grid} vertical={false} />
                 <XAxis
                   dataKey="day"
-                  stroke="#4A3F39"
+                  stroke={chart.axis}
                   fontSize={12}
                   tickLine={false}
-                  axisLine={{ stroke: '#D4C6B1' }}
+                  axisLine={{ stroke: chart.grid }}
                 />
                 <YAxis
                   yAxisId="left"
-                  stroke="#4A3F39"
+                  stroke={chart.axis}
                   fontSize={11}
                   tickLine={false}
                   axisLine={false}
@@ -202,12 +210,12 @@ export default function Overview() {
                 <YAxis
                   yAxisId="right"
                   orientation="right"
-                  stroke="#B88F45"
+                  stroke={chart.bar}
                   fontSize={11}
                   tickLine={false}
                   axisLine={false}
                 />
-                <Tooltip content={<CustomTooltip />} />
+                <Tooltip content={<CustomTooltip />} cursor={{ fill: chart.cursor }} />
                 <Legend
                   wrapperStyle={{ fontSize: 12, paddingTop: 10 }}
                   iconType="circle"
@@ -216,7 +224,7 @@ export default function Overview() {
                   yAxisId="left"
                   dataKey="revenue"
                   name="Revenue (Rs.)"
-                  fill="#B88F45"
+                  fill={chart.bar}
                   radius={[4, 4, 0, 0]}
                   barSize={24}
                 />
@@ -225,9 +233,9 @@ export default function Overview() {
                   type="monotone"
                   dataKey="orders"
                   name="Orders"
-                  stroke="#1E2A25"
+                  stroke={chart.line}
                   strokeWidth={2.5}
-                  dot={{ r: 3, fill: '#1E2A25' }}
+                  dot={{ r: 3, fill: chart.line }}
                 />
               </ComposedChart>
             </ResponsiveContainer>

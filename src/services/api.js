@@ -9,12 +9,14 @@ const API_BASE = '/api/v1';
 
 async function request(endpoint, options = {}) {
   try {
+    // Spread options first so the merged headers below are not overwritten
+    // by options.headers (which would drop Content-Type and leave req.body empty).
     const res = await fetch(`${API_BASE}${endpoint}`, {
+      ...options,
       headers: {
         'Content-Type': 'application/json',
         ...(options.headers || {}),
       },
-      ...options,
     });
 
     const data = await res.json();

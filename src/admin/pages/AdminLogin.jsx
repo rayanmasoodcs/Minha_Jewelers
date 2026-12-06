@@ -7,8 +7,11 @@ import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Shield, Lock, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { useAdminAuth } from '../hooks/useAdminAuth';
+import { useTheme } from '../../context/ThemeContext';
+import ThemeToggle from '../../components/ThemeToggle';
 
 export default function AdminLogin() {
+  const { isDark } = useTheme();
   const navigate = useNavigate();
   const { login, loading, error, setError, isAuthenticated } = useAdminAuth();
 
@@ -47,20 +50,21 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-ivory flex flex-col items-center justify-center px-4 py-16">
+    <div className="relative min-h-screen bg-ivory flex flex-col items-center justify-center px-4 py-16">
+      <ThemeToggle className="absolute top-5 right-5" />
 
       {/* ── Top section ──────────────────────────────────────── */}
       <div className="flex flex-col items-center mb-8">
         {/* Brand Logo */}
         <img
-          src="/logo.png"
+          src={isDark ? '/logo-white.png' : '/logo.png'}
           alt="Minha Jewellers"
           className="h-16 w-auto object-contain mb-4"
         />
 
         {/* Staff Only pill */}
         <div
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5 font-sans text-[11px] font-bold uppercase tracking-widest text-ink bg-champagne border border-[#D4C6B1] shadow-xs"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5 font-sans text-[11px] font-bold uppercase tracking-widest text-ink bg-champagne border border-hairline shadow-xs"
         >
           <Shield size={13} strokeWidth={2} />
           Staff Only
@@ -84,13 +88,11 @@ export default function AdminLogin() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
         className="w-full max-w-sm bg-paper rounded-lg border border-hairline shadow-soft"
-        style={{ boxShadow: '0 4px 24px rgba(28,25,23,0.08)' }}
       >
         <div className="p-8">
           {/* Lock icon */}
           <div
-            className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
-            style={{ backgroundColor: 'var(--color-cream, #F5EDE2)' }}
+            className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 bg-cream"
           >
             <Lock size={22} className="text-ink" strokeWidth={1.75} />
           </div>
@@ -158,7 +160,7 @@ export default function AdminLogin() {
             {/* Error display */}
             {error && (
               <div
-                className="rounded-md px-4 py-3 font-sans text-xs font-semibold bg-[#FCE7E6] border border-garnet/30 text-garnet"
+                className="rounded-md px-4 py-3 font-sans text-xs font-semibold bg-[#FCE7E6] dark:bg-garnet/15 border border-garnet/30 text-garnet"
               >
                 {error}
               </div>
@@ -168,23 +170,7 @@ export default function AdminLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-11 rounded-md font-sans font-semibold text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
-              style={{
-                backgroundColor: loading ? undefined : '#1C1917',
-                color: '#FAF7F2',
-              }}
-              onMouseEnter={(e) => {
-                if (!loading) {
-                  e.currentTarget.style.backgroundColor = 'var(--color-gold, #C9A96E)';
-                  e.currentTarget.style.color = '#1C1917';
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (!loading) {
-                  e.currentTarget.style.backgroundColor = '#1C1917';
-                  e.currentTarget.style.color = '#FAF7F2';
-                }
-              }}
+              className="w-full h-11 rounded-md font-sans font-semibold text-sm transition-colors bg-ink text-ivory hover:bg-gold hover:text-ink disabled:hover:bg-ink disabled:hover:text-ivory focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-paper disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {loading ? 'Signing in…' : 'Sign In'}
             </button>

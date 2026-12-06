@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BRAND } from '../config/brand';
+import { useTheme } from '../context/ThemeContext';
 
 export default function Preloader() {
+  const { isDark } = useTheme();
   const [show, setShow] = useState(() => {
     return !sessionStorage.getItem('minha_preloader_seen');
   });
@@ -33,7 +35,7 @@ export default function Preloader() {
               className="flex justify-center"
             >
               <img
-                src={BRAND.logo}
+                src={isDark ? BRAND.logoWhite : BRAND.logo}
                 alt={BRAND.name}
                 className="h-[52px] sm:h-[60px] w-auto object-contain"
               />

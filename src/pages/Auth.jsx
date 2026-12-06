@@ -3,8 +3,10 @@ import { useNavigate, useLocation, useSearchParams, Link } from 'react-router-do
 import { Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { BRAND } from '../config/brand';
+import { useTheme } from '../context/ThemeContext';
 
 export default function Auth() {
+  const { isDark } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -74,7 +76,7 @@ export default function Auth() {
               aria-label={BRAND.name}
             >
               <img
-                src={BRAND.logo}
+                src={isDark ? BRAND.logoWhite : BRAND.logo}
                 alt={BRAND.name}
                 className="h-[44px] w-auto object-contain"
               />

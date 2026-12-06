@@ -1,15 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Check, ShieldCheck, Lock, ChevronDown, Upload, CreditCard, Wallet, Banknote, ArrowRight, AlertCircle } from 'lucide-react';
-import { useCart } from '../context/CartContext';
+import { getProductImage } from '../context/ProductsContext';
+import { useCart, getUnitPrice, calcGst } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { BRAND } from '../config/brand';
+import { useTheme } from '../context/ThemeContext';
 import { PAKISTAN_CITIES } from '../data/cities';
 import { api } from '../services/api';
 
 export default function Checkout() {
+  const { isDark } = useTheme();
   const {
     items,
     subtotal,
@@ -24,8 +27,12 @@ export default function Checkout() {
   const { showToast } = useToast();
   const navigate = useNavigate();
 
+  // Set once an order is placed so clearing the cart doesn't bounce the user to /cart
+  const orderPlacedRef = useRef(false);
+
   // Redirect to login if user is not authenticated
   useEffect(() => {
+    if (orderPlacedRef.current) return;
     if (!isAuthenticated) {
       showToast('Please sign in or register to complete your order.', 'info');
       navigate('/login?redirect=/checkout');
@@ -93,24 +100,18 @@ export default function Checkout() {
     }));
   };
 
-  // Calculations
-  const isFreeStandard = subtotal >= BRAND.shipping.freeThreshold;
+  // Calculations (subtotal already includes optional boxes)
   const shippingFee =
-    shippingMethod === 'express'
-      ? BRAND.shipping.expressFee
-      : isFreeStandard
-        ? 0
-        : BRAND.shipping.standardFee;
+    shippingMethod === 'express' ? BRAND.shipping.expressFee : BRAND.shipping.standardFee;
 
   // Prepaid 5% incentive
   const isPrepaid = paymentMethod === 'bank' || paymentMethod === 'wallet';
   const prepaidDiscount = isPrepaid ? Math.round(subtotal * (BRAND.shipping.prepaidDiscountPercentage / 100)) : 0;
   const giftWrapFee = isGiftWrap ? 350 : 0;
 
-  const finalTotal = Math.max(
-    0,
-    subtotal - discountAmount - prepaidDiscount + shippingFee + giftWrapFee
-  );
+  const taxableAmount = Math.max(0, subtotal - discountAmount - prepaidDiscount);
+  const gstAmount = calcGst(taxableAmount);
+  const finalTotal = taxableAmount + gstAmount + shippingFee + giftWrapFee;
 
   // Validations
   const validateStep1 = () => {
@@ -167,6 +168,7 @@ export default function Checkout() {
           quantity: i.quantity,
           finish: i.finish,
           size: i.size,
+          withBox: Boolean(i.withBox),
         })),
         customer: {
           name: formData.name.trim(),
@@ -200,20 +202,22 @@ export default function Checkout() {
             : paymentMethod === 'bank'
               ? 'Bank Transfer (Meezan Bank)'
               : `${walletType === 'jazzcash' ? 'JazzCash' : 'Easypaisa'} (${walletTxId})`,
-        courier: created.tracking?.courier || 'Trax Courier',
-        trackingNumber: created.tracking?.trackingNumber || `TRX-${orderId.replace(/[^0-9]/g, '')}`,
-        trackingUrl: created.tracking?.trackingUrl || 'https://trax.pk/tracking',
+        courier: created.courier?.name || created.tracking?.courier || 'Trax Courier',
+        trackingNumber: created.courier?.trackingNumber || created.tracking?.trackingNumber || `TRX-${String(orderId).replace(/[^0-9]/g, '')}`,
+        trackingUrl: created.courier?.trackingUrl || created.tracking?.trackingUrl || 'https://trax.pk/tracking',
         items: (created.items || items).map((i, idx) => ({
           name: i.name || items[idx]?.product?.name,
           finish: i.finish,
           size: i.size,
-          price: i.price ?? items[idx]?.product?.price,
+          price: i.price ?? (items[idx] ? getUnitPrice(items[idx]) : 0),
+          withBox: i.withBox ?? items[idx]?.withBox ?? false,
           quantity: i.quantity,
-          image: i.image || items[idx]?.product?.images?.[0],
+          image: i.image || (items[idx] ? getProductImage(items[idx].product) : ''),
         })),
         subtotal: created.subtotal ?? subtotal,
         shippingFee: created.shippingFee ?? shippingFee,
         discount: created.discount ?? (discountAmount + prepaidDiscount),
+        gst: created.gst ?? gstAmount,
         total: created.total ?? finalTotal,
         shippingAddress: {
           name: formData.name,
@@ -233,6 +237,7 @@ export default function Checkout() {
         ],
       };
 
+      orderPlacedRef.current = true;
       addOrder(localOrder);
       clearCart();
       navigate(`/order-success/${orderId}`);
@@ -254,7 +259,7 @@ export default function Checkout() {
             aria-label={BRAND.name}
           >
             <img
-              src={BRAND.logo}
+              src={isDark ? BRAND.logoWhite : BRAND.logo}
               alt={BRAND.name}
               className="h-[38px] w-auto object-contain"
             />
@@ -468,7 +473,7 @@ export default function Checkout() {
                       </div>
                     </div>
                     <span className="font-medium text-forest">
-                      {isFreeStandard ? <span className="text-leaf">Complimentary</span> : `PKR ${BRAND.shipping.standardFee}`}
+                      {BRAND.currency.format(BRAND.shipping.standardFee)}
                     </span>
                   </label>
 
@@ -491,7 +496,7 @@ export default function Checkout() {
                         <span className="text-moss">Guaranteed 24-48 hours priority delivery</span>
                       </div>
                     </div>
-                    <span className="font-medium text-forest">PKR {BRAND.shipping.expressFee}</span>
+                    <span className="font-medium text-forest">{BRAND.currency.format(BRAND.shipping.expressFee)}</span>
                   </label>
 
                   <div className="pt-4">
@@ -696,16 +701,18 @@ export default function Checkout() {
               {items.map((item) => (
                 <div key={item.cartItemId} className="py-3 flex items-center gap-3 text-xs font-sans">
                   <img
-                    src={item.product.images[0]}
+                    src={getProductImage(item.product)}
                     alt={item.product.name}
                     className="w-12 h-14 object-cover border border-hairline flex-shrink-0"
                   />
                   <div className="flex-1 min-w-0">
                     <p className="font-display text-sm text-forest font-semibold truncate">{item.product.name}</p>
-                    <p className="text-[11px] text-moss">{item.finish} &bull; Qty: {item.quantity}</p>
+                    <p className="text-[11px] text-moss">
+                      {item.finish} &bull; {item.withBox ? 'With box' : 'Without box'} &bull; Qty: {item.quantity}
+                    </p>
                   </div>
                   <span className="font-medium text-forest">
-                    {BRAND.currency.format(item.product.price * item.quantity)}
+                    {BRAND.currency.format(getUnitPrice(item) * item.quantity)}
                   </span>
                 </div>
               ))}
@@ -736,8 +743,12 @@ export default function Checkout() {
                 </div>
               )}
               <div className="flex justify-between text-moss">
+                <span>GST ({BRAND.pricing.gstPercent}%)</span>
+                <span>{BRAND.currency.format(gstAmount)}</span>
+              </div>
+              <div className="flex justify-between text-moss">
                 <span>Shipping ({shippingMethod === 'express' ? 'Express' : 'Standard'})</span>
-                <span>{shippingFee === 0 ? <span className="text-leaf font-medium">Complimentary</span> : BRAND.currency.format(shippingFee)}</span>
+                <span>{BRAND.currency.format(shippingFee)}</span>
               </div>
               <div className="flex justify-between items-baseline pt-4 border-t border-hairline font-medium text-forest">
                 <span>Final Payable</span>

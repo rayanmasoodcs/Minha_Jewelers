@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Minus, Plus, Trash2, ArrowRight, Gift, Tag, ArrowLeft, Lock } from 'lucide-react';
-import { useCart } from '../context/CartContext';
+import { getProductImage } from '../context/ProductsContext';
+import { useCart, getUnitPrice } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { BRAND } from '../config/brand';
@@ -19,6 +20,9 @@ export default function Cart() {
     setOrderNote,
     couponCode,
     discountAmount,
+    shippingFee,
+    gstAmount,
+    total,
     applyCoupon,
     removeCoupon,
   } = useCart();
@@ -98,7 +102,7 @@ export default function Cart() {
                   className="w-24 h-30 bg-cream flex-shrink-0 border border-hairline overflow-hidden"
                 >
                   <img
-                    src={item.product.images[0]}
+                    src={getProductImage(item.product)}
                     alt={item.product.name}
                     className="w-full h-full object-cover"
                   />
@@ -114,7 +118,8 @@ export default function Cart() {
                         {item.product.name}
                       </Link>
                       <p className="text-xs text-moss mt-1 font-sans">
-                        Finish: {item.finish} &bull; Size: {item.size}
+                        Finish: {item.finish} &bull; Size: {item.size} &bull;{' '}
+                        {item.withBox ? `With box (+${BRAND.currency.format(BRAND.pricing.boxPrice)})` : 'Without box'}
                       </p>
                     </div>
                     <button
@@ -149,7 +154,7 @@ export default function Cart() {
                     </div>
 
                     <span className="font-sans font-medium text-forest">
-                      {BRAND.currency.format(item.product.price * item.quantity)}
+                      {BRAND.currency.format(getUnitPrice(item) * item.quantity)}
                     </span>
                   </div>
                 </div>
@@ -250,24 +255,17 @@ export default function Cart() {
                 </div>
               )}
               <div className="flex justify-between text-moss">
+                <span>GST ({BRAND.pricing.gstPercent}%)</span>
+                <span>{BRAND.currency.format(gstAmount)}</span>
+              </div>
+              <div className="flex justify-between text-moss">
                 <span>Estimated Shipping</span>
-                <span>
-                  {subtotal >= BRAND.shipping.freeThreshold ? (
-                    <span className="text-leaf font-medium">Complimentary</span>
-                  ) : (
-                    BRAND.currency.format(BRAND.shipping.standardFee)
-                  )}
-                </span>
+                <span>{BRAND.currency.format(shippingFee)}</span>
               </div>
               <div className="flex justify-between items-baseline pt-4 border-t border-hairline font-medium text-forest">
                 <span>Estimated Total</span>
                 <span className="font-display text-2xl text-forest">
-                  {BRAND.currency.format(
-                    subtotal -
-                    discountAmount +
-                    (isGiftWrap ? 350 : 0) +
-                    (subtotal >= BRAND.shipping.freeThreshold ? 0 : BRAND.shipping.standardFee)
-                  )}
+                  {BRAND.currency.format(total)}
                 </span>
               </div>
             </div>

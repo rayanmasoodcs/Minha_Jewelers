@@ -190,6 +190,9 @@ export default function ProductCard({ product, onQuickView }) {
             </span>
           )}
         </div>
+        <p className="text-[11px] text-moss font-sans mt-0.5">
+          With box {BRAND.currency.format(product.price + BRAND.pricing.boxPrice)}
+        </p>
       </div>
 
       {/* Click-to-Zoom Lightbox Modal */}

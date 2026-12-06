@@ -2,11 +2,13 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SlidersHorizontal, X, ChevronDown, Check, ArrowRight } from 'lucide-react';
-import { PRODUCTS, CATEGORIES, OCCASIONS } from '../data/products';
+import { CATEGORIES, OCCASIONS } from '../data/products';
+import { useProducts } from '../context/ProductsContext';
 import { BRAND } from '../config/brand';
 import ProductCard from '../components/ProductCard';
 
 export default function Shop() {
+  const { products: PRODUCTS, loading: productsLoading } = useProducts();
   const { category } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const searchQuery = searchParams.get('search') || '';
@@ -118,7 +120,7 @@ export default function Shop() {
       if (sortBy === 'bestselling') return (b.isBestseller ? 1 : 0) - (a.isBestseller ? 1 : 0);
       return 0;
     });
-  }, [selectedCategory, priceMax, selectedFinishes, selectedOccasion, inStockOnly, sortBy, searchQuery]);
+  }, [PRODUCTS, selectedCategory, priceMax, selectedFinishes, selectedOccasion, inStockOnly, sortBy, searchQuery]);
 
   const displayedProducts = filteredProducts.slice(0, visibleCount);
 

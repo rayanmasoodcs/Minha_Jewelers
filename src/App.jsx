@@ -4,6 +4,7 @@ import { ToastProvider } from './context/ToastContext';
 import { AuthProvider } from './context/AuthContext';
 import { WishlistProvider } from './context/WishlistContext';
 import { CartProvider } from './context/CartContext';
+import { ProductsProvider } from './context/ProductsContext';
 
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -65,6 +66,7 @@ export default function App() {
   return (
     <ToastProvider>
       <AuthProvider>
+        <ProductsProvider>
         <WishlistProvider>
           <CartProvider>
             <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
@@ -119,6 +121,7 @@ export default function App() {
             </Router>
           </CartProvider>
         </WishlistProvider>
+        </ProductsProvider>
       </AuthProvider>
     </ToastProvider>
   );

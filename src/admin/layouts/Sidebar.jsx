@@ -23,6 +23,8 @@ import {
 } from 'lucide-react';
 import { useAdminAuth } from '../hooks/useAdminAuth';
 import { usePermissions } from '../hooks/usePermissions';
+import { useTheme } from '../../context/ThemeContext';
+import { ThemeSegmented } from '../../components/ThemeToggle';
 
 // ─── NAV ITEMS ───────────────────────────────────────────────────────────────
 const NAV_ITEMS = [
@@ -118,6 +120,7 @@ function SidebarNavItem({ item, unreadCount = 0, onNavigate }) {
 // ─── SIDEBAR ──────────────────────────────────────────────────────────────────
 export default function Sidebar({ onNavigate, unreadMessages = 0 }) {
   const { admin, logout } = useAdminAuth();
+  const { isDark } = useTheme();
   const { can } = usePermissions();
   const navigate = useNavigate();
 
@@ -135,7 +138,7 @@ export default function Sidebar({ onNavigate, unreadMessages = 0 }) {
         {/* Logo tile */}
         <div
           className="w-11 h-11 rounded-lg flex items-center justify-center flex-shrink-0"
-          style={{ backgroundColor: '#1C1917' /* ink */ }}
+          style={{ backgroundColor: '#1C1917' /* ink tile — same in both themes */ }}
         >
           <span className="font-display text-ivory text-xl font-semibold leading-none select-none">
             M
@@ -143,7 +146,7 @@ export default function Sidebar({ onNavigate, unreadMessages = 0 }) {
         </div>
         {/* Logo */}
         <img
-          src="/logo.png"
+          src={isDark ? '/logo-white.png' : '/logo.png'}
           alt="Minha Jewellers"
           className="h-10 w-auto object-contain flex-shrink-0"
         />
@@ -191,6 +194,9 @@ export default function Sidebar({ onNavigate, unreadMessages = 0 }) {
           </div>
         </div>
 
+        {/* Theme */}
+        <ThemeSegmented />
+
         {/* Back to store */}
         <Link
           to="/"
@@ -203,7 +209,7 @@ export default function Sidebar({ onNavigate, unreadMessages = 0 }) {
         {/* Sign out */}
         <button
           onClick={handleSignOut}
-          className="flex items-center gap-2 w-full text-[13px] font-sans font-medium text-garnet rounded-md px-2 py-1.5 hover:bg-[#F3D9D6] transition-colors"
+          className="flex items-center gap-2 w-full text-[13px] font-sans font-medium text-garnet rounded-md px-2 py-1.5 hover:bg-[#F3D9D6] dark:hover:bg-garnet/15 transition-colors"
         >
           <LogOut size={14} />
           Sign Out

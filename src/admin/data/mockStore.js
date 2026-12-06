@@ -1,6 +1,6 @@
 /**
  * Mock data store for admin panel development.
- * Pre-populated with complete catalog of 33 products and 12 categories.
+ * Pre-populated with complete catalog of 43 products and 12 categories.
  */
 
 export const mockData = {
@@ -12,7 +12,7 @@ export const mockData = {
     "description": "Exquisite handcrafted rings by Minha Jewellers.",
     "imageUrl": "/images/products/gold-tone-pearlescent-centre-ring.jpeg",
     "active": true,
-    "productCount": 8
+    "productCount": 12
   },
   {
     "id": "necklaces",
@@ -21,7 +21,7 @@ export const mockData = {
     "description": "Exquisite handcrafted necklaces by Minha Jewellers.",
     "imageUrl": "/images/products/gold-floral-circle-pendant-necklace.jpeg",
     "active": true,
-    "productCount": 1
+    "productCount": 3
   },
   {
     "id": "earrings",
@@ -39,7 +39,7 @@ export const mockData = {
     "description": "Exquisite handcrafted bracelets & bangles by Minha Jewellers.",
     "imageUrl": "/images/products/emerald-green-pearl-border-kangan-pair.jpeg",
     "active": true,
-    "productCount": 0
+    "productCount": 1
   },
   {
     "id": "sets",
@@ -48,7 +48,7 @@ export const mockData = {
     "description": "Exquisite handcrafted bridal & gift sets by Minha Jewellers.",
     "imageUrl": "/images/products/silver-floral-pendant-stud-set.jpeg",
     "active": true,
-    "productCount": 2
+    "productCount": 3
   },
   {
     "id": "bangles",
@@ -57,7 +57,7 @@ export const mockData = {
     "description": "Exquisite handcrafted bangles by Minha Jewellers.",
     "imageUrl": "/images/products/midnight-blue-pearl-kangan-pair.jpeg",
     "active": true,
-    "productCount": 3
+    "productCount": 5
   },
   {
     "id": "anklets",
@@ -134,7 +134,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/pearl-chain-gold-tone-jhumka-earrings.jpeg",
     "images": [
-      "/images/products/pearl-chain-gold-tone-jhumka-earrings.jpeg"
+      "/images/products/pearl-chain-gold-tone-jhumka-earrings.jpeg",
+      "/images/products/pearl-chain-gold-tone-jhumka-earrings-studio.jpeg"
     ]
   },
   {
@@ -156,7 +157,8 @@ export const mockData = {
     "imageUrl": "/images/products/green-clover-pendant-and-stud-set.jpeg",
     "images": [
       "/images/products/green-clover-pendant-and-stud-set.jpeg",
-      "/images/products/green-clover-pendant-and-stud-set-2.jpeg"
+      "/images/products/green-clover-pendant-and-stud-set-2.jpeg",
+      "/images/products/green-clover-pendant-and-stud-set-studio.jpeg"
     ]
   },
   {
@@ -178,7 +180,8 @@ export const mockData = {
     "imageUrl": "/images/products/gold-tone-mesh-strap-oval-watch.jpeg",
     "images": [
       "/images/products/gold-tone-mesh-strap-oval-watch.jpeg",
-      "/images/products/gold-tone-mesh-strap-oval-watch-2.jpeg"
+      "/images/products/gold-tone-mesh-strap-oval-watch-2.jpeg",
+      "/images/products/gold-tone-mesh-strap-oval-watch-studio.jpeg"
     ]
   },
   {
@@ -199,7 +202,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/black-stone-baguette-huggie-drop-earrings.jpeg",
     "images": [
-      "/images/products/black-stone-baguette-huggie-drop-earrings.jpeg"
+      "/images/products/black-stone-baguette-huggie-drop-earrings.jpeg",
+      "/images/products/black-stone-baguette-huggie-drop-earrings-studio.jpeg"
     ]
   },
   {
@@ -220,7 +224,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/green-stone-gold-tone-huggie-drop-earrings.jpeg",
     "images": [
-      "/images/products/green-stone-gold-tone-huggie-drop-earrings.jpeg"
+      "/images/products/green-stone-gold-tone-huggie-drop-earrings.jpeg",
+      "/images/products/green-stone-gold-tone-huggie-drop-earrings-studio.jpeg"
     ]
   },
   {
@@ -241,7 +246,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/pink-stone-baguette-huggie-drop-earrings.jpeg",
     "images": [
-      "/images/products/pink-stone-baguette-huggie-drop-earrings.jpeg"
+      "/images/products/pink-stone-baguette-huggie-drop-earrings.jpeg",
+      "/images/products/pink-stone-baguette-huggie-drop-earrings-studio.jpeg"
     ]
   },
   {
@@ -304,7 +310,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/mint-green-flower-drop-earrings.jpeg",
     "images": [
-      "/images/products/mint-green-flower-drop-earrings.jpeg"
+      "/images/products/mint-green-flower-drop-earrings.jpeg",
+      "/images/products/mint-green-flower-drop-earrings-studio.jpeg"
     ]
   },
   {
@@ -325,7 +332,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/blue-teardrop-crystal-flower-earrings.jpeg",
     "images": [
-      "/images/products/blue-teardrop-crystal-flower-earrings.jpeg"
+      "/images/products/blue-teardrop-crystal-flower-earrings.jpeg",
+      "/images/products/blue-teardrop-crystal-flower-earrings-studio.jpeg"
     ]
   },
   {
@@ -368,7 +376,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/champagne-gold-flower-stud-earrings.jpeg",
     "images": [
-      "/images/products/champagne-gold-flower-stud-earrings.jpeg"
+      "/images/products/champagne-gold-flower-stud-earrings.jpeg",
+      "/images/products/champagne-gold-flower-stud-earrings-studio.jpeg"
     ]
   },
   {
@@ -390,48 +399,6 @@ export const mockData = {
     "imageUrl": "/images/products/green-flower-stud-earrings.jpeg",
     "images": [
       "/images/products/green-flower-stud-earrings.jpeg"
-    ]
-  },
-  {
-    "id": "mj-032",
-    "name": "Silver-Tone Clear Crystal Flower Stud Earrings",
-    "slug": "clear-crystal-flower-stud-earrings-2",
-    "sku": "MJ-032",
-    "category": "earrings",
-    "categoryName": "Earrings",
-    "description": "Layers of clear, petal-shaped stones form a full sparkling flower, with round accent stones and a fine beaded edge. A classic statement stud for weddings, parties and formal occasions.",
-    "price": 799,
-    "compareAtPrice": null,
-    "material": "Silver-Tone Plated Alloy, Crystal Stones",
-    "finish": "Silver-Tone Alloy",
-    "stock": 20,
-    "lowStockThreshold": 5,
-    "status": "active",
-    "featured": true,
-    "imageUrl": "/images/products/clear-crystal-flower-stud-earrings-2.jpeg",
-    "images": [
-      "/images/products/clear-crystal-flower-stud-earrings-2.jpeg"
-    ]
-  },
-  {
-    "id": "mj-033",
-    "name": "Silver-Tone Pavé Star Stud Earrings with Black Centre",
-    "slug": "black-centre-pave-star-stud-earrings-2",
-    "sku": "MJ-033",
-    "category": "earrings",
-    "categoryName": "Earrings",
-    "description": "Softly rounded star-shaped studs are covered in tiny clear stones, with a small cluster of black stones at the centre of each. A versatile pair for everyday looks and evening wear.",
-    "price": 799,
-    "compareAtPrice": null,
-    "material": "Silver-Tone Plated Alloy, Crystal Stones",
-    "finish": "Silver-Tone Alloy",
-    "stock": 20,
-    "lowStockThreshold": 5,
-    "status": "active",
-    "featured": true,
-    "imageUrl": "/images/products/black-centre-pave-star-stud-earrings-2.jpeg",
-    "images": [
-      "/images/products/black-centre-pave-star-stud-earrings-2.jpeg"
     ]
   },
   {
@@ -473,7 +440,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/pink-centre-pave-star-stud-earrings.jpeg",
     "images": [
-      "/images/products/pink-centre-pave-star-stud-earrings.jpeg"
+      "/images/products/pink-centre-pave-star-stud-earrings.jpeg",
+      "/images/products/pink-centre-pave-star-stud-earrings-studio.jpeg"
     ]
   },
   {
@@ -515,7 +483,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/clear-crystal-flower-stud-earrings.jpeg",
     "images": [
-      "/images/products/clear-crystal-flower-stud-earrings.jpeg"
+      "/images/products/clear-crystal-flower-stud-earrings.jpeg",
+      "/images/products/clear-crystal-flower-stud-earrings-studio.jpeg"
     ]
   },
   {
@@ -536,7 +505,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/black-centre-pave-star-stud-earrings.jpeg",
     "images": [
-      "/images/products/black-centre-pave-star-stud-earrings.jpeg"
+      "/images/products/black-centre-pave-star-stud-earrings.jpeg",
+      "/images/products/black-centre-pave-star-stud-earrings-studio.jpeg"
     ]
   },
   {
@@ -557,7 +527,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/gold-tone-textured-border-pearl-style-ring.jpeg",
     "images": [
-      "/images/products/gold-tone-textured-border-pearl-style-ring.jpeg"
+      "/images/products/gold-tone-textured-border-pearl-style-ring.jpeg",
+      "/images/products/gold-tone-textured-border-pearl-style-ring-studio.jpeg"
     ]
   },
   {
@@ -578,7 +549,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/gold-tone-wavy-frame-pearl-style-ring.jpeg",
     "images": [
-      "/images/products/gold-tone-wavy-frame-pearl-style-ring.jpeg"
+      "/images/products/gold-tone-wavy-frame-pearl-style-ring.jpeg",
+      "/images/products/gold-tone-wavy-frame-pearl-style-ring-studio.jpeg"
     ]
   },
   {
@@ -599,7 +571,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/pearl-style-ring-with-accent-stone.jpeg",
     "images": [
-      "/images/products/pearl-style-ring-with-accent-stone.jpeg"
+      "/images/products/pearl-style-ring-with-accent-stone.jpeg",
+      "/images/products/pearl-style-ring-with-accent-stone-studio.jpeg"
     ]
   },
   {
@@ -620,7 +593,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/midnight-blue-pearl-kangan-pair.jpeg",
     "images": [
-      "/images/products/midnight-blue-pearl-kangan-pair.jpeg"
+      "/images/products/midnight-blue-pearl-kangan-pair.jpeg",
+      "/images/products/midnight-blue-pearl-kangan-pair-studio.jpeg"
     ]
   },
   {
@@ -641,7 +615,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/emerald-green-pearl-border-kangan-pair.jpeg",
     "images": [
-      "/images/products/emerald-green-pearl-border-kangan-pair.jpeg"
+      "/images/products/emerald-green-pearl-border-kangan-pair.jpeg",
+      "/images/products/emerald-green-pearl-border-kangan-pair-studio.jpeg"
     ]
   },
   {
@@ -662,7 +637,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/antique-gold-floral-kangan-set.jpeg",
     "images": [
-      "/images/products/antique-gold-floral-kangan-set.jpeg"
+      "/images/products/antique-gold-floral-kangan-set.jpeg",
+      "/images/products/antique-gold-floral-kangan-set-studio.jpeg"
     ]
   },
   {
@@ -683,7 +659,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/silver-floral-pendant-stud-set.jpeg",
     "images": [
-      "/images/products/silver-floral-pendant-stud-set.jpeg"
+      "/images/products/silver-floral-pendant-stud-set.jpeg",
+      "/images/products/silver-floral-pendant-stud-set-studio.jpeg"
     ]
   },
   {
@@ -704,7 +681,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/gold-floral-circle-pendant-necklace.jpeg",
     "images": [
-      "/images/products/gold-floral-circle-pendant-necklace.jpeg"
+      "/images/products/gold-floral-circle-pendant-necklace.jpeg",
+      "/images/products/gold-floral-circle-pendant-necklace-studio.jpeg"
     ]
   },
   {
@@ -725,7 +703,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/oval-pearl-style-ring.jpeg",
     "images": [
-      "/images/products/oval-pearl-style-ring.jpeg"
+      "/images/products/oval-pearl-style-ring.jpeg",
+      "/images/products/oval-pearl-style-ring-studio.jpeg"
     ]
   },
   {
@@ -746,7 +725,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/gold-tone-pearlescent-centre-ring.jpeg",
     "images": [
-      "/images/products/gold-tone-pearlescent-centre-ring.jpeg"
+      "/images/products/gold-tone-pearlescent-centre-ring.jpeg",
+      "/images/products/gold-tone-pearlescent-centre-ring-studio.jpeg"
     ]
   },
   {
@@ -767,7 +747,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/organic-shape-pearl-style-ring.jpeg",
     "images": [
-      "/images/products/organic-shape-pearl-style-ring.jpeg"
+      "/images/products/organic-shape-pearl-style-ring.jpeg",
+      "/images/products/organic-shape-pearl-style-ring-studio.jpeg"
     ]
   },
   {
@@ -788,7 +769,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/ripple-frame-pearl-style-ring.jpeg",
     "images": [
-      "/images/products/ripple-frame-pearl-style-ring.jpeg"
+      "/images/products/ripple-frame-pearl-style-ring.jpeg",
+      "/images/products/ripple-frame-pearl-style-ring-studio.jpeg"
     ]
   },
   {
@@ -809,7 +791,260 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/pearl-style-heart-ring.jpeg",
     "images": [
-      "/images/products/pearl-style-heart-ring.jpeg"
+      "/images/products/pearl-style-heart-ring.jpeg",
+      "/images/products/pearl-style-heart-ring-studio.jpeg"
+    ]
+  },
+  {
+    "id": "mj-032",
+    "name": "Gold-Tone Green Teardrop & Crystal Flower Earrings",
+    "slug": "green-teardrop-crystal-flower-gold-tone-earrings",
+    "sku": "MJ-032",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "description": "A five-petal flower set with clear stones sits at the top, holding a pear-shaped green stone framed by a halo of tiny clear stones. The warm gold-tone finish makes these a rich choice for weddings, Eid and festive outfits.",
+    "price": 799,
+    "compareAtPrice": null,
+    "material": "Gold-Tone Plated Alloy, Cubic Zirconia",
+    "finish": "Gold-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/green-teardrop-crystal-flower-gold-tone-earrings.jpeg",
+    "images": [
+      "/images/products/green-teardrop-crystal-flower-gold-tone-earrings.jpeg"
+    ]
+  },
+  {
+    "id": "mj-033",
+    "name": "Silver-Tone Pavé Star Stud Earrings with Green Centre",
+    "slug": "green-centre-pave-star-stud-earrings",
+    "sku": "MJ-033",
+    "category": "earrings",
+    "categoryName": "Earrings",
+    "description": "Softly rounded star studs covered in sparkling clear stones, with a small cluster of green stones at the centre. Easy to wear every day and a sweet gift.",
+    "price": 799,
+    "compareAtPrice": null,
+    "material": "Silver-Tone Plated Alloy, Cubic Zirconia",
+    "finish": "Silver-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/green-centre-pave-star-stud-earrings.jpeg",
+    "images": [
+      "/images/products/green-centre-pave-star-stud-earrings.jpeg"
+    ]
+  },
+  {
+    "id": "mj-034",
+    "name": "Silver-Tone White Clover Pendant & Stud Earrings Set",
+    "slug": "white-clover-pendant-and-stud-set",
+    "sku": "MJ-034",
+    "category": "sets",
+    "categoryName": "Bridal & Gift Sets",
+    "description": "A four-petal clover pendant on a fine silver-tone box chain, paired with matching clover studs. Soft white pear-shaped stones are framed by a border of tiny clear stones for a clean, elegant sparkle.",
+    "price": 899,
+    "compareAtPrice": null,
+    "material": "Silver-Tone Plated Alloy, Cubic Zirconia",
+    "finish": "Silver-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/white-clover-pendant-and-stud-set.jpeg",
+    "images": [
+      "/images/products/white-clover-pendant-and-stud-set.jpeg"
+    ]
+  },
+  {
+    "id": "mj-035",
+    "name": "Gold-Tone Double Pearl-Style Open Ring",
+    "slug": "double-pearl-style-open-ring",
+    "sku": "MJ-035",
+    "category": "rings",
+    "categoryName": "Rings",
+    "description": "An open gold-tone band holds two pearl-style stones in hand-shaped frames: a larger square-cut piece and a small round one. Modern and easy to adjust for a comfortable fit.",
+    "price": 599,
+    "compareAtPrice": null,
+    "material": "Gold-Tone Plated Alloy, Faux Pearls",
+    "finish": "Gold-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/double-pearl-style-open-ring.jpeg",
+    "images": [
+      "/images/products/double-pearl-style-open-ring.jpeg"
+    ]
+  },
+  {
+    "id": "mj-036",
+    "name": "Gold-Tone Pearl-Style Open Ring with Crystal & Gold Bead",
+    "slug": "pearl-style-open-ring-with-crystal-and-gold-bead",
+    "sku": "MJ-036",
+    "category": "rings",
+    "categoryName": "Rings",
+    "description": "A textured, hammered-look open band ends with an organic pearl-style stone on one side and a clear crystal with a small gold bead on the other. A playful statement ring.",
+    "price": 599,
+    "compareAtPrice": null,
+    "material": "Gold-Tone Plated Alloy, Faux Pearls, Cubic Zirconia",
+    "finish": "Gold-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/pearl-style-open-ring-with-crystal-and-gold-bead.jpeg",
+    "images": [
+      "/images/products/pearl-style-open-ring-with-crystal-and-gold-bead.jpeg"
+    ]
+  },
+  {
+    "id": "mj-037",
+    "name": "Gold-Tone Pearl-Style Open Ring with Pear-Cut Crystal",
+    "slug": "pearl-style-open-ring-with-pear-crystal",
+    "sku": "MJ-037",
+    "category": "rings",
+    "categoryName": "Rings",
+    "description": "A large pearl-style stone with a blush sheen sits in a fine beaded frame, facing a pear-cut clear crystal across an open band. Elegant on its own or stacked.",
+    "price": 599,
+    "compareAtPrice": null,
+    "material": "Gold-Tone Plated Alloy, Faux Pearls, Cubic Zirconia",
+    "finish": "Gold-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/pearl-style-open-ring-with-pear-crystal.jpeg",
+    "images": [
+      "/images/products/pearl-style-open-ring-with-pear-crystal.jpeg"
+    ]
+  },
+  {
+    "id": "mj-038",
+    "name": "Gold-Tone Elongated Pearl-Style Ring with Oval Crystal",
+    "slug": "elongated-pearl-style-ring-with-oval-crystal",
+    "sku": "MJ-038",
+    "category": "rings",
+    "categoryName": "Rings",
+    "description": "A long, organic pearl-style stone in a sculpted gold-tone frame is paired with an oval clear crystal on a softly textured open band. A modern bypass design.",
+    "price": 599,
+    "compareAtPrice": null,
+    "material": "Gold-Tone Plated Alloy, Faux Pearls, Cubic Zirconia",
+    "finish": "Gold-Tone Alloy",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/elongated-pearl-style-ring-with-oval-crystal.jpeg",
+    "images": [
+      "/images/products/elongated-pearl-style-ring-with-oval-crystal.jpeg"
+    ]
+  },
+  {
+    "id": "mj-039",
+    "name": "Deep Ruby & Pearl-Accent Gold-Tone Kangan Pair (Set of 2)",
+    "slug": "deep-ruby-pearl-kangan-pair",
+    "sku": "MJ-039",
+    "category": "bangles",
+    "categoryName": "Bangles",
+    "description": "A matching pair of kangans with round deep ruby-toned stones, each framed by alternating rings of pearl-style beads and small champagne stones. A classic choice for weddings, Eid and festive wear.",
+    "price": 1499,
+    "compareAtPrice": null,
+    "material": "Gold-Tone Plated Alloy, Faux Pearls, Glass Stones",
+    "finish": "Antique Gold-Tone",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/deep-ruby-pearl-kangan-pair.jpeg",
+    "images": [
+      "/images/products/deep-ruby-pearl-kangan-pair.jpeg"
+    ]
+  },
+  {
+    "id": "mj-040",
+    "name": "Gold-Tone Bow Pendant Necklace",
+    "slug": "gold-tone-bow-pendant-necklace",
+    "sku": "MJ-040",
+    "category": "necklaces",
+    "categoryName": "Necklaces",
+    "description": "A polished bow pendant on a fine gold-tone snake chain with an adjustable extender. Light, minimal and easy to layer with other chains.",
+    "price": 899,
+    "compareAtPrice": null,
+    "material": "Gold-Tone Plated Stainless Steel",
+    "finish": "Gold-Tone",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/gold-tone-bow-pendant-necklace.jpeg",
+    "images": [
+      "/images/products/gold-tone-bow-pendant-necklace.jpeg"
+    ]
+  },
+  {
+    "id": "mj-041",
+    "name": "Gold-Tone Open Heart Pendant Necklace",
+    "slug": "gold-tone-open-heart-pendant-necklace",
+    "sku": "MJ-041",
+    "category": "necklaces",
+    "categoryName": "Necklaces",
+    "description": "A simple open heart slides on a fine gold-tone snake chain with an adjustable extender. A delicate everyday piece and a thoughtful gift.",
+    "price": 899,
+    "compareAtPrice": null,
+    "material": "Gold-Tone Plated Stainless Steel",
+    "finish": "Gold-Tone",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/gold-tone-open-heart-pendant-necklace.jpeg",
+    "images": [
+      "/images/products/gold-tone-open-heart-pendant-necklace.jpeg"
+    ]
+  },
+  {
+    "id": "mj-042",
+    "name": "Gold-Tone Woven Rope Bracelet",
+    "slug": "gold-tone-woven-rope-bracelet",
+    "sku": "MJ-042",
+    "category": "bracelets",
+    "categoryName": "Bracelets & Bangles",
+    "description": "Finely woven gold-tone strands form a textured rope band, finished with polished end caps and a secure clasp. A bold yet versatile bracelet for daily wear.",
+    "price": 1199,
+    "compareAtPrice": null,
+    "material": "Gold-Tone Plated Stainless Steel",
+    "finish": "Gold-Tone",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/gold-tone-woven-rope-bracelet.jpeg",
+    "images": [
+      "/images/products/gold-tone-woven-rope-bracelet.jpeg"
+    ]
+  },
+  {
+    "id": "mj-043",
+    "name": "Gold-Tone Bamboo Bangle",
+    "slug": "gold-tone-bamboo-bangle",
+    "sku": "MJ-043",
+    "category": "bangles",
+    "categoryName": "Bangles",
+    "description": "A slim, polished bangle shaped like segmented bamboo. Wear it alone for a clean look or stack it with other bangles and watches.",
+    "price": 899,
+    "compareAtPrice": null,
+    "material": "Gold-Tone Plated Stainless Steel",
+    "finish": "Gold-Tone",
+    "stock": 20,
+    "lowStockThreshold": 5,
+    "status": "active",
+    "featured": true,
+    "imageUrl": "/images/products/gold-tone-bamboo-bangle.jpeg",
+    "images": [
+      "/images/products/gold-tone-bamboo-bangle.jpeg"
     ]
   }
 ],

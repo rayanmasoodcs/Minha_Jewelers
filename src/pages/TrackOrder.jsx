@@ -5,6 +5,18 @@ import { useAuth } from '../context/AuthContext';
 import { BRAND } from '../config/brand';
 import { api } from '../services/api';
 
+/** Map an API order (orderNumber, courier object) to the shape this page renders. */
+function normalizeServerOrder(o) {
+  const courier = o.courier;
+  return {
+    ...o,
+    orderId: o.orderId || o.orderNumber,
+    courier: courier && typeof courier === 'object' ? courier.name : courier,
+    trackingNumber: o.trackingNumber || (courier && typeof courier === 'object' ? courier.trackingNumber : undefined),
+    trackingUrl: o.trackingUrl || (courier && typeof courier === 'object' ? courier.trackingUrl : undefined),
+  };
+}
+
 export default function TrackOrder() {
   const [searchParams] = useSearchParams();
   const initialId = searchParams.get('id') || '';
@@ -30,7 +42,7 @@ export default function TrackOrder() {
     try {
       const res = await api.trackOrder(id, contact || 'minhajewellers@gmail.com');
       if (res?.data) {
-        setTrackedOrder(res.data);
+        setTrackedOrder(normalizeServerOrder(res.data));
         setIsLoading(false);
         return;
       }
@@ -41,7 +53,7 @@ export default function TrackOrder() {
     const cleanedId = (id || '').trim().toLowerCase();
     const found = orders.find(
       (o) =>
-        o.orderId.toLowerCase() === cleanedId ||
+        (o.orderId || '').toLowerCase() === cleanedId ||
         (contact && o.shippingAddress?.phone?.replace(/\s+/g, '').includes(contact.replace(/\s+/g, '')))
     );
     setTrackedOrder(found || null);

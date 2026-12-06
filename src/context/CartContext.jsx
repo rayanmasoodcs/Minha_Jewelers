@@ -4,6 +4,16 @@ import { BRAND } from '../config/brand';
 
 const CartContext = createContext(null);
 
+/** Unit price of a cart line: product price plus the optional box. */
+export function getUnitPrice(item) {
+  return Number(item.product.price) + (item.withBox ? BRAND.pricing.boxPrice : 0);
+}
+
+/** GST on the given taxable amount (goods after discounts). */
+export function calcGst(taxableAmount) {
+  return Math.round((Math.max(0, taxableAmount) * BRAND.pricing.gstPercent) / 100);
+}
+
 const STORAGE_KEY = 'minha_cart_items';
 const GIFT_WRAP_KEY = 'minha_gift_wrap';
 const NOTE_KEY = 'minha_order_note';
@@ -68,7 +78,8 @@ export function CartProvider({ children }) {
   const addToCart = (product, options = {}, quantity = 1, openDrawer = true) => {
     const finish = options.finish || (product.finishes && product.finishes[0]) || product.finish || 'Standard';
     const size = options.size || (product.sizes && product.sizes[0]) || 'Standard';
-    const cartItemId = `${product.id}-${finish}-${size}`;
+    const withBox = Boolean(options.withBox);
+    const cartItemId = `${product.id}-${finish}-${size}-${withBox ? 'box' : 'nobox'}`;
 
     setItems((prev) => {
       const existingIndex = prev.findIndex((item) => item.cartItemId === cartItemId);
@@ -87,6 +98,7 @@ export function CartProvider({ children }) {
             product,
             finish,
             size,
+            withBox,
             quantity,
           },
         ];
@@ -153,20 +165,22 @@ export function CartProvider({ children }) {
     showToast('Coupon removed.', 'info');
   };
 
-  // Totals calculations
+  // Totals calculations (subtotal includes optional boxes)
   const subtotal = items.reduce(
-    (sum, item) => sum + item.product.price * item.quantity,
+    (sum, item) => sum + getUnitPrice(item) * item.quantity,
+    0
+  );
+  const boxTotal = items.reduce(
+    (sum, item) => sum + (item.withBox ? BRAND.pricing.boxPrice * item.quantity : 0),
     0
   );
 
   const discountAmount = Math.round((subtotal * discountPercent) / 100);
   const giftWrapFee = isGiftWrap && items.length > 0 ? 350 : 0;
-  const isFreeShipping = subtotal >= BRAND.shipping.freeThreshold;
-  const shippingFee = items.length === 0 ? 0 : isFreeShipping ? 0 : BRAND.shipping.standardFee;
-  const total = Math.max(0, subtotal - discountAmount + shippingFee + giftWrapFee);
+  const shippingFee = items.length === 0 ? 0 : BRAND.shipping.standardFee;
+  const gstAmount = calcGst(subtotal - discountAmount);
+  const total = Math.max(0, subtotal - discountAmount) + gstAmount + shippingFee + giftWrapFee;
 
-  const freeShippingRemaining = Math.max(0, BRAND.shipping.freeThreshold - subtotal);
-  const freeShippingProgress = Math.min(100, Math.round((subtotal / BRAND.shipping.freeThreshold) * 100));
   const totalItemCount = items.reduce((count, item) => count + item.quantity, 0);
 
   return (
@@ -191,11 +205,10 @@ export function CartProvider({ children }) {
         applyCoupon,
         removeCoupon,
         subtotal,
+        boxTotal,
         giftWrapFee,
         shippingFee,
-        isFreeShipping,
-        freeShippingRemaining,
-        freeShippingProgress,
+        gstAmount,
         total,
       }}
     >

@@ -35,7 +35,7 @@ export async function validateAndPriceCart(items, couponCode = null, paymentMeth
     }
 
     const product = snap.data();
-    if (!product.isActive) {
+    if (product.isActive === false) {
       throw new Error(`Piece "${product.name}" is currently unavailable.`);
     }
 
@@ -46,14 +46,20 @@ export async function validateAndPriceCart(items, couponCode = null, paymentMeth
       throw new Error(`Insufficient stock for "${product.name}". Only ${product.stock} available.`);
     }
 
-    const itemPrice = Number(product.price);
+    const basePrice = Number(product.price);
+    const withBox = Boolean(item.withBox);
+    const boxPrice = withBox ? BRAND.pricing.boxPrice : 0;
+    const itemPrice = basePrice + boxPrice; // unit price including the optional box
     subtotal += itemPrice * qty;
 
     verifiedItems.push({
-      productId: product.id,
+      productId: snap.id,
       name: product.name,
       slug: product.slug,
       price: itemPrice,
+      basePrice,
+      withBox,
+      boxPrice,
       quantity: qty,
       finish: item.finish || product.finish || 'Standard',
       size: item.size || (product.sizes && product.sizes[0]) || 'One Size',
@@ -64,7 +70,7 @@ export async function validateAndPriceCart(items, couponCode = null, paymentMeth
   // Validate Coupon
   let discount = 0;
   let appliedCoupon = null;
-  if (couponCode) {
+  if (couponCode && typeof couponCode === 'string') {
     const normalizedCode = couponCode.trim().toUpperCase();
     const couponSnap = await db.collection('coupons').doc(normalizedCode).get();
     if (couponSnap.exists) {
@@ -87,14 +93,17 @@ export async function validateAndPriceCart(items, couponCode = null, paymentMeth
     prepaidDiscount = Math.round(subtotal * (BRAND.shipping.prepaidDiscountPercentage / 100));
   }
 
-  // Shipping
-  const isFreeShipping = subtotal >= BRAND.shipping.freeThreshold;
-  const shippingFee = shippingType === 'express' ? BRAND.shipping.expressFee : isFreeShipping ? 0 : BRAND.shipping.standardFee;
+  // Shipping: flat fee on every order
+  const shippingFee = shippingType === 'express' ? BRAND.shipping.expressFee : BRAND.shipping.standardFee;
 
   // Gift packaging fee
   const giftWrapFee = isGiftWrap ? 350 : 0;
 
-  const total = Math.max(0, subtotal - discount - prepaidDiscount + shippingFee + giftWrapFee);
+  // GST on goods (items incl. boxes, after discounts)
+  const taxableAmount = Math.max(0, subtotal - discount - prepaidDiscount);
+  const gst = Math.round((taxableAmount * BRAND.pricing.gstPercent) / 100);
+
+  const total = taxableAmount + gst + shippingFee + giftWrapFee;
 
   return {
     items: verifiedItems,
@@ -104,6 +113,8 @@ export async function validateAndPriceCart(items, couponCode = null, paymentMeth
     prepaidDiscount,
     shippingFee,
     giftWrapFee,
+    gst,
+    gstPercent: BRAND.pricing.gstPercent,
     total,
   };
 }
@@ -150,6 +161,8 @@ export async function createOrder({
     appliedCoupon: calculation.appliedCoupon,
     shippingFee: calculation.shippingFee,
     giftWrapFee: calculation.giftWrapFee,
+    gst: calculation.gst,
+    gstPercent: calculation.gstPercent,
     total: calculation.total,
     currency: BRAND.currency,
     paymentMethod,
@@ -230,6 +243,9 @@ export async function cancelOrder(orderNumber, reason = 'Cancelled by client') {
   }
 
   const order = snap.data();
+  if (order.status === 'cancelled') {
+    throw new Error('This order has already been cancelled.');
+  }
   if (['shipped', 'out_for_delivery', 'delivered'].includes(order.status)) {
     throw new Error('This order has already departed our studio and cannot be automatically cancelled.');
   }

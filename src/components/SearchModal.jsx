@@ -2,10 +2,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, ArrowRight } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { PRODUCTS, CATEGORIES } from '../data/products';
+import { CATEGORIES } from '../data/products';
+import { useProducts, getProductImage } from '../context/ProductsContext';
 import { BRAND } from '../config/brand';
 
 export default function SearchModal({ isOpen, onClose }) {
+  const { products: PRODUCTS } = useProducts();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const inputRef = useRef(null);
@@ -152,7 +154,7 @@ export default function SearchModal({ isOpen, onClose }) {
                             className="group flex items-center gap-3 cursor-pointer p-2 hover:bg-cream/60 transition-colors border border-transparent hover:border-hairline"
                           >
                             <img
-                              src={item.images[0]}
+                              src={getProductImage(item)}
                               alt={item.name}
                               className="w-14 h-16 object-cover flex-shrink-0 border border-hairline"
                             />
@@ -189,7 +191,7 @@ export default function SearchModal({ isOpen, onClose }) {
                           className="group cursor-pointer flex gap-4 items-center p-2.5 border border-transparent hover:border-hairline hover:bg-cream/40 transition-all"
                         >
                           <img
-                            src={product.images[0]}
+                            src={getProductImage(product)}
                             alt={product.name}
                             className="w-16 h-20 object-cover flex-shrink-0 border border-hairline"
                           />

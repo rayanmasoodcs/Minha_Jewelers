@@ -7,6 +7,8 @@ import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useAuth } from '../context/AuthContext';
 import SearchModal from './SearchModal';
+import ThemeToggle, { ThemeSegmented } from './ThemeToggle';
+import { useTheme } from '../context/ThemeContext';
 
 const JEWELLERY_SUBLINKS = [
   { name: 'Rings', to: '/shop?category=rings' },
@@ -40,6 +42,8 @@ export default function Header() {
   const { totalItemCount, openCart } = useCart();
   const { wishlistCount } = useWishlist();
   const { user, isAuthenticated, logout } = useAuth();
+  const { isDark } = useTheme();
+  const logoSrc = isDark ? BRAND.logoWhite : BRAND.logo;
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, 'change', (y) => {
@@ -96,7 +100,7 @@ export default function Header() {
             <span className="text-gold">&bull;</span>
             <span>18k Gold Dipped &amp; Sterling Silver</span>
             <span className="text-gold">&bull;</span>
-            <span>Complimentary Delivery Across Pakistan Over PKR {BRAND.shipping.freeThreshold.toLocaleString()}</span>
+            <span>Delivery Across Pakistan for a Flat PKR {BRAND.shipping.standardFee}</span>
             <span className="text-gold">&bull;</span>
             <span>7-Day Effortless Returns</span>
             <span className="text-gold">&bull;</span>
@@ -108,7 +112,7 @@ export default function Header() {
             <span className="text-gold">&bull;</span>
             <span>18k Gold Dipped &amp; Sterling Silver</span>
             <span className="text-gold">&bull;</span>
-            <span>Complimentary Delivery Across Pakistan Over PKR {BRAND.shipping.freeThreshold.toLocaleString()}</span>
+            <span>Delivery Across Pakistan for a Flat PKR {BRAND.shipping.standardFee}</span>
             <span className="text-gold">&bull;</span>
             <span>7-Day Effortless Returns</span>
             <span className="text-gold">&bull;</span>
@@ -129,7 +133,7 @@ export default function Header() {
               aria-label={BRAND.name}
             >
               <img
-                src={BRAND.logo}
+                src={logoSrc}
                 alt={BRAND.name}
                 className="h-[34px] lg:h-[42px] w-auto object-contain"
               />
@@ -237,6 +241,9 @@ export default function Header() {
                   </Link>
                 </div>
               )}
+
+              {/* Theme Toggle */}
+              <ThemeToggle />
 
               {/* Wishlist */}
               <Link
@@ -410,7 +417,7 @@ export default function Header() {
                     aria-label={BRAND.name}
                   >
                     <img
-                      src={BRAND.logo}
+                      src={logoSrc}
                       alt={BRAND.name}
                       className="h-[36px] w-auto object-contain"
                     />
@@ -500,6 +507,10 @@ export default function Header() {
               </div>
 
               <div className="pt-8 border-t border-hairline space-y-2 text-xs text-moss font-sans">
+                <span className="text-[10px] uppercase tracking-label text-moss block mb-3">
+                  Appearance
+                </span>
+                <ThemeSegmented className="mb-6" />
                 <p>
                   <span className="text-forest">Phone:</span> {BRAND.contact.displayPhone}
                 </p>
@@ -507,7 +518,7 @@ export default function Header() {
                   <span className="text-forest">Email:</span> {BRAND.contact.email}
                 </p>
                 <p className="text-[11px] text-moss/80 pt-2">
-                  Complimentary delivery across Pakistan on orders above PKR {BRAND.shipping.freeThreshold.toLocaleString()}
+                  Delivery across Pakistan for a flat PKR {BRAND.shipping.standardFee}
                 </p>
               </div>
             </motion.div>

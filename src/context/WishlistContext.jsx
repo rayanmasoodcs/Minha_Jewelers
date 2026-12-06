@@ -1,12 +1,13 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useToast } from './ToastContext';
-import { PRODUCTS } from '../data/products';
+import { useProducts } from './ProductsContext';
 
 const WishlistContext = createContext(null);
 
 const STORAGE_KEY = 'minha_wishlist_items';
 
 export function WishlistProvider({ children }) {
+  const { products: PRODUCTS } = useProducts();
   const [wishlistIds, setWishlistIds] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('aurelle_wishlist_items');
@@ -32,15 +33,14 @@ export function WishlistProvider({ children }) {
     const product = PRODUCTS.find((p) => p.id === productId);
     const title = product ? product.name : 'Piece';
 
-    setWishlistIds((prev) => {
-      if (prev.includes(productId)) {
-        showToast(`Removed "${title}" from your wishlist.`, 'info');
-        return prev.filter((id) => id !== productId);
-      } else {
-        showToast(`Saved "${title}" to your wishlist.`, 'success');
-        return [...prev, productId];
-      }
-    });
+    // Toast outside the state updater: updaters run twice under StrictMode.
+    if (wishlistIds.includes(productId)) {
+      setWishlistIds((prev) => prev.filter((id) => id !== productId));
+      showToast(`Removed "${title}" from your wishlist.`, 'info');
+    } else {
+      setWishlistIds((prev) => (prev.includes(productId) ? prev : [...prev, productId]));
+      showToast(`Saved "${title}" to your wishlist.`, 'success');
+    }
   };
 
   const removeFromWishlist = (productId) => {

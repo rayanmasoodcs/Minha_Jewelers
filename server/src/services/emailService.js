@@ -63,7 +63,7 @@ export async function sendOrderConfirmationEmail(order) {
       <div style="padding: 10px 0; border-bottom: 1px solid #F5EEE4;">
         <table width="100%" cellpadding="0" cellspacing="0">
           <tr>
-            <td style="font-weight: bold; color: #2B2522;">${item.name} (${item.finish || 'Standard'}, ${item.size || 'One Size'}) &times; ${item.quantity}</td>
+            <td style="font-weight: bold; color: #2B2522;">${item.name} (${item.finish || 'Standard'}, ${item.size || 'One Size'}${item.withBox ? ', with box' : ''}) &times; ${item.quantity}</td>
             <td align="right" style="color: #2B2522;">PKR ${(item.price * item.quantity).toLocaleString()}</td>
           </tr>
         </table>
@@ -89,6 +89,7 @@ export async function sendOrderConfirmationEmail(order) {
           <tr><td>Subtotal</td><td align="right">PKR ${order.subtotal.toLocaleString()}</td></tr>
           <tr><td>Shipping</td><td align="right">${order.shippingFee === 0 ? 'Complimentary' : `PKR ${order.shippingFee}`}</td></tr>
           ${order.discount ? `<tr><td style="color: #B8924A;">Discount</td><td align="right" style="color: #B8924A;">-PKR ${order.discount.toLocaleString()}</td></tr>` : ''}
+          ${order.gst ? `<tr><td>GST (${order.gstPercent || 4}%)</td><td align="right">PKR ${order.gst.toLocaleString()}</td></tr>` : ''}
           <tr style="font-weight: bold; font-size: 16px; border-top: 1px solid #E4D9CB;"><td style="padding-top: 12px;">Total Payable</td><td align="right" style="padding-top: 12px;">PKR ${order.total.toLocaleString()}</td></tr>
         </table>
       </div>

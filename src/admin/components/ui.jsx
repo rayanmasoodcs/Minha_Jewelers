@@ -8,37 +8,37 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { AlertTriangle, CheckCircle, Info, X, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 
 // ─── STATUS CHIP ─────────────────────────────────────────────────────────────
+// Tones are defined in index.css (.chip-*) with light & dark variants.
 const STATUS_MAP = {
-  pending:          { bg: '#FFF5E0', border: '#E0B554', text: '#7A5408', label: 'Pending' },
-  confirmed:        { bg: '#FDEAE4', border: '#DDA091', text: '#7E3627', label: 'Confirmed' },
-  packed:           { bg: '#F2EBE1', border: '#C4B4A2', text: '#4D4137', label: 'Packed' },
-  shipped:          { bg: '#E6F3E6', border: '#92BE93', text: '#1E5823', label: 'Shipped' },
-  out_for_delivery: { bg: '#F8EEDB', border: '#D1AF73', text: '#2A2019', label: 'Out for Delivery' },
-  delivered:        { bg: '#E2F3E2', border: '#78B87B', text: '#17501C', label: 'Delivered' },
-  paid:             { bg: '#E2F3E2', border: '#78B87B', text: '#17501C', label: 'Paid' },
-  active:           { bg: '#E2F3E2', border: '#78B87B', text: '#17501C', label: 'Active' },
-  cancelled:        { bg: '#FCE7E6', border: '#E79795', text: '#8E1D1D', label: 'Cancelled' },
-  failed:           { bg: '#FCE7E6', border: '#E79795', text: '#8E1D1D', label: 'Failed' },
-  blocked:          { bg: '#FCE7E6', border: '#E79795', text: '#8E1D1D', label: 'Blocked' },
-  returned:         { bg: '#F2EBE1', border: '#C4B4A2', text: '#4D4137', label: 'Returned' },
-  refunded:         { bg: '#F2EBE1', border: '#C4B4A2', text: '#4D4137', label: 'Refunded' },
-  awaiting:         { bg: '#FFF5E0', border: '#E0B554', text: '#7A5408', label: 'Awaiting' },
-  draft:            { bg: '#F2EBE1', border: '#C4B4A2', text: '#4D4137', label: 'Draft' },
-  expired:          { bg: '#F2EBE1', border: '#C4B4A2', text: '#4D4137', label: 'Expired' },
-  disabled:         { bg: '#F2EBE1', border: '#C4B4A2', text: '#4D4137', label: 'Disabled' },
-  cod:              { bg: '#F2EBE1', border: '#C4B4A2', text: '#4D4137', label: 'Cash on Delivery' },
-  jazzcash:         { bg: '#FDEAE4', border: '#DDA091', text: '#7E3627', label: 'JazzCash' },
-  easypaisa:        { bg: '#E6F3E6', border: '#92BE93', text: '#1E5823', label: 'EasyPaisa' },
-  bank_transfer:    { bg: '#FFF5E0', border: '#E0B554', text: '#7A5408', label: 'Bank Transfer' },
+  pending:          { tone: 'amber',   label: 'Pending' },
+  confirmed:        { tone: 'rose',    label: 'Confirmed' },
+  packed:           { tone: 'neutral', label: 'Packed' },
+  shipped:          { tone: 'green',   label: 'Shipped' },
+  out_for_delivery: { tone: 'sand',    label: 'Out for Delivery' },
+  delivered:        { tone: 'success', label: 'Delivered' },
+  paid:             { tone: 'success', label: 'Paid' },
+  active:           { tone: 'success', label: 'Active' },
+  cancelled:        { tone: 'danger',  label: 'Cancelled' },
+  failed:           { tone: 'danger',  label: 'Failed' },
+  blocked:          { tone: 'danger',  label: 'Blocked' },
+  returned:         { tone: 'neutral', label: 'Returned' },
+  refunded:         { tone: 'neutral', label: 'Refunded' },
+  awaiting:         { tone: 'amber',   label: 'Awaiting' },
+  draft:            { tone: 'neutral', label: 'Draft' },
+  expired:          { tone: 'neutral', label: 'Expired' },
+  disabled:         { tone: 'neutral', label: 'Disabled' },
+  cod:              { tone: 'neutral', label: 'Cash on Delivery' },
+  jazzcash:         { tone: 'rose',    label: 'JazzCash' },
+  easypaisa:        { tone: 'green',   label: 'EasyPaisa' },
+  bank_transfer:    { tone: 'amber',   label: 'Bank Transfer' },
 };
 
 export function StatusChip({ status, className = '' }) {
   const key = status?.toLowerCase().replace(/\s+/g, '_');
-  const cfg = STATUS_MAP[key] || { bg: '#F2EBE1', border: '#C4B4A2', text: '#4D4137', label: status };
+  const cfg = STATUS_MAP[key] || { tone: 'neutral', label: status };
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold font-sans whitespace-nowrap shadow-xs ${className}`}
-      style={{ backgroundColor: cfg.bg, color: cfg.text, border: `1px solid ${cfg.border}` }}
+      className={`chip-${cfg.tone} inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-semibold font-sans whitespace-nowrap shadow-xs ${className}`}
     >
       {cfg.label}
     </span>
@@ -80,15 +80,15 @@ export function StatCard({ icon: Icon, iconBg, label, value, tag, tagColor, dela
     >
       <div className="flex items-start justify-between">
         <div
-          className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 border border-hairline/40 shadow-xs"
-          style={{ backgroundColor: iconBg || '#F5EEE4' }}
+          className="tint-surface w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 border border-hairline/40 shadow-xs"
+          style={{ '--tint': iconBg || '#F5EEE4' }}
         >
           {Icon && <Icon size={18} strokeWidth={1.8} className="text-ink" />}
         </div>
         {tag && (
           <span
-            className="text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border"
-            style={{ backgroundColor: tagColor || '#F5EEE4', color: '#3A302A', borderColor: 'rgba(0,0,0,0.1)' }}
+            className="tint-surface tint-tag text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border"
+            style={{ '--tint': tagColor || '#F5EEE4' }}
           >
             {tag}
           </span>

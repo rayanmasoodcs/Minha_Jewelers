@@ -22,7 +22,7 @@ export async function getProducts(req, res, next) {
     } = req.query;
 
     const pageNum = Math.max(1, parseInt(page, 10) || 1);
-    const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10) || 12));
+    const limitNum = Math.min(1000, Math.max(1, parseInt(limit, 10) || 12));
 
     // Fetch all active products
     const snapshot = await db.collection('products').get();

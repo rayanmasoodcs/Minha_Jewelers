@@ -9,6 +9,7 @@ import { AdminAuthProvider, useAdminAuth } from '../hooks/useAdminAuth';
 import { AdminToastProvider } from '../components/ui';
 import Sidebar from './Sidebar';
 import { Menu, X } from 'lucide-react';
+import ThemeToggle from '../../components/ThemeToggle';
 import { useLocation } from 'react-router-dom';
 
 // ─── MOBILE HEADER ──────────────────────────────────────────────────────────
@@ -34,7 +35,8 @@ function MobileHeader({ onMenuOpen }) {
       >
         <Menu size={20} className="text-ink" />
       </button>
-      <span className="font-display text-ink font-semibold text-lg tracking-wide">{pageTitle}</span>
+      <span className="font-display text-ink font-semibold text-lg tracking-wide flex-1">{pageTitle}</span>
+      <ThemeToggle />
     </header>
   );
 }
