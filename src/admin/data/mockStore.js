@@ -268,7 +268,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/lilac-flower-drop-earrings.jpeg",
     "images": [
-      "/images/products/lilac-flower-drop-earrings.jpeg"
+      "/images/products/lilac-flower-drop-earrings.jpeg",
+      "/images/products/lilac-flower-drop-earrings-studio.jpeg"
     ]
   },
   {
@@ -355,7 +356,8 @@ export const mockData = {
     "imageUrl": "/images/products/amber-flower-stud-earrings.jpeg",
     "images": [
       "/images/products/amber-flower-stud-earrings.jpeg",
-      "/images/products/amber-flower-stud-earrings-2.jpeg"
+      "/images/products/amber-flower-stud-earrings-2.jpeg",
+      "/images/products/amber-flower-stud-earrings-studio.jpeg"
     ]
   },
   {
@@ -398,7 +400,8 @@ export const mockData = {
     "featured": true,
     "imageUrl": "/images/products/green-flower-stud-earrings.jpeg",
     "images": [
-      "/images/products/green-flower-stud-earrings.jpeg"
+      "/images/products/green-flower-stud-earrings.jpeg",
+      "/images/products/green-flower-stud-earrings-studio.jpeg"
     ]
   },
   {

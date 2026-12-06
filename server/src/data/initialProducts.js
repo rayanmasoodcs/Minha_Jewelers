@@ -443,6 +443,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/lilac-flower-drop-earrings.jpeg",
         "alt": "Silver-Tone Lilac Flower Drop Earrings",
         "order": 1
+      },
+      {
+        "url": "/images/products/lilac-flower-drop-earrings-studio.jpeg",
+        "alt": "Silver-Tone Lilac Flower Drop Earrings",
+        "order": 2
       }
     ],
     "details": [
@@ -695,6 +700,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/amber-flower-stud-earrings-2.jpeg",
         "alt": "Silver-Tone Amber Flower Stud Earrings",
         "order": 2
+      },
+      {
+        "url": "/images/products/amber-flower-stud-earrings-studio.jpeg",
+        "alt": "Silver-Tone Amber Flower Stud Earrings",
+        "order": 3
       }
     ],
     "details": [
@@ -818,6 +828,11 @@ export const INITIAL_PRODUCTS = [
         "url": "/images/products/green-flower-stud-earrings.jpeg",
         "alt": "Silver-Tone Green Flower Stud Earrings",
         "order": 1
+      },
+      {
+        "url": "/images/products/green-flower-stud-earrings-studio.jpeg",
+        "alt": "Silver-Tone Green Flower Stud Earrings",
+        "order": 2
       }
     ],
     "details": [

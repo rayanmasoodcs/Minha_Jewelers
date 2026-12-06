@@ -15,6 +15,31 @@ export function generateOrderNumber() {
 }
 
 /**
+ * Total quantity per product, so a product that appears on several cart lines
+ * (e.g. with and without a box) is read and updated once.
+ */
+function sumQuantities(items = []) {
+  const totals = new Map();
+  for (const item of items) {
+    totals.set(item.productId, (totals.get(item.productId) || 0) + (Number(item.quantity) || 0));
+  }
+  return totals;
+}
+
+/**
+ * Reads every product doc in the transaction before any write happens.
+ */
+async function readProducts(transaction, qtyByProduct) {
+  return Promise.all(
+    [...qtyByProduct].map(async ([productId, qty]) => {
+      const ref = db.collection('products').doc(productId);
+      const snap = await transaction.get(ref);
+      return { ref, snap, qty };
+    })
+  );
+}
+
+/**
  * Validates and calculates prices & stock server-side
  */
 export async function validateAndPriceCart(items, couponCode = null, paymentMethod = 'cod', shippingType = 'standard', isGiftWrap = false) {
@@ -200,20 +225,19 @@ export async function createOrder({
   };
 
   // Run transaction to write order and decrement product inventory
+  // Firestore requires every read in a transaction to happen before any write,
+  // so all product docs are read first and the stock updates are applied after.
+  const qtyByProduct = sumQuantities(calculation.items);
   await db.runTransaction(async (transaction) => {
-    // Read and verify stock for each item inside transaction
-    for (const item of calculation.items) {
-      const prodRef = db.collection('products').doc(item.productId);
-      const prodSnap = await transaction.get(prodRef);
-      if (prodSnap.exists) {
-        const prodData = prodSnap.data();
-        const currentStock = prodData.stock || 0;
-        const newStock = Math.max(0, currentStock - item.quantity);
-        transaction.update(prodRef, {
-          stock: newStock,
-          updatedAt: new Date().toISOString(),
-        });
-      }
+    const reads = await readProducts(transaction, qtyByProduct);
+
+    for (const { ref, snap, qty } of reads) {
+      if (!snap.exists) continue;
+      const currentStock = snap.data().stock || 0;
+      transaction.update(ref, {
+        stock: Math.max(0, currentStock - qty),
+        updatedAt: new Date().toISOString(),
+      });
     }
 
     transaction.set(orderRef, orderData);
@@ -248,16 +272,15 @@ export async function cancelOrder(orderNumber, reason = 'Cancelled by client') {
 
   await db.runTransaction(async (transaction) => {
     // Restore inventory
-    for (const item of order.items) {
-      const prodRef = db.collection('products').doc(item.productId);
-      const prodSnap = await transaction.get(prodRef);
-      if (prodSnap.exists) {
-        const currentStock = prodSnap.data().stock || 0;
-        transaction.update(prodRef, {
-          stock: currentStock + item.quantity,
-          updatedAt: new Date().toISOString(),
-        });
-      }
+    // All reads first, then writes (Firestore transaction rule).
+    const reads = await readProducts(transaction, sumQuantities(order.items));
+    for (const { ref, snap, qty } of reads) {
+      if (!snap.exists) continue;
+      const currentStock = snap.data().stock || 0;
+      transaction.update(ref, {
+        stock: currentStock + qty,
+        updatedAt: new Date().toISOString(),
+      });
     }
 
     transaction.update(orderRef, {

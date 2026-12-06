@@ -433,7 +433,8 @@ export const PRODUCTS = [
     ],
     "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
     "images": [
-      "/images/products/lilac-flower-drop-earrings.jpeg"
+      "/images/products/lilac-flower-drop-earrings.jpeg",
+      "/images/products/lilac-flower-drop-earrings-studio.jpeg"
     ],
     "tags": [
       "earrings",
@@ -624,7 +625,8 @@ export const PRODUCTS = [
     "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
     "images": [
       "/images/products/amber-flower-stud-earrings.jpeg",
-      "/images/products/amber-flower-stud-earrings-2.jpeg"
+      "/images/products/amber-flower-stud-earrings-2.jpeg",
+      "/images/products/amber-flower-stud-earrings-studio.jpeg"
     ],
     "tags": [
       "earrings",
@@ -719,7 +721,8 @@ export const PRODUCTS = [
     ],
     "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
     "images": [
-      "/images/products/green-flower-stud-earrings.jpeg"
+      "/images/products/green-flower-stud-earrings.jpeg",
+      "/images/products/green-flower-stud-earrings-studio.jpeg"
     ],
     "tags": [
       "earrings",
