@@ -1,6 +1,5 @@
 import crypto from 'crypto';
 import { db } from '../config/firebase.js';
-import { BRAND } from '../config/brand.js';
 
 /**
  * Payment Provider Interface & Local Handler
@@ -20,29 +19,7 @@ export class PaymentProvider {
       };
     }
 
-    if (method === 'bank') {
-      return {
-        success: true,
-        method: 'bank',
-        orderNumber,
-        requiresAction: true,
-        bankDetails: BRAND.bankDetails,
-        message: 'Please transfer to the Meezan Bank account and upload your payment receipt.',
-      };
-    }
-
-    if (method === 'wallet') {
-      return {
-        success: true,
-        method: 'wallet',
-        orderNumber,
-        requiresAction: true,
-        wallets: BRAND.wallets,
-        message: 'Please transfer via JazzCash or Easypaisa and provide your SMS transaction ID (TID).',
-      };
-    }
-
-    throw new Error(`Unsupported payment method: ${method}`);
+    throw new Error(`Unsupported payment method: ${method}. Only Cash on Delivery (COD) is supported.`);
   }
 
   /**

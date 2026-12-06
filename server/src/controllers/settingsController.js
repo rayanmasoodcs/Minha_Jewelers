@@ -15,8 +15,6 @@ export async function getSettings(req, res, next) {
       currency: BRAND.currency,
       shipping: BRAND.shipping,
       contact: BRAND.contact,
-      bankDetails: BRAND.bankDetails,
-      wallets: BRAND.wallets,
     };
 
     if (snap.exists) {

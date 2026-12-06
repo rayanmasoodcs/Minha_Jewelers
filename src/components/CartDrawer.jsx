@@ -248,7 +248,7 @@ export default function CartDrawer() {
                     <span>{BRAND.currency.format(total)}</span>
                   </div>
                   <p className="text-[11px] text-moss/80 pt-0.5">
-                    Prepaid incentives calculated at checkout.
+                    Cash on Delivery (COD) available nationwide.
                   </p>
                 </div>
 

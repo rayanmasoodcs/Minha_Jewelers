@@ -66,7 +66,7 @@ export default function Legal() {
               <section className="space-y-3">
                 <h2 className="font-display text-2xl text-forest font-normal">3. Payments &amp; Financial Security</h2>
                 <p>
-                  For Cash on Delivery (COD), no financial credentials are processed online. For bank transfers and mobile wallets (JazzCash, Easypaisa), transactions are concluded through your official banking portal or mobile application; we verify payments using transaction references and bank confirmation statements.
+                  We exclusively support Cash on Delivery (COD), so no financial credentials or card details are collected or processed online.
                 </p>
               </section>
 

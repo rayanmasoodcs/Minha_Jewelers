@@ -1,13 +1,9 @@
 import React, { useState } from 'react';
 import {
   Truck,
-  Smartphone,
-  Building,
   Package,
   Bell,
   Store,
-  Eye,
-  EyeOff,
   Save,
   Check,
 } from 'lucide-react';
@@ -24,32 +20,11 @@ export default function Settings() {
   const [freeThreshold, setFreeThreshold] = useState(5000);
   const [dirtyShipping, setDirtyShipping] = useState(false);
 
-  // Card 2: Wallets
-  const [wallets, setWallets] = useState({
-    jazzcashNumber: '0370 4464619',
-    jazzcashTitle: 'Minha Jewellers',
-    easypaisaNumber: '0370 4464619',
-    easypaisaTitle: 'Minha Jewellers',
-  });
-  const [dirtyWallets, setDirtyWallets] = useState(false);
-
-  // Card 3: Bank Transfer
-  const [bank, setBank] = useState({
-    bankName: 'Meezan Bank Limited',
-    accountTitle: 'Minha Jewellers Pvt Ltd',
-    accountNumber: '02010108923412',
-    iban: 'PK45MEZN0002010108923412',
-    branch: 'Gulberg Main Boulevard Branch, Lahore',
-  });
-  const [showBankAcc, setShowBankAcc] = useState(false);
-  const [dirtyBank, setDirtyBank] = useState(false);
-
   // Card 4: Order & Stock
   const [orderStock, setOrderStock] = useState({
     lowStockThreshold: 5,
     orderPrefix: 'MJ-',
     guestCheckout: true,
-    prepaidDiscount: 5,
     giftWrapFee: 350,
   });
   const [dirtyOrderStock, setDirtyOrderStock] = useState(false);
@@ -150,165 +125,7 @@ export default function Settings() {
           </div>
         </div>
 
-        {/* 2. JazzCash & EasyPaisa */}
-        <div className="bg-paper p-6 rounded-lg border border-hairline flex flex-col justify-between space-y-5">
-          <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-[#F1DDD6] flex items-center justify-center text-taupe">
-                <Smartphone size={18} strokeWidth={1.5} />
-              </div>
-              <div>
-                <h3 className="font-display text-lg font-semibold text-ink">Mobile Wallets</h3>
-                <p className="text-xs font-sans text-taupe">JazzCash &amp; EasyPaisa account details</p>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <div className="grid grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  placeholder="JazzCash Number"
-                  value={wallets.jazzcashNumber}
-                  onChange={(e) => {
-                    setWallets({ ...wallets, jazzcashNumber: e.target.value });
-                    setDirtyWallets(true);
-                  }}
-                  className="px-3 py-2 text-xs font-sans bg-cream border border-hairline rounded text-ink"
-                />
-                <input
-                  type="text"
-                  placeholder="JazzCash Title"
-                  value={wallets.jazzcashTitle}
-                  onChange={(e) => {
-                    setWallets({ ...wallets, jazzcashTitle: e.target.value });
-                    setDirtyWallets(true);
-                  }}
-                  className="px-3 py-2 text-xs font-sans bg-cream border border-hairline rounded text-ink"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  placeholder="EasyPaisa Number"
-                  value={wallets.easypaisaNumber}
-                  onChange={(e) => {
-                    setWallets({ ...wallets, easypaisaNumber: e.target.value });
-                    setDirtyWallets(true);
-                  }}
-                  className="px-3 py-2 text-xs font-sans bg-cream border border-hairline rounded text-ink"
-                />
-                <input
-                  type="text"
-                  placeholder="EasyPaisa Title"
-                  value={wallets.easypaisaTitle}
-                  onChange={(e) => {
-                    setWallets({ ...wallets, easypaisaTitle: e.target.value });
-                    setDirtyWallets(true);
-                  }}
-                  className="px-3 py-2 text-xs font-sans bg-cream border border-hairline rounded text-ink"
-                />
-              </div>
-            </div>
-
-            <p className="text-[11px] text-taupe font-sans italic">
-              Customers see these details at checkout. Leave number empty to hide that option.
-            </p>
-          </div>
-
-          <div className="pt-4 border-t border-hairline flex justify-end">
-            <button
-              onClick={() => saveCard('Mobile Wallets', setDirtyWallets)}
-              disabled={!dirtyWallets}
-              className="px-4 py-2 text-xs font-sans font-medium rounded bg-ink text-ivory hover:bg-gold hover:text-ink disabled:opacity-40 transition-colors"
-            >
-              Save Wallets
-            </button>
-          </div>
-        </div>
-
-        {/* 3. Bank Transfer */}
-        <div className="bg-paper p-6 rounded-lg border border-hairline flex flex-col justify-between space-y-5">
-          <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-[#DDE9DE] flex items-center justify-center text-taupe">
-                <Building size={18} strokeWidth={1.5} />
-              </div>
-              <div>
-                <h3 className="font-display text-lg font-semibold text-ink">Bank Transfer</h3>
-                <p className="text-xs font-sans text-taupe">Direct deposit details</p>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <div className="grid grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  placeholder="Bank Name"
-                  value={bank.bankName}
-                  onChange={(e) => {
-                    setBank({ ...bank, bankName: e.target.value });
-                    setDirtyBank(true);
-                  }}
-                  className="px-3 py-2 text-xs font-sans bg-cream border border-hairline rounded text-ink"
-                />
-                <input
-                  type="text"
-                  placeholder="Account Title"
-                  value={bank.accountTitle}
-                  onChange={(e) => {
-                    setBank({ ...bank, accountTitle: e.target.value });
-                    setDirtyBank(true);
-                  }}
-                  className="px-3 py-2 text-xs font-sans bg-cream border border-hairline rounded text-ink"
-                />
-              </div>
-
-              <div className="relative">
-                <input
-                  type={showBankAcc ? 'text' : 'password'}
-                  placeholder="Account Number"
-                  value={bank.accountNumber}
-                  onChange={(e) => {
-                    setBank({ ...bank, accountNumber: e.target.value });
-                    setDirtyBank(true);
-                  }}
-                  className="w-full px-3 py-2 text-xs font-mono bg-cream border border-hairline rounded text-ink pr-10"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowBankAcc(!showBankAcc)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-taupe"
-                >
-                  {showBankAcc ? <EyeOff size={14} /> : <Eye size={14} />}
-                </button>
-              </div>
-
-              <input
-                type="text"
-                placeholder="IBAN"
-                value={bank.iban}
-                onChange={(e) => {
-                  setBank({ ...bank, iban: e.target.value });
-                  setDirtyBank(true);
-                }}
-                className="w-full px-3 py-2 text-xs font-mono uppercase bg-cream border border-hairline rounded text-ink"
-              />
-            </div>
-          </div>
-
-          <div className="pt-4 border-t border-hairline flex justify-end">
-            <button
-              onClick={() => saveCard('Bank Transfer', setDirtyBank)}
-              disabled={!dirtyBank}
-              className="px-4 py-2 text-xs font-sans font-medium rounded bg-ink text-ivory hover:bg-gold hover:text-ink disabled:opacity-40 transition-colors"
-            >
-              Save Bank
-            </button>
-          </div>
-        </div>
-
-        {/* 4. Order & Stock */}
+        {/* 2. Order & Stock */}
         <div className="bg-paper p-6 rounded-lg border border-hairline flex flex-col justify-between space-y-5">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
@@ -317,7 +134,7 @@ export default function Settings() {
               </div>
               <div>
                 <h3 className="font-display text-lg font-semibold text-ink">Order &amp; Inventory</h3>
-                <p className="text-xs font-sans text-taupe">Prefixes, incentives and thresholds</p>
+                <p className="text-xs font-sans text-taupe">Prefixes and thresholds</p>
               </div>
             </div>
 
@@ -352,35 +169,19 @@ export default function Settings() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-sans uppercase tracking-wider text-taupe font-medium mb-1">
-                  Prepaid Discount (%)
-                </label>
-                <input
-                  type="number"
-                  value={orderStock.prepaidDiscount}
-                  onChange={(e) => {
-                    setOrderStock({ ...orderStock, prepaidDiscount: Number(e.target.value) });
-                    setDirtyOrderStock(true);
-                  }}
-                  className="w-full px-3 py-2 text-xs font-sans bg-cream border border-hairline rounded text-ink"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-sans uppercase tracking-wider text-taupe font-medium mb-1">
-                  Gift Wrap Fee (Rs.)
-                </label>
-                <input
-                  type="number"
-                  value={orderStock.giftWrapFee}
-                  onChange={(e) => {
-                    setOrderStock({ ...orderStock, giftWrapFee: Number(e.target.value) });
-                    setDirtyOrderStock(true);
-                  }}
-                  className="w-full px-3 py-2 text-xs font-sans bg-cream border border-hairline rounded text-ink"
-                />
-              </div>
+            <div>
+              <label className="block text-xs font-sans uppercase tracking-wider text-taupe font-medium mb-1">
+                Gift Wrap Fee (Rs.)
+              </label>
+              <input
+                type="number"
+                value={orderStock.giftWrapFee}
+                onChange={(e) => {
+                  setOrderStock({ ...orderStock, giftWrapFee: Number(e.target.value) });
+                  setDirtyOrderStock(true);
+                }}
+                className="w-full px-3 py-2 text-xs font-sans bg-cream border border-hairline rounded text-ink"
+              />
             </div>
 
             <Toggle

@@ -86,12 +86,8 @@ export async function validateAndPriceCart(items, couponCode = null, paymentMeth
     }
   }
 
-  // 5% Prepaid incentive
-  let prepaidDiscount = 0;
-  const isPrepaid = paymentMethod === 'bank' || paymentMethod === 'wallet' || paymentMethod === 'card';
-  if (isPrepaid) {
-    prepaidDiscount = Math.round(subtotal * (BRAND.shipping.prepaidDiscountPercentage / 100));
-  }
+  // Prepaid discount removed (COD only)
+  const prepaidDiscount = 0;
 
   // Shipping: flat fee on every order
   const shippingFee = shippingType === 'express' ? BRAND.shipping.expressFee : BRAND.shipping.standardFee;
@@ -127,19 +123,23 @@ export async function createOrder({
   customer,
   shippingAddress,
   items,
-  paymentMethod,
+  paymentMethod = 'cod',
   paymentRef = null,
   shippingType = 'standard',
   isGiftWrap = false,
   couponCode = null,
   notes = '',
 }) {
-  const calculation = await validateAndPriceCart(items, couponCode, paymentMethod, shippingType, isGiftWrap);
+  if (paymentMethod && paymentMethod !== 'cod') {
+    throw new Error('Only Cash on Delivery (COD) is supported.');
+  }
+  const normalizedPaymentMethod = 'cod';
+  const calculation = await validateAndPriceCart(items, couponCode, normalizedPaymentMethod, shippingType, isGiftWrap);
 
   const orderNumber = generateOrderNumber();
   const orderRef = db.collection('orders').doc(orderNumber);
 
-  const initialStatus = paymentMethod === 'cod' ? 'confirmed' : 'payment_pending';
+  const initialStatus = 'confirmed';
 
   const orderData = {
     orderNumber,
@@ -165,8 +165,8 @@ export async function createOrder({
     gstPercent: calculation.gstPercent,
     total: calculation.total,
     currency: BRAND.currency,
-    paymentMethod,
-    paymentStatus: paymentMethod === 'cod' ? 'pending_collection' : 'pending_verification',
+    paymentMethod: normalizedPaymentMethod,
+    paymentStatus: 'pending_collection',
     paymentRef,
     status: initialStatus,
     statusHistory: [

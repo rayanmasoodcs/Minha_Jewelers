@@ -24,7 +24,6 @@ export const BRAND = {
     expressFee: 450,
     estimatedDays: '2 - 4 business days',
     codAvailable: true,
-    prepaidDiscountPercentage: 5, // 5% incentive for prepaid payments
   },
 
   // Pricing extras
@@ -50,28 +49,5 @@ export const BRAND = {
     facebook: 'https://facebook.com/minhajewellers',
     pinterest: 'https://pinterest.com/minhajewellers',
     tiktok: 'https://tiktok.com/@minhajewellers',
-  },
-
-  // Bank details for manual bank transfer
-  bankDetails: {
-    bankName: 'Meezan Bank Limited',
-    accountTitle: 'Minha Jewellers Pvt Ltd',
-    accountNumber: '02010108923412',
-    iban: 'PK45MEZN0002010108923412',
-    branch: 'Gulberg Main Boulevard Branch, Lahore',
-  },
-
-  // Mobile wallets
-  wallets: {
-    jazzcash: {
-      title: 'JazzCash',
-      accountNumber: '0370 4464619',
-      accountTitle: 'Minha Jewellers',
-    },
-    easypaisa: {
-      title: 'Easypaisa',
-      accountNumber: '0370 4464619',
-      accountTitle: 'Minha Jewellers',
-    },
   },
 };

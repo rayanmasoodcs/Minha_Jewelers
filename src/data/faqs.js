@@ -23,12 +23,7 @@ export const FAQS = [
   {
     category: 'payments',
     question: 'Do you offer Cash on Delivery (COD)?',
-    answer: 'Yes, Cash on Delivery is gladly available across all cities and towns nationwide without surcharge. Please keep exact cash ready upon delivery for your courier rider.',
-  },
-  {
-    category: 'payments',
-    question: 'What other payment methods can I use?',
-    answer: 'In addition to COD, we accept direct online Bank Transfers (Meezan Bank & HBL), as well as mobile wallet transfers via JazzCash and Easypaisa. For bank or wallet payments, you can simply upload your transaction screenshot during checkout. We also offer an instant 5% incentive discount on all prepaid orders.',
+    answer: 'Yes, Cash on Delivery is our exclusive payment method and is gladly available across all cities and towns nationwide without surcharge. Please keep exact cash ready upon delivery for your courier rider.',
   },
   {
     category: 'returns',

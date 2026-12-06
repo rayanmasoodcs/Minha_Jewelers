@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Check, ShieldCheck, Lock, ChevronDown, Upload, CreditCard, Wallet, Banknote, ArrowRight, AlertCircle } from 'lucide-react';
+import { Check, Lock, Banknote, ArrowRight } from 'lucide-react';
 import { getProductImage } from '../context/ProductsContext';
 import { useCart, getUnitPrice, calcGst } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -69,10 +69,7 @@ export default function Checkout() {
   }, [user]);
 
   const [shippingMethod, setShippingMethod] = useState('standard');
-  const [paymentMethod, setPaymentMethod] = useState('cod'); // 'cod' | 'bank' | 'wallet'
-  const [walletType, setWalletType] = useState('jazzcash'); // 'jazzcash' | 'easypaisa'
-  const [walletTxId, setWalletTxId] = useState('');
-  const [receiptUploaded, setReceiptUploaded] = useState(false);
+  const paymentMethod = 'cod';
   const [agreedTerms, setAgreedTerms] = useState(true);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -104,12 +101,9 @@ export default function Checkout() {
   const shippingFee =
     shippingMethod === 'express' ? BRAND.shipping.expressFee : BRAND.shipping.standardFee;
 
-  // Prepaid 5% incentive
-  const isPrepaid = paymentMethod === 'bank' || paymentMethod === 'wallet';
-  const prepaidDiscount = isPrepaid ? Math.round(subtotal * (BRAND.shipping.prepaidDiscountPercentage / 100)) : 0;
   const giftWrapFee = isGiftWrap ? 350 : 0;
 
-  const taxableAmount = Math.max(0, subtotal - discountAmount - prepaidDiscount);
+  const taxableAmount = Math.max(0, subtotal - discountAmount);
   const gstAmount = calcGst(taxableAmount);
   const finalTotal = taxableAmount + gstAmount + shippingFee + giftWrapFee;
 
@@ -155,11 +149,6 @@ export default function Checkout() {
       return;
     }
 
-    if (paymentMethod === 'wallet' && !walletTxId.trim()) {
-      showToast('Please enter your Mobile Wallet Transaction / Ref ID.', 'error');
-      return;
-    }
-
     setIsSubmitting(true);
     try {
       const payload = {
@@ -181,7 +170,7 @@ export default function Checkout() {
           province: formData.province,
         },
         paymentMethod,
-        paymentRef: paymentMethod === 'wallet' ? walletTxId.trim() : null,
+        paymentRef: null,
         shippingType: shippingMethod,
         isGiftWrap,
         couponCode: couponCode || null,
@@ -195,13 +184,8 @@ export default function Checkout() {
       const localOrder = {
         orderId,
         date: new Date().toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' }),
-        status: created.status || (paymentMethod === 'cod' ? 'confirmed' : 'payment_pending'),
-        paymentMethod:
-          paymentMethod === 'cod'
-            ? 'Cash on Delivery (COD)'
-            : paymentMethod === 'bank'
-              ? 'Bank Transfer (Meezan Bank)'
-              : `${walletType === 'jazzcash' ? 'JazzCash' : 'Easypaisa'} (${walletTxId})`,
+        status: created.status || 'confirmed',
+        paymentMethod: 'Cash on Delivery (COD)',
         courier: created.courier?.name || created.tracking?.courier || 'Trax Courier',
         trackingNumber: created.courier?.trackingNumber || created.tracking?.trackingNumber || `TRX-${String(orderId).replace(/[^0-9]/g, '')}`,
         trackingUrl: created.courier?.trackingUrl || created.tracking?.trackingUrl || 'https://trax.pk/tracking',
@@ -216,7 +200,7 @@ export default function Checkout() {
         })),
         subtotal: created.subtotal ?? subtotal,
         shippingFee: created.shippingFee ?? shippingFee,
-        discount: created.discount ?? (discountAmount + prepaidDiscount),
+        discount: created.discount ?? discountAmount,
         gst: created.gst ?? gstAmount,
         total: created.total ?? finalTotal,
         shippingAddress: {
@@ -229,7 +213,7 @@ export default function Checkout() {
         },
         timeline: [
           { status: 'placed', label: 'Order Placed', time: 'Just now', done: true },
-          { status: 'confirmed', label: 'Order Confirmed', time: paymentMethod === 'cod' ? 'Confirmed' : 'Awaiting payment verification', done: paymentMethod === 'cod' },
+          { status: 'confirmed', label: 'Order Confirmed', time: 'Confirmed', done: true },
           { status: 'packed', label: 'Artfully Packed', time: 'Pending', done: false },
           { status: 'shipped', label: 'Handed to Courier', time: 'Pending', done: false },
           { status: 'out_for_delivery', label: 'Out for Delivery', time: 'Pending', done: false },
@@ -535,27 +519,15 @@ export default function Checkout() {
 
               {currentStep === 3 && (
                 <div className="mt-6 space-y-4 text-xs font-sans">
-                  {/* Prepaid Incentive Notice per PRD */}
-                  <div className="p-3 bg-champagne/40 border border-champagne text-forest flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-forest flex-shrink-0" />
-                    <span>
-                      <strong>Prepaid Incentive:</strong> Save an additional 5% off your subtotal by choosing Bank Transfer or Mobile Wallet.
-                    </span>
-                  </div>
-
-                  {/* Option 1: Cash on Delivery (COD) */}
-                  <label
-                    onClick={() => setPaymentMethod('cod')}
-                    className={`block p-4 border cursor-pointer transition-colors ${paymentMethod === 'cod' ? 'border-forest bg-cream/50' : 'border-hairline'
-                      }`}
-                  >
+                  {/* Cash on Delivery (COD) */}
+                  <div className="block p-4 border border-forest bg-cream/50">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <input
                           type="radio"
                           name="payment"
-                          checked={paymentMethod === 'cod'}
-                          onChange={() => setPaymentMethod('cod')}
+                          checked
+                          readOnly
                           className="accent-forest"
                         />
                         <div className="flex items-center gap-2 font-medium text-forest">
@@ -566,125 +538,10 @@ export default function Checkout() {
                       <span className="text-[11px] text-moss">Doorstep Cash</span>
                     </div>
 
-                    {paymentMethod === 'cod' && (
-                      <p className="text-moss mt-3 pl-7 text-[11px] leading-relaxed">
-                        Pay cash directly to the courier rider upon delivery. Our concierge will send a WhatsApp verification message prior to dispatch.
-                      </p>
-                    )}
-                  </label>
-
-                  {/* Option 2: Direct Bank Transfer */}
-                  <label
-                    onClick={() => setPaymentMethod('bank')}
-                    className={`block p-4 border cursor-pointer transition-colors ${paymentMethod === 'bank' ? 'border-forest bg-cream/50' : 'border-hairline'
-                      }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <input
-                          type="radio"
-                          name="payment"
-                          checked={paymentMethod === 'bank'}
-                          onChange={() => setPaymentMethod('bank')}
-                          className="accent-forest"
-                        />
-                        <div className="flex items-center gap-2 font-medium text-forest">
-                          <CreditCard className="w-4 h-4 text-gold" />
-                          <span>Meezan Bank Transfer (5% Off)</span>
-                        </div>
-                      </div>
-                      <span className="px-2 py-0.5 bg-leaf text-ivory text-[10px] font-medium">5% Off</span>
-                    </div>
-
-                    {paymentMethod === 'bank' && (
-                      <div className="mt-4 pl-7 space-y-3 text-moss text-[11px]">
-                        <div className="bg-cream p-3 border border-hairline space-y-1 font-sans">
-                          <p><strong className="text-forest">Bank:</strong> {BRAND.bankDetails.bankName}</p>
-                          <p><strong className="text-forest">Account Title:</strong> {BRAND.bankDetails.accountTitle}</p>
-                          <p><strong className="text-forest">Account No:</strong> {BRAND.bankDetails.accountNumber}</p>
-                          <p><strong className="text-forest">IBAN:</strong> {BRAND.bankDetails.iban}</p>
-                        </div>
-                        <div className="pt-2">
-                          <label className="block text-forest uppercase tracking-label font-medium mb-1">
-                            Attach Transfer Receipt (Optional for instant queue priority)
-                          </label>
-                          <div
-                            onClick={() => {
-                              setReceiptUploaded(true);
-                              showToast('Payment receipt screenshot attached.', 'success');
-                            }}
-                            className="border border-dashed border-hairline p-4 text-center cursor-pointer hover:bg-cream transition-colors"
-                          >
-                            <Upload className="w-5 h-5 mx-auto text-gold mb-1" />
-                            <span>{receiptUploaded ? '✓ Screenshot attached' : 'Click to attach payment receipt'}</span>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </label>
-
-                  {/* Option 3: Mobile Wallet (JazzCash / Easypaisa) */}
-                  <label
-                    onClick={() => setPaymentMethod('wallet')}
-                    className={`block p-4 border cursor-pointer transition-colors ${paymentMethod === 'wallet' ? 'border-forest bg-cream/50' : 'border-hairline'
-                      }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <input
-                          type="radio"
-                          name="payment"
-                          checked={paymentMethod === 'wallet'}
-                          onChange={() => setPaymentMethod('wallet')}
-                          className="accent-forest"
-                        />
-                        <div className="flex items-center gap-2 font-medium text-forest">
-                          <Wallet className="w-4 h-4 text-gold" />
-                          <span>Mobile Wallet (JazzCash / Easypaisa - 5% Off)</span>
-                        </div>
-                      </div>
-                      <span className="px-2 py-0.5 bg-leaf text-ivory text-[10px] font-medium">5% Off</span>
-                    </div>
-
-                    {paymentMethod === 'wallet' && (
-                      <div className="mt-4 pl-7 space-y-3 text-moss text-[11px]">
-                        <div className="flex gap-4 mb-2">
-                          <label className="flex items-center gap-1.5 cursor-pointer text-forest">
-                            <input
-                              type="radio"
-                              name="walletChoice"
-                              checked={walletType === 'jazzcash'}
-                              onChange={() => setWalletType('jazzcash')}
-                              className="accent-forest"
-                            />
-                            JazzCash ({BRAND.wallets.jazzcash.accountNumber})
-                          </label>
-                          <label className="flex items-center gap-1.5 cursor-pointer text-forest">
-                            <input
-                              type="radio"
-                              name="walletChoice"
-                              checked={walletType === 'easypaisa'}
-                              onChange={() => setWalletType('easypaisa')}
-                              className="accent-forest"
-                            />
-                            Easypaisa ({BRAND.wallets.easypaisa.accountNumber})
-                          </label>
-                        </div>
-                        <div>
-                          <label className="block text-forest uppercase tracking-label font-medium mb-1">
-                            Transaction Reference Number (TID) *
-                          </label>
-                          <input
-                            type="text"
-                            value={walletTxId}
-                            onChange={(e) => setWalletTxId(e.target.value)}
-                            placeholder="Enter 11-digit TID code received via SMS"
-                            className="input-luxe text-xs"
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </label>
+                    <p className="text-moss mt-3 pl-7 text-[11px] leading-relaxed">
+                      Pay cash directly to the courier rider upon delivery. Our concierge will send a WhatsApp verification message prior to dispatch.
+                    </p>
+                  </div>
                 </div>
               )}
             </div>
@@ -728,12 +585,6 @@ export default function Checkout() {
                 <div className="flex justify-between text-leaf">
                   <span>Coupon ({couponCode})</span>
                   <span>-{BRAND.currency.format(discountAmount)}</span>
-                </div>
-              )}
-              {prepaidDiscount > 0 && (
-                <div className="flex justify-between text-leaf font-medium">
-                  <span>Prepaid Discount (5%)</span>
-                  <span>-{BRAND.currency.format(prepaidDiscount)}</span>
                 </div>
               )}
               {isGiftWrap && (

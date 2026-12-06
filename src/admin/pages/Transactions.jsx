@@ -118,7 +118,7 @@ export default function Transactions() {
     <div className="space-y-6">
       <PageHeader
         title="Ledger"
-        subtitle="Payments across Cash on Delivery, JazzCash, EasyPaisa and Bank Transfer"
+        subtitle="Cash on Delivery (COD) payment ledger"
         action={
           <button
             onClick={handleExport}
@@ -196,9 +196,6 @@ export default function Transactions() {
             >
               <option value="all" className="bg-noir text-ivory">All Methods</option>
               <option value="Cash on Delivery" className="bg-noir text-ivory">Cash on Delivery</option>
-              <option value="JazzCash" className="bg-noir text-ivory">JazzCash</option>
-              <option value="EasyPaisa" className="bg-noir text-ivory">EasyPaisa</option>
-              <option value="Bank Transfer" className="bg-noir text-ivory">Bank Transfer</option>
             </select>
           </div>
         </div>

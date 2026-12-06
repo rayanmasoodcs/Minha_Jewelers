@@ -484,7 +484,7 @@ export default function ProductDetail() {
                         Flat delivery fee of PKR {BRAND.shipping.standardFee} across Pakistan. {BRAND.pricing.gstPercent}% GST is added at checkout.
                       </p>
                       <p>
-                        Cash on Delivery, Meezan Bank Transfer, and JazzCash/Easypaisa are supported. Prepaid orders enjoy an extra 5% incentive discount.
+                        Cash on Delivery (COD) is available nationwide across Pakistan.
                       </p>
                     </div>
                   )}
