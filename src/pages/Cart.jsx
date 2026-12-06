@@ -118,8 +118,7 @@ export default function Cart() {
                         {item.product.name}
                       </Link>
                       <p className="text-xs text-moss mt-1 font-sans">
-                        Finish: {item.finish} &bull; Size: {item.size} &bull;{' '}
-                        {item.withBox ? `With box (+${BRAND.currency.format(BRAND.pricing.boxPrice)})` : 'Without box'}
+                        Finish: {item.finish} &bull; Size: {item.size}
                       </p>
                     </div>
                     <button

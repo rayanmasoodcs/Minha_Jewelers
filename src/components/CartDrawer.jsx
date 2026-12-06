@@ -145,7 +145,6 @@ export default function CartDrawer() {
                         {/* Variant details */}
                         <p className="text-xs text-moss font-sans mt-0.5">
                           {item.finish} {item.size && item.size !== 'One Size' ? `· ${item.size}` : ''}
-                          {item.withBox ? ' · With box' : ' · Without box'}
                         </p>
                       </div>
 

@@ -47,9 +47,7 @@ export async function validateAndPriceCart(items, couponCode = null, paymentMeth
     }
 
     const basePrice = Number(product.price);
-    const withBox = Boolean(item.withBox);
-    const boxPrice = withBox ? BRAND.pricing.boxPrice : 0;
-    const itemPrice = basePrice + boxPrice; // unit price including the optional box
+    const itemPrice = basePrice;
     subtotal += itemPrice * qty;
 
     verifiedItems.push({
@@ -58,8 +56,6 @@ export async function validateAndPriceCart(items, couponCode = null, paymentMeth
       slug: product.slug,
       price: itemPrice,
       basePrice,
-      withBox,
-      boxPrice,
       quantity: qty,
       finish: item.finish || product.finish || 'Standard',
       size: item.size || (product.sizes && product.sizes[0]) || 'One Size',

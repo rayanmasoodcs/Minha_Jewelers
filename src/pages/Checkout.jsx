@@ -157,7 +157,6 @@ export default function Checkout() {
           quantity: i.quantity,
           finish: i.finish,
           size: i.size,
-          withBox: Boolean(i.withBox),
         })),
         customer: {
           name: formData.name.trim(),
@@ -194,7 +193,6 @@ export default function Checkout() {
           finish: i.finish,
           size: i.size,
           price: i.price ?? (items[idx] ? getUnitPrice(items[idx]) : 0),
-          withBox: i.withBox ?? items[idx]?.withBox ?? false,
           quantity: i.quantity,
           image: i.image || (items[idx] ? getProductImage(items[idx].product) : ''),
         })),
@@ -565,7 +563,7 @@ export default function Checkout() {
                   <div className="flex-1 min-w-0">
                     <p className="font-display text-sm text-forest font-semibold truncate">{item.product.name}</p>
                     <p className="text-[11px] text-moss">
-                      {item.finish} &bull; {item.withBox ? 'With box' : 'Without box'} &bull; Qty: {item.quantity}
+                      {item.finish} &bull; Qty: {item.quantity}
                     </p>
                   </div>
                   <span className="font-medium text-forest">

@@ -4,9 +4,9 @@ import { BRAND } from '../config/brand';
 
 const CartContext = createContext(null);
 
-/** Unit price of a cart line: product price plus the optional box. */
+/** Unit price of a cart line. */
 export function getUnitPrice(item) {
-  return Number(item.product.price) + (item.withBox ? BRAND.pricing.boxPrice : 0);
+  return Number(item.product.price);
 }
 
 /** GST on the given taxable amount (goods after discounts). */
@@ -78,8 +78,7 @@ export function CartProvider({ children }) {
   const addToCart = (product, options = {}, quantity = 1, openDrawer = true) => {
     const finish = options.finish || (product.finishes && product.finishes[0]) || product.finish || 'Standard';
     const size = options.size || (product.sizes && product.sizes[0]) || 'Standard';
-    const withBox = Boolean(options.withBox);
-    const cartItemId = `${product.id}-${finish}-${size}-${withBox ? 'box' : 'nobox'}`;
+    const cartItemId = `${product.id}-${finish}-${size}`;
 
     setItems((prev) => {
       const existingIndex = prev.findIndex((item) => item.cartItemId === cartItemId);
@@ -98,7 +97,6 @@ export function CartProvider({ children }) {
             product,
             finish,
             size,
-            withBox,
             quantity,
           },
         ];
@@ -165,13 +163,9 @@ export function CartProvider({ children }) {
     showToast('Coupon removed.', 'info');
   };
 
-  // Totals calculations (subtotal includes optional boxes)
+  // Totals calculations
   const subtotal = items.reduce(
     (sum, item) => sum + getUnitPrice(item) * item.quantity,
-    0
-  );
-  const boxTotal = items.reduce(
-    (sum, item) => sum + (item.withBox ? BRAND.pricing.boxPrice * item.quantity : 0),
     0
   );
 
@@ -205,7 +199,6 @@ export function CartProvider({ children }) {
         applyCoupon,
         removeCoupon,
         subtotal,
-        boxTotal,
         giftWrapFee,
         shippingFee,
         gstAmount,

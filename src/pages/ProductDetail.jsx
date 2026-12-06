@@ -45,7 +45,6 @@ export default function ProductDetail() {
     product.sizes ? product.sizes[0] : 'Standard'
   );
   const [quantity, setQuantity] = useState(1);
-  const [withBox, setWithBox] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
   const [isSizeModalOpen, setIsSizeModalOpen] = useState(false);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
@@ -71,7 +70,6 @@ export default function ProductDetail() {
     setSelectedFinish(product.finishes ? product.finishes[0] : product.finish);
     setSelectedSize(product.sizes ? product.sizes[0] : 'Standard');
     setQuantity(1);
-    setWithBox(false);
     setIsLightboxOpen(false);
   }, [slug]);
 
@@ -99,7 +97,7 @@ export default function ProductDetail() {
   const handleAddToCart = () => {
     addToCart(
       product,
-      { finish: selectedFinish, size: selectedSize, withBox },
+      { finish: selectedFinish, size: selectedSize },
       quantity,
       true
     );
@@ -117,13 +115,11 @@ export default function ProductDetail() {
     ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
     : null;
 
-  const boxPrice = BRAND.pricing.boxPrice;
-  const priceWithBox = product.price + boxPrice;
-  const selectedUnitPrice = withBox ? priceWithBox : product.price;
+  const selectedUnitPrice = product.price;
 
   // WhatsApp order URL
   const whatsappMessage = encodeURIComponent(
-    `Hello ${BRAND.name}, I would like to order "${product.name}" (${selectedFinish}, ${selectedSize}, ${withBox ? 'with box' : 'without box'}) priced at ${BRAND.currency.format(selectedUnitPrice)}. Please share delivery details.`
+    `Hello ${BRAND.name}, I would like to order "${product.name}" (${selectedFinish}, ${selectedSize}) priced at ${BRAND.currency.format(selectedUnitPrice)}. Please share delivery details.`
   );
   const whatsappUrl = `https://wa.me/${BRAND.contact.whatsapp}?text=${whatsappMessage}`;
 
@@ -228,9 +224,6 @@ export default function ProductDetail() {
                   </span>
                 )}
               </div>
-              <p className="mt-1.5 text-xs font-sans text-moss">
-                Without box {BRAND.currency.format(product.price)} &bull; With box {BRAND.currency.format(priceWithBox)}
-              </p>
             </div>
 
             {/* Short Tagline / Description */}
@@ -304,34 +297,6 @@ export default function ProductDetail() {
                   </div>
                 </div>
               )}
-
-              {/* Box Selector */}
-              <div>
-                <div className="flex justify-between text-xs uppercase tracking-label mb-2">
-                  <span className="text-forest font-medium">Packaging</span>
-                  <span className="text-moss">{withBox ? 'With box' : 'Without box'}</span>
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  {[
-                    { value: false, label: 'Without box', price: product.price },
-                    { value: true, label: 'With box', price: priceWithBox, note: `+${BRAND.currency.format(boxPrice)}` },
-                  ].map((opt) => (
-                    <button
-                      key={opt.label}
-                      type="button"
-                      onClick={() => setWithBox(opt.value)}
-                      aria-pressed={withBox === opt.value}
-                      className={`px-4 py-2.5 text-left text-xs border transition-colors ${withBox === opt.value
-                        ? 'border-forest bg-cream font-medium text-forest'
-                        : 'border-hairline text-moss hover:text-forest'
-                        }`}
-                    >
-                      <span className="block">{opt.label}{opt.note ? ` (${opt.note})` : ''}</span>
-                      <span className="block mt-0.5 font-semibold text-maroon">{BRAND.currency.format(opt.price)}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
 
               {/* Quantity Stepper & Actions */}
               <div className="pt-2 space-y-3" ref={mainCtaRef}>
@@ -583,7 +548,7 @@ export default function ProductDetail() {
             <div>
               <p className="font-display text-sm text-forest line-clamp-1">{product.name}</p>
               <p className="text-xs font-sans font-medium text-forest">
-                {BRAND.currency.format(selectedUnitPrice)}{withBox ? ' (with box)' : ''}
+                {BRAND.currency.format(selectedUnitPrice)}
               </p>
             </div>
             <button

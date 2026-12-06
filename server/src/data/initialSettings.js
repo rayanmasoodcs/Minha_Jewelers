@@ -3,7 +3,6 @@ import { BRAND } from '../config/brand.js';
 export const INITIAL_SETTINGS = {
   storeName: BRAND.name,
   currency: BRAND.currency,
-  boxPrice: BRAND.pricing.boxPrice,
   gstPercent: BRAND.pricing.gstPercent,
   standardShippingFee: BRAND.shipping.standardFee,
   expressShippingFee: BRAND.shipping.expressFee,

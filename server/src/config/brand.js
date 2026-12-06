@@ -16,8 +16,7 @@ export const BRAND = {
   },
 
   pricing: {
-    boxPrice: 250, // optional jewelry box, charged per piece
-    gstPercent: 4, // GST applied on goods (items + boxes, after discounts)
+    gstPercent: 4, // GST applied on goods (after discounts)
   },
 
   contact: {

@@ -63,7 +63,7 @@ export async function sendOrderConfirmationEmail(order) {
       <div style="padding: 10px 0; border-bottom: 1px solid #F5EEE4;">
         <table width="100%" cellpadding="0" cellspacing="0">
           <tr>
-            <td style="font-weight: bold; color: #2B2522;">${item.name} (${item.finish || 'Standard'}, ${item.size || 'One Size'}${item.withBox ? ', with box' : ''}) &times; ${item.quantity}</td>
+            <td style="font-weight: bold; color: #2B2522;">${item.name} (${item.finish || 'Standard'}, ${item.size || 'One Size'}) &times; ${item.quantity}</td>
             <td align="right" style="color: #2B2522;">PKR ${(item.price * item.quantity).toLocaleString()}</td>
           </tr>
         </table>
