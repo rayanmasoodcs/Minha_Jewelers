@@ -402,7 +402,7 @@ export const PRODUCTS = [
     "tagline": "Includes: 1 pair of drop earrings.",
     "category": "earrings",
     "categoryName": "Earrings",
-    "price": 1219,
+    "price": 1399,
     "compareAtPrice": null,
     "badge": "NEW",
     "rating": 4.9,

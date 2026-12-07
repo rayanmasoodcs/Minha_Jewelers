@@ -258,7 +258,7 @@ export const mockData = {
     "category": "earrings",
     "categoryName": "Earrings",
     "description": "Petal-shaped soft pink stones surround a sparkling centre, framed by a scalloped halo of tiny clear stones. They hang from a fish-hook style top set with clear stones. A romantic pair that suits sarees, lehengas and formal suits.",
-    "price": 1219,
+    "price": 1399,
     "compareAtPrice": null,
     "material": "Silver-Tone Plated Alloy, Crystal Stones",
     "finish": "Silver-Tone Alloy",

@@ -417,7 +417,7 @@ export const INITIAL_PRODUCTS = [
     "categoryId": "earrings",
     "category": "earrings",
     "categoryName": "Earrings",
-    "price": 1219,
+    "price": 1399,
     "compareAtPrice": null,
     "currency": "PKR",
     "material": "Silver-Tone Plated Alloy, Crystal Stones",
