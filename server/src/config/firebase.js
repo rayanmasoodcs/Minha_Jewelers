@@ -99,6 +99,7 @@ class MemoryDocRef {
     const existing = this.collection._data.get(this.id) || {};
     const merged = options.merge ? { ...existing, ...data } : { ...data };
     this.collection._data.set(this.id, merged);
+    this.collection._onMutate?.();
     return { writeTime: new Date().toISOString() };
   }
 
@@ -111,11 +112,13 @@ class MemoryDocRef {
     }
     const updated = { ...existing, ...data };
     this.collection._data.set(this.id, updated);
+    this.collection._onMutate?.();
     return { writeTime: new Date().toISOString() };
   }
 
   async delete() {
     this.collection._data.delete(this.id);
+    this.collection._onMutate?.();
     return { writeTime: new Date().toISOString() };
   }
 }
@@ -192,9 +195,10 @@ class MemoryQuery {
 }
 
 class MemoryCollection {
-  constructor(name) {
+  constructor(name, onMutate) {
     this.name = name;
     this._data = new Map();
+    this._onMutate = onMutate;
   }
 
   doc(id) {
@@ -221,19 +225,53 @@ class MemoryCollection {
   async add(data) {
     const id = 'doc_' + Math.random().toString(36).substring(2, 9);
     this._data.set(id, { ...data, id });
+    this._onMutate?.();
     return this.doc(id);
   }
 }
+
+const LOCAL_DB_PATH = path.resolve(__dirname, '../../.local-firestore.json');
 
 class MemoryFirestore {
   constructor() {
     this.collections = new Map();
     this.seedDefaultData();
+    this.loadFromDisk();
+  }
+
+  persistToDisk() {
+    try {
+      const snapshot = {};
+      for (const [name, col] of this.collections.entries()) {
+        snapshot[name] = Object.fromEntries(col._data.entries());
+      }
+      fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(snapshot, null, 2), 'utf8');
+    } catch (e) {
+      console.warn('[Firebase] Failed to persist local DB:', e.message);
+    }
+  }
+
+  loadFromDisk() {
+    if (!fs.existsSync(LOCAL_DB_PATH)) return;
+    try {
+      const raw = fs.readFileSync(LOCAL_DB_PATH, 'utf8');
+      const parsed = JSON.parse(raw);
+      for (const [name, docs] of Object.entries(parsed)) {
+        const col = this.collection(name);
+        col._data.clear();
+        for (const [id, doc] of Object.entries(docs)) {
+          col._data.set(id, doc);
+        }
+      }
+      console.log(`[Firebase] Loaded persisted local DB from ${LOCAL_DB_PATH}`);
+    } catch (e) {
+      console.warn('[Firebase] Failed to load persisted local DB:', e.message);
+    }
   }
 
   collection(name) {
     if (!this.collections.has(name)) {
-      this.collections.set(name, new MemoryCollection(name));
+      this.collections.set(name, new MemoryCollection(name, () => this.persistToDisk()));
     }
     return this.collections.get(name);
   }

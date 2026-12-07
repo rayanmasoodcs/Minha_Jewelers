@@ -161,7 +161,7 @@ export const PRODUCTS = [
     "tagline": "Includes: One pendant with chain and one pair of matching stud earrings.",
     "category": "sets",
     "categoryName": "Bridal & Gift Sets",
-    "price": 1319,
+    "price": 1499,
     "compareAtPrice": null,
     "badge": "NEW",
     "rating": 4.9,
@@ -258,7 +258,7 @@ export const PRODUCTS = [
     "tagline": "Includes: 1 pair of earrings.",
     "category": "earrings",
     "categoryName": "Earrings",
-    "price": 1219,
+    "price": 1299,
     "compareAtPrice": null,
     "badge": "NEW",
     "rating": 4.9,
@@ -306,7 +306,7 @@ export const PRODUCTS = [
     "tagline": "Includes: 1 pair of earrings.",
     "category": "earrings",
     "categoryName": "Earrings",
-    "price": 1219,
+    "price": 1299,
     "compareAtPrice": null,
     "badge": "NEW",
     "rating": 4.9,
@@ -354,7 +354,7 @@ export const PRODUCTS = [
     "tagline": "Includes: 1 pair of earrings.",
     "category": "earrings",
     "categoryName": "Earrings",
-    "price": 1219,
+    "price": 1299,
     "compareAtPrice": null,
     "badge": "NEW",
     "rating": 4.9,
@@ -387,54 +387,6 @@ export const PRODUCTS = [
     "images": [
       "/images/products/pink-stone-baguette-huggie-drop-earrings.jpeg",
       "/images/products/pink-stone-baguette-huggie-drop-earrings-studio.jpeg"
-    ],
-    "tags": [
-      "earrings",
-      "silver-tone"
-    ],
-    "created_at": "2026-12-02"
-  },
-  {
-    "id": "mj-025",
-    "sku": "MJ-025",
-    "slug": "lilac-flower-drop-earrings",
-    "name": "Silver-Tone Lilac Flower Drop Earrings",
-    "tagline": "Includes: 1 pair of drop earrings.",
-    "category": "earrings",
-    "categoryName": "Earrings",
-    "price": 1219,
-    "compareAtPrice": null,
-    "badge": "NEW",
-    "rating": 4.9,
-    "reviewCount": 10,
-    "isNew": true,
-    "isBestseller": false,
-    "isFeatured": true,
-    "occasions": [
-      "everyday",
-      "festive",
-      "gifting"
-    ],
-    "material": "Silver-Tone Plated Alloy, Crystal Stones",
-    "finish": "Silver-Tone Alloy",
-    "finishes": [
-      "Silver-Tone Alloy"
-    ],
-    "sizes": [
-      "Standard"
-    ],
-    "stock": 20,
-    "description": "Petal-shaped lilac stones radiate around a sparkling centre, surrounded by a scalloped halo of tiny clear stones. They hang from a fish-hook style top set with clear stones. A graceful statement pair for weddings and festive occasions.",
-    "details": [
-      "Includes: 1 pair of drop earrings.",
-      "Finish: Silver-Tone Alloy",
-      "Lightweight & skin-friendly craftsmanship",
-      "Includes complimentary Minha signature suede storage pouch"
-    ],
-    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
-    "images": [
-      "/images/products/lilac-flower-drop-earrings.jpeg",
-      "/images/products/lilac-flower-drop-earrings-studio.jpeg"
     ],
     "tags": [
       "earrings",
@@ -497,7 +449,7 @@ export const PRODUCTS = [
     "tagline": "Includes: 1 pair of drop earrings.",
     "category": "earrings",
     "categoryName": "Earrings",
-    "price": 1219,
+    "price": 1399,
     "compareAtPrice": null,
     "badge": "NEW",
     "rating": 4.9,
@@ -545,7 +497,7 @@ export const PRODUCTS = [
     "tagline": "Includes: 1 pair of earrings.",
     "category": "earrings",
     "categoryName": "Earrings",
-    "price": 1219,
+    "price": 1419,
     "compareAtPrice": null,
     "badge": "NEW",
     "rating": 4.9,
@@ -593,7 +545,7 @@ export const PRODUCTS = [
     "tagline": "Includes: 1 pair of stud earrings.",
     "category": "earrings",
     "categoryName": "Earrings",
-    "price": 1219,
+    "price": 1399,
     "compareAtPrice": null,
     "badge": "NEW",
     "rating": 4.9,
@@ -642,7 +594,7 @@ export const PRODUCTS = [
     "tagline": "Includes: 1 pair of stud earrings.",
     "category": "earrings",
     "categoryName": "Earrings",
-    "price": 1219,
+    "price": 1399,
     "compareAtPrice": null,
     "badge": "NEW",
     "rating": 4.9,
@@ -683,54 +635,6 @@ export const PRODUCTS = [
     "created_at": "2026-12-02"
   },
   {
-    "id": "mj-031",
-    "sku": "MJ-031",
-    "slug": "green-flower-stud-earrings",
-    "name": "Silver-Tone Green Flower Stud Earrings",
-    "tagline": "Includes: 1 pair of stud earrings.",
-    "category": "earrings",
-    "categoryName": "Earrings",
-    "price": 1219,
-    "compareAtPrice": null,
-    "badge": "NEW",
-    "rating": 4.9,
-    "reviewCount": 10,
-    "isNew": true,
-    "isBestseller": false,
-    "isFeatured": true,
-    "occasions": [
-      "everyday",
-      "festive",
-      "gifting"
-    ],
-    "material": "Silver-Tone Plated Alloy, Crystal Stones",
-    "finish": "Silver-Tone Alloy",
-    "finishes": [
-      "Silver-Tone Alloy"
-    ],
-    "sizes": [
-      "Standard"
-    ],
-    "stock": 20,
-    "description": "Deep green petal-shaped stones are arranged in layers around a sparkling centre, with soft accent stones between the petals and a fine beaded edge. A compact stud that adds a rich pop of colour to formal and festive outfits.",
-    "details": [
-      "Includes: 1 pair of stud earrings.",
-      "Finish: Silver-Tone Alloy",
-      "Lightweight & skin-friendly craftsmanship",
-      "Includes complimentary Minha signature suede storage pouch"
-    ],
-    "care": "Store in your Minha suede pouch. Wipe gently with a dry microfiber cloth after wearing. Keep away from direct perfumes, sanitizers, and water.",
-    "images": [
-      "/images/products/green-flower-stud-earrings.jpeg",
-      "/images/products/green-flower-stud-earrings-studio.jpeg"
-    ],
-    "tags": [
-      "earrings",
-      "silver-tone"
-    ],
-    "created_at": "2026-12-02"
-  },
-  {
     "id": "mj-011",
     "sku": "MJ-011",
     "slug": "emerald-green-flower-stud-earrings",
@@ -738,7 +642,7 @@ export const PRODUCTS = [
     "tagline": "Includes: 1 pair of stud earrings.",
     "category": "earrings",
     "categoryName": "Earrings",
-    "price": 1219,
+    "price": 1399,
     "compareAtPrice": null,
     "badge": "NEW",
     "rating": 4.9,
@@ -835,7 +739,7 @@ export const PRODUCTS = [
     "tagline": "Includes: 1 pair of stud earrings.",
     "category": "earrings",
     "categoryName": "Earrings",
-    "price": 1219,
+    "price": 1399,
     "compareAtPrice": null,
     "badge": "NEW",
     "rating": 4.9,
@@ -883,7 +787,7 @@ export const PRODUCTS = [
     "tagline": "Includes: 1 pair of stud earrings.",
     "category": "earrings",
     "categoryName": "Earrings",
-    "price": 1219,
+    "price": 1399,
     "compareAtPrice": null,
     "badge": "NEW",
     "rating": 4.9,
@@ -1321,7 +1225,7 @@ export const PRODUCTS = [
     "tagline": "Includes: 1 pendant necklace.",
     "category": "necklaces",
     "categoryName": "Necklaces",
-    "price": 1619,
+    "price": 1319,
     "compareAtPrice": null,
     "badge": "NEW",
     "rating": 4.9,
@@ -1615,7 +1519,7 @@ export const PRODUCTS = [
     "tagline": "Includes: 1 pair of drop earrings.",
     "category": "earrings",
     "categoryName": "Earrings",
-    "price": 1219,
+    "price": 1419,
     "compareAtPrice": null,
     "badge": "NEW",
     "rating": 0,
@@ -1712,7 +1616,7 @@ export const PRODUCTS = [
     "tagline": "Includes: One pendant with chain and one pair of matching stud earrings.",
     "category": "sets",
     "categoryName": "Bridal & Gift Sets",
-    "price": 1319,
+    "price": 1499,
     "compareAtPrice": null,
     "badge": "NEW",
     "rating": 0,

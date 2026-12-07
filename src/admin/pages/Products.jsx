@@ -526,18 +526,9 @@ export default function Products() {
         setProducts((prev) => [normalizeProduct(created), ...prev]);
       }
       toast.show('Product saved to database', 'success');
-    } catch {
-      if (editingProduct) {
-        setProducts((prev) =>
-          prev.map((p) => (p.id === editingProduct.id ? normalizeProduct({ ...p, ...payload }) : p)),
-        );
-      } else {
-        setProducts((prev) => [
-          normalizeProduct({ ...payload, id: `prod-${Date.now()}` }),
-          ...prev,
-        ]);
-      }
-      toast.show('Product saved locally (offline)', 'success');
+    } catch (err) {
+      toast.show(`Failed to save to database: ${err.message}`, 'error');
+      return;
     }
     setDrawerOpen(false);
   };
