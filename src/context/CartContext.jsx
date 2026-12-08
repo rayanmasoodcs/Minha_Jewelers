@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useToast } from './ToastContext';
 import { BRAND } from '../config/brand';
+import { trackEvent } from '../lib/metaPixel';
 
 const CartContext = createContext(null);
 
@@ -104,6 +105,14 @@ export function CartProvider({ children }) {
     });
 
     showToast(`Added "${product.name}" to your bag.`, 'success');
+
+    trackEvent('AddToCart', {
+      content_ids: [String(product.id)],
+      content_name: product.name,
+      content_type: 'product',
+      value: Number(product.price || 0) * quantity,
+      currency: 'PKR',
+    });
 
     if (openDrawer) {
       setIsDrawerOpen(true);

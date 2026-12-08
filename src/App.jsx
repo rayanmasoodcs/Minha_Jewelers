@@ -1,5 +1,6 @@
-import React, { useEffect, Suspense, lazy } from 'react';
+import React, { useEffect, useRef, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { trackPageView } from './lib/metaPixel';
 import { ToastProvider } from './context/ToastContext';
 import { AuthProvider } from './context/AuthContext';
 import { WishlistProvider } from './context/WishlistContext';
@@ -46,6 +47,24 @@ function ScrollRestoration() {
 }
 
 /**
+ * Track Meta Pixel PageView on SPA route changes (initial load is tracked in index.html).
+ */
+function MetaPixelRouteTracker() {
+  const { pathname, search } = useLocation();
+  const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    trackPageView();
+  }, [pathname, search]);
+
+  return null;
+}
+
+/**
  * Storefront Layout Wrapper
  * Renders the public header, preloader, cart drawer, and footer.
  */
@@ -72,6 +91,7 @@ export default function App() {
         <WishlistProvider>
           <CartProvider>
             <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+              <MetaPixelRouteTracker />
               <Routes>
                 {/* ─── ADMIN ROUTES (Isolated from Storefront Layout) ─── */}
                 <Route

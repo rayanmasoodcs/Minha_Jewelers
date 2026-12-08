@@ -10,6 +10,7 @@ import { BRAND } from '../config/brand';
 import { useTheme } from '../context/ThemeContext';
 import { PAKISTAN_CITIES } from '../data/cities';
 import { api } from '../services/api';
+import { trackEvent } from '../lib/metaPixel';
 
 export default function Checkout() {
   const { isDark } = useTheme();
@@ -29,6 +30,7 @@ export default function Checkout() {
 
   // Set once an order is placed so clearing the cart doesn't bounce the user to /cart
   const orderPlacedRef = useRef(false);
+  const checkoutTrackedRef = useRef(false);
 
   // Redirect to cart if cart is empty
   useEffect(() => {
@@ -101,6 +103,19 @@ export default function Checkout() {
   const taxableAmount = Math.max(0, subtotal - discountAmount);
   const gstAmount = calcGst(taxableAmount);
   const finalTotal = taxableAmount + gstAmount + shippingFee + giftWrapFee;
+
+  // Track InitiateCheckout once when checkout begins with items
+  useEffect(() => {
+    if (checkoutTrackedRef.current || items.length === 0) return;
+    checkoutTrackedRef.current = true;
+    trackEvent('InitiateCheckout', {
+      content_ids: items.map((i) => String(i.product.id)),
+      content_type: 'product',
+      num_items: items.reduce((sum, i) => sum + i.quantity, 0),
+      value: Number(finalTotal || subtotal || 0),
+      currency: 'PKR',
+    });
+  }, [items, finalTotal, subtotal]);
 
   // Validations
   const validateStep1 = () => {
@@ -184,6 +199,7 @@ export default function Checkout() {
         trackingNumber: created.courier?.trackingNumber || created.tracking?.trackingNumber || `TRX-${String(orderId).replace(/[^0-9]/g, '')}`,
         trackingUrl: created.courier?.trackingUrl || created.tracking?.trackingUrl || 'https://trax.pk/tracking',
         items: (created.items || items).map((i, idx) => ({
+          productId: i.productId || items[idx]?.product?.id,
           name: i.name || items[idx]?.product?.name,
           finish: i.finish,
           size: i.size,

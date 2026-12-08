@@ -25,6 +25,7 @@ import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useToast } from '../context/ToastContext';
 import ProductCard from '../components/ProductCard';
+import { trackEvent } from '../lib/metaPixel';
 
 export default function ProductDetail() {
   const { products: PRODUCTS, loading: productsLoading } = useProducts();
@@ -72,6 +73,17 @@ export default function ProductDetail() {
     setQuantity(1);
     setIsLightboxOpen(false);
   }, [slug]);
+
+  useEffect(() => {
+    if (!product?.id) return;
+    trackEvent('ViewContent', {
+      content_ids: [String(product.id)],
+      content_name: product.name,
+      content_type: 'product',
+      value: Number(product.price || 0),
+      currency: 'PKR',
+    });
+  }, [product?.id, product?.name, product?.price]);
 
   useEffect(() => {
     const handleScroll = () => {

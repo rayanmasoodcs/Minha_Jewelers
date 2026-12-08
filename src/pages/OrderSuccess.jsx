@@ -1,15 +1,28 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Package, Clock, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { BRAND } from '../config/brand';
+import { trackEvent } from '../lib/metaPixel';
 
 export default function OrderSuccess() {
   const { orderId } = useParams();
   const { orders } = useAuth();
+  const trackedOrderRef = useRef(null);
 
   const order = orders.find((o) => o.orderId === orderId) || orders[0];
+
+  useEffect(() => {
+    if (!order || trackedOrderRef.current === orderId) return;
+    trackedOrderRef.current = orderId;
+    trackEvent('Purchase', {
+      value: Number(order.total || 0),
+      currency: 'PKR',
+      content_ids: (order.items || []).map((i) => String(i.productId || i.id || i.name)),
+      content_type: 'product',
+    });
+  }, [order, orderId]);
 
   return (
     <div className="pt-[21px] pb-24 bg-ivory min-h-screen flex items-center justify-center">
