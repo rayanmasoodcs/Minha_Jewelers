@@ -30,23 +30,23 @@ export default function ScrollToTop() {
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           onClick={scrollToTop}
           aria-label="Scroll to top of page"
-          className="fixed bottom-24 right-6 sm:right-8 z-40 w-14 h-14 rounded-full bg-forest/90 backdrop-blur-sm border border-champagne/30 text-ivory flex items-center justify-center hover:bg-forest transition-colors shadow-soft group"
+          className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-40 w-10 h-10 rounded-full bg-forest/90 backdrop-blur-sm border border-champagne/30 text-ivory flex items-center justify-center hover:bg-forest transition-colors shadow-soft group"
         >
           {/* SVG Progress Ring per Design.md Section 6.3 */}
-          <svg className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 56 56">
+          <svg className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 40 40">
             <circle
-              cx="28"
-              cy="28"
-              r="26"
+              cx="20"
+              cy="20"
+              r="18"
               fill="none"
               stroke="#DDD8C3"
               strokeWidth="1"
               strokeOpacity="0.25"
             />
             <motion.circle
-              cx="28"
-              cy="28"
-              r="26"
+              cx="20"
+              cy="20"
+              r="18"
               fill="none"
               stroke="#B88F45"
               strokeWidth="1.5"
@@ -54,7 +54,7 @@ export default function ScrollToTop() {
             />
           </svg>
 
-          <ArrowUp className="w-5 h-5 text-ivory transition-transform duration-300 group-hover:-translate-y-0.5" strokeWidth={1.5} />
+          <ArrowUp className="w-4 h-4 text-ivory transition-transform duration-300 group-hover:-translate-y-0.5" strokeWidth={1.5} />
         </motion.button>
       )}
     </AnimatePresence>
