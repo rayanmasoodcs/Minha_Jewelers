@@ -39,3 +39,5 @@ services:
         value: "250"
       - key: PREPAID_DISCOUNT_PERCENT
         value: "5"
+      - key: VITE_META_PIXEL_ID
+        value: "1637364610901936"
