@@ -4,8 +4,6 @@ import { X, Minus, Plus, Trash2, ArrowRight, Gift, Tag, Lock } from 'lucide-reac
 import { Link, useNavigate } from 'react-router-dom';
 import { getProductImage } from '../context/ProductsContext';
 import { useCart, getUnitPrice } from '../context/CartContext';
-import { useAuth } from '../context/AuthContext';
-import { useToast } from '../context/ToastContext';
 import { BRAND } from '../config/brand';
 
 export default function CartDrawer() {
@@ -30,21 +28,13 @@ export default function CartDrawer() {
     removeCoupon,
   } = useCart();
 
-  const { isAuthenticated } = useAuth();
-  const { showToast } = useToast();
-
   const [inputCoupon, setInputCoupon] = useState('');
   const [showNoteInput, setShowNoteInput] = useState(!!orderNote);
   const navigate = useNavigate();
 
   const handleCheckout = () => {
     closeCart();
-    if (!isAuthenticated) {
-      showToast('Please sign in or register to proceed to checkout.', 'info');
-      navigate('/login?redirect=/checkout');
-    } else {
-      navigate('/checkout');
-    }
+    navigate('/checkout');
   };
 
   const handleApplyCoupon = (e) => {

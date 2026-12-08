@@ -10,6 +10,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import ScrollToTop from './components/ScrollToTop';
+import WhatsAppButton from './components/WhatsAppButton';
 import Preloader from './components/Preloader';
 
 import Home from './pages/Home';
@@ -57,6 +58,7 @@ function StorefrontLayout({ children }) {
       <main className="min-h-screen pt-[98px] lg:pt-[139px]">{children}</main>
       <CartDrawer />
       <ScrollToTop />
+      <WhatsAppButton />
       <Footer />
     </>
   );

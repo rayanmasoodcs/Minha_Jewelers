@@ -23,25 +23,20 @@ export default function Checkout() {
     clearCart,
   } = useCart();
 
-  const { user, isAuthenticated, addresses, addOrder } = useAuth();
+  const { user, addresses, addOrder } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
 
   // Set once an order is placed so clearing the cart doesn't bounce the user to /cart
   const orderPlacedRef = useRef(false);
 
-  // Redirect to login if user is not authenticated
+  // Redirect to cart if cart is empty
   useEffect(() => {
     if (orderPlacedRef.current) return;
-    if (!isAuthenticated) {
-      showToast('Please sign in or register to complete your order.', 'info');
-      navigate('/login?redirect=/checkout');
-      return;
-    }
     if (items.length === 0) {
       navigate('/cart');
     }
-  }, [isAuthenticated, items, navigate, showToast]);
+  }, [items, navigate]);
 
   // Collapsible step state: 1 = contact, 2 = shipping, 3 = payment
   const [currentStep, setCurrentStep] = useState(1);
